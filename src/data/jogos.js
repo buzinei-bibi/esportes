@@ -83,7 +83,7 @@ export function listarProximosJogos() {
   const jogos = ESPORTES.flatMap((esporte) => {
     const { CATEGORIAS, TIME_CASA, DADOS } = esporte.dados;
     return CATEGORIAS.flatMap((categoria) =>
-      (DADOS[categoria.id]?.proximosJogos ?? []).map((jogo) => {
+      (DADOS[categoria.id]?.próximosJogos ?? []).map((jogo) => {
         const quando = paraData(jogo.data, jogo.hora);
         return {
           ...jogo,
@@ -91,10 +91,10 @@ export function listarProximosJogos() {
           esporte,
           categoria: categoria.label.toUpperCase(),
           timeCasa: TIME_CASA.toUpperCase(),
-          adversario: jogo.adversario.toUpperCase(),
-          competicao: jogo.competicao.toUpperCase(),
-          local: jogo.local.toUpperCase(),
-          hora: jogo.hora.toUpperCase(),
+          adversário: jogo.adversário.toUpperCase(),
+          competição: jogo.competição.toUpperCase(),
+          local: (jogo.local ?? "").toUpperCase(),
+          hora: (jogo.hora ?? "").toUpperCase(),
           quando,
           dia: String(quando.getDate()).padStart(2, "0"),
           mes: MESES[quando.getMonth()],

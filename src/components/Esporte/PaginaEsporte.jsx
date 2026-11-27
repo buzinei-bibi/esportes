@@ -23,9 +23,10 @@ const MESES_NOME = ["JANEIRO", "FEVEREIRO", "MARÇO", "ABRIL", "MAIO", "JUNHO", 
 const DIAS = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
 
 // "03/08/2026" + "20H00" (ou "19h30") → Date
-function lerData(data, hora = "00H00") {
+function lerData(data, hora) {
   const [d, m, a] = data.split("/").map(Number);
-  const [h, min] = hora.split(/h/i).map(Number);
+  // jogo sem horário definido vem da api com hora: null
+  const [h, min] = (hora || "00H00").split(/h/i).map(Number);
   return new Date(a, m - 1, d, h || 0, min || 0);
 }
 
@@ -86,7 +87,7 @@ function linkAgenda(jogo, titulo) {
     text: titulo,
     dates: `${f(inicio)}/${f(fim)}`,
     location: jogo.local,
-    details: jogo.competicao,
+    details: jogo.competição,
     ctz: "America/Sao_Paulo",
   });
   return `https://calendar.google.com/calendar/render?${params}`;
@@ -151,8 +152,8 @@ function Seletor({ itens, indice, setIndice, rotulo }) {
 
 /* ---------- topo: resumo da temporada ---------- */
 function Resumo({ dados, resultados }) {
-  const principal = dados.competicoesDisputadas
-    .map((c) => ({ nome: c.nome, linha: dados.classificacao[c.nome]?.find((l) => l.taubate) }))
+  const principal = dados.competiçõesDisputadas
+    .map((c) => ({ nome: c.nome, linha: dados.classificação[c.nome]?.find((l) => l.taubaté) }))
     .find((c) => c.linha);
   const ultimos = resultados.slice(0, 5).reverse();
   const vitorias = resultados.filter((r) => r.resultado === "V").length;
@@ -199,7 +200,7 @@ function Resumo({ dados, resultados }) {
 
 // linha de um time na tabela de uma competição (ou undefined)
 function naTabela(dados, competicao, time) {
-  return dados.classificacao[competicao]?.find((l) => l.time === time);
+  return dados.classificação[competicao]?.find((l) => l.time === time);
 }
 
 // faixa de informações curtas dentro de um card: [{ rotulo, valor }]
@@ -229,7 +230,7 @@ function UltimoResultado({ jogo, casa, dados, resultados, EscudoCasa }) {
   }
   const vitoria = jogo.resultado === "V";
   const [m, v] = placar(jogo);
-  const linha = naTabela(dados, jogo.competicao, casa);
+  const linha = naTabela(dados, jogo.competição, casa);
   // quantos resultados iguais seguidos, contando do mais recente
   let seguidos = 0;
   while (seguidos < resultados.length && resultados[seguidos].resultado === jogo.resultado) seguidos++;
@@ -237,7 +238,7 @@ function UltimoResultado({ jogo, casa, dados, resultados, EscudoCasa }) {
   return (
     <article className="esp-card flex flex-1 flex-col">
       <div className="esp-card-topo">
-        <span className="esp-card-comp">{jogo.competicao}</span>
+        <span className="esp-card-comp">{jogo.competição}</span>
         <span className="shrink-0 text-slate-400">{jogo.data}</span>
       </div>
 
@@ -376,18 +377,18 @@ function ProximoJogo({ jogo, casa, dados }) {
       </div>
     );
   }
-  const mandante = jogo.mandante ? casa : jogo.adversario;
-  const visitante = jogo.mandante ? jogo.adversario : casa;
+  const mandante = jogo.mandante ? casa : jogo.adversário;
+  const visitante = jogo.mandante ? jogo.adversário : casa;
   const inicio = lerData(jogo.data, jogo.hora);
   // o que já se sabe do adversário: posição na tabela e histórico contra ele
-  const rival = naTabela(dados, jogo.competicao, jogo.adversario);
-  const duelo = dados.confrontos.find((c) => c.adversario === jogo.adversario);
-  const ultimoDuelo = duelo?.historico[0];
+  const rival = naTabela(dados, jogo.competição, jogo.adversário);
+  const duelo = dados.confrontos.find((c) => c.adversário === jogo.adversário);
+  const ultimoDuelo = duelo?.histórico[0];
 
   return (
     <article className="esp-card">
       <div className="esp-card-topo">
-        <span className="esp-card-comp">{jogo.competicao}</span>
+        <span className="esp-card-comp">{jogo.competição}</span>
         {jogo.entradaLivre ? (
           <span className="esp-chip is-livre">
             <DoorOpen size={12} aria-hidden="true" /> entrada livre
@@ -411,7 +412,7 @@ function ProximoJogo({ jogo, casa, dados }) {
           <CalendarDays size={12} aria-hidden="true" /> {DIAS[inicio.getDay()]} · {jogo.data}
         </span>
         <span>
-          <Clock size={12} aria-hidden="true" /> por volta das {horaAproximada(jogo.hora)}
+          <Clock size={12} aria-hidden="true" /> {jogo.hora ? `por volta das ${horaAproximada(jogo.hora)}` : "horário a definir"}
         </span>
         <span>
           <MapPin size={12} aria-hidden="true" /> {jogo.local}
@@ -422,7 +423,7 @@ function ProximoJogo({ jogo, casa, dados }) {
       <Contexto
         itens={[
           { rotulo: "adversário na tabela", valor: rival && `${rival.pos}º · ${rival.pts} pts` },
-          { rotulo: "retrospecto", valor: duelo && `${duelo.vitorias}V ${duelo.derrotas}D` },
+          { rotulo: "retrospecto", valor: duelo && `${duelo.vitórias}V ${duelo.derrotas}D` },
           {
             rotulo: "último duelo",
             valor: ultimoDuelo && (
@@ -437,7 +438,7 @@ function ProximoJogo({ jogo, casa, dados }) {
       <div className="esp-acoes">
         {jogo.entradaLivre ? (
           <span className="esp-aviso is-livre">acesso gratuito para o público</span>
-        ) : jogo.ingresso?.disponivel ? (
+        ) : jogo.ingresso?.disponível ? (
           <a href={jogo.ingresso.link} className="esp-cta">
             <span>
               comprar ingresso <span className="esp-cta-seta" aria-hidden="true">→</span>
@@ -462,8 +463,8 @@ function ProximoJogo({ jogo, casa, dados }) {
 
 function JogoSeguinte({ jogo, casa }) {
   const inicio = lerData(jogo.data, jogo.hora);
-  const mandante = jogo.mandante ? casa : jogo.adversario;
-  const visitante = jogo.mandante ? jogo.adversario : casa;
+  const mandante = jogo.mandante ? casa : jogo.adversário;
+  const visitante = jogo.mandante ? jogo.adversário : casa;
   return (
     <div className="esp-depois">
       <div className="esp-data-bloco">
@@ -472,13 +473,13 @@ function JogoSeguinte({ jogo, casa }) {
       </div>
       <div className="esp-depois-info">
         <p className="esp-depois-comp">
-          {jogo.competicao} · {jogo.mandante ? "em casa" : "fora"}
+          {jogo.competição} · {jogo.mandante ? "em casa" : "fora"}
         </p>
         <p className="esp-depois-jogo">
           {mandante} × {visitante}
         </p>
       </div>
-      <span className="esp-chip is-agendado" title="horário aproximado">~{horaAproximada(jogo.hora)}</span>
+      <span className="esp-chip is-agendado" title="horário aproximado">{jogo.hora ? `~${horaAproximada(jogo.hora)}` : "a definir"}</span>
     </div>
   );
 }
@@ -527,7 +528,7 @@ function TrilhoResultados({ jogos, titulo }) {
           return (
             <li key={j.id} className={`esp-mini ${j.resultado === "V" ? "is-v" : "is-d"}`}>
               <p className="esp-mini-topo">
-                <span>{j.competicao}</span>
+                <span>{j.competição}</span>
                 <span>{j.data.slice(0, 5)}</span>
               </p>
               <p className={`esp-mini-linha ${m > v ? "" : "is-menor"}`}>
@@ -596,10 +597,10 @@ function Temporada({ dados, resultados, casa, titulo }) {
         <article className="esp-card">
           <p className="esp-card-topo">
             <span className="esp-card-comp">competições disputadas</span>
-            <span className="shrink-0 text-slate-400">{dados.competicoesDisputadas.length}</span>
+            <span className="shrink-0 text-slate-400">{dados.competiçõesDisputadas.length}</span>
           </p>
           <ul className="esp-comps">
-            {dados.competicoesDisputadas.map((c) => {
+            {dados.competiçõesDisputadas.map((c) => {
               const linha = naTabela(dados, c.nome, casa);
               return (
                 <li key={c.nome}>
@@ -625,17 +626,17 @@ function Temporada({ dados, resultados, casa, titulo }) {
 
 /* ---------- classificação ---------- */
 function Classificacao({ dados, titulo, segunda }) {
-  const nomes = dados.competicoesDisputadas.map((c) => c.nome);
+  const nomes = dados.competiçõesDisputadas.map((c) => c.nome);
   const [indice, setIndice] = useState(0);
   const [completa, setCompleta] = useState(false);
-  const linhas = dados.classificacao[nomes[indice]];
+  const linhas = dados.classificação[nomes[indice]];
 
   // fechada: 4 primeiros + a linha de taubaté se ela estiver mais abaixo
   const visiveis = !linhas
     ? []
     : completa
       ? linhas
-      : linhas.filter((l, i) => i < 4 || l.taubate);
+      : linhas.filter((l, i) => i < 4 || l.taubaté);
 
   return (
     <section id="classificacao" aria-labelledby="esp-classificacao" className="scroll-mt-28">
@@ -672,7 +673,7 @@ function Classificacao({ dados, titulo, segunda }) {
                   return (
                     <tr
                       key={l.pos}
-                      className={`${l.taubate ? "is-casa" : ""} ${i > 0 && l.pos - visiveis[i - 1].pos > 1 ? "is-corte" : ""}`}
+                      className={`${l.taubaté ? "is-casa" : ""} ${i > 0 && l.pos - visiveis[i - 1].pos > 1 ? "is-corte" : ""}`}
                     >
                       <td className="esp-pos">{l.pos}</td>
                       <td title={l.time}>{l.time}</td>
@@ -719,8 +720,8 @@ function Classificacao({ dados, titulo, segunda }) {
 function Confrontos({ confrontos, casa, titulo, segunda }) {
   const [indice, setIndice] = useState(0);
   const c = confrontos[indice];
-  const total = c.vitorias + c.derrotas;
-  const pctV = total ? (c.vitorias / total) * 100 : 50;
+  const total = c.vitórias + c.derrotas;
+  const pctV = total ? (c.vitórias / total) * 100 : 50;
 
   return (
     <section id="confrontos" aria-labelledby="esp-confrontos" className="scroll-mt-28">
@@ -729,17 +730,17 @@ function Confrontos({ confrontos, casa, titulo, segunda }) {
       </SecaoTitulo>
       <article className="esp-card mt-5">
         <Seletor
-          itens={confrontos.map((x) => `vs ${x.adversario}`)}
+          itens={confrontos.map((x) => `vs ${x.adversário}`)}
           indice={indice}
           setIndice={setIndice}
           rotulo="adversário"
         />
         <div className="esp-duelo">
           <div>
-            <p className="esp-duelo-num text-emerald-400">{c.vitorias}</p>
+            <p className="esp-duelo-num text-emerald-400">{c.vitórias}</p>
             <p className="esp-duelo-rotulo">vitórias</p>
           </div>
-          <Escudo nome={c.adversario} casa={casa} />
+          <Escudo nome={c.adversário} casa={casa} />
           <div>
             <p className="esp-duelo-num text-red-400">{c.derrotas}</p>
             <p className="esp-duelo-rotulo">derrotas</p>
@@ -750,11 +751,11 @@ function Confrontos({ confrontos, casa, titulo, segunda }) {
           <i style={{ width: `${100 - pctV}%`, background: "var(--esp-d)" }} />
         </div>
         <ul className="esp-historico">
-          {c.historico.map((h) => (
+          {c.histórico.map((h) => (
             <li key={h.data}>
               <SeloVD resultado={h.resultado} />
               <div className="esp-historico-info">
-                <p>{h.competicao}</p>
+                <p>{h.competição}</p>
                 <p>{h.data}</p>
               </div>
               <b>{h.placar}</b>
@@ -769,15 +770,15 @@ function Confrontos({ confrontos, casa, titulo, segunda }) {
 /* ---------- calendário completo, agrupado por mês ---------- */
 function Calendario({ dados, titulo }) {
   const [filtro, setFiltro] = useState("Todos");
-  const nomes = dados.competicoesDisputadas.map((c) => c.nome);
+  const nomes = dados.competiçõesDisputadas.map((c) => c.nome);
 
   const meses = useMemo(() => {
     // jogo com data que já passou não pode mais ser "reservado",
     // mesmo que o placar ainda não tenha sido cadastrado
     const hoje = new Date();
     hoje.setHours(0, 0, 0, 0);
-    const lista = dados.calendario
-      .filter((j) => filtro === "Todos" || j.competicao === filtro)
+    const lista = dados.calendário
+      .filter((j) => filtro === "Todos" || j.competição === filtro)
       .map((j) => ({ ...j, quando: lerData(j.data) }))
       .map((j) => ({ ...j, passou: j.status !== "encerrado" && j.quando < hoje }))
       .sort((a, b) => a.quando - b.quando);
@@ -826,7 +827,7 @@ function Calendario({ dados, titulo }) {
                       <span>{DIAS[j.quando.getDay()]}</span>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="esp-depois-comp">{j.competicao}</p>
+                      <p className="esp-depois-comp">{j.competição}</p>
                       <p className="esp-depois-jogo">{j.confronto}</p>
                       <p className="mt-1 flex items-center gap-1 text-[10px] font-semibold tracking-wider text-slate-400">
                         <MapPin size={11} aria-hidden="true" /> {j.local}
@@ -887,7 +888,7 @@ export default function PaginaEsporte({ esporte, titulo, destaque, cores, ordem 
     [dados]
   );
   const proximos = useMemo(
-    () => [...dados.proximosJogos].sort((a, b) => lerData(a.data, a.hora) - lerData(b.data, b.hora)),
+    () => [...dados.próximosJogos].sort((a, b) => lerData(a.data, a.hora) - lerData(b.data, b.hora)),
     [dados]
   );
 

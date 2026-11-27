@@ -16,7 +16,7 @@ function SeloEntrada({ jogo }) {
 
 // "TAUBATÉ x ADVERSÁRIO" na ordem certa de mandante/visitante
 function confronto(jogo) {
-  return jogo.mandante ? [jogo.timeCasa, jogo.adversario] : [jogo.adversario, jogo.timeCasa];
+  return jogo.mandante ? [jogo.timeCasa, jogo.adversário] : [jogo.adversário, jogo.timeCasa];
 }
 
 // bloco "próximo jogo": o jogo mais perto em destaque + os seguintes
@@ -66,7 +66,7 @@ function ProximosJogos() {
 
             <div>
               <p className="text-[0.625rem] sm:text-xs font-bold tracking-widest text-blue-300">
-                {destaque.competicao}
+                {destaque.competição}
               </p>
               <p className="mt-2 text-lg sm:text-3xl font-black leading-tight">
                 <span className={casa === destaque.timeCasa ? "text-white" : "text-slate-300"}>{casa}</span>
@@ -85,7 +85,7 @@ function ProximosJogos() {
                 <div className="text-xs sm:text-sm font-bold leading-snug">
                   <p>{destaque.diaSemana}</p>
                   <p className="flex items-center gap-1 text-slate-300">
-                    <Clock size={13} aria-hidden="true" /> {destaque.hora}
+                    <Clock size={13} aria-hidden="true" /> {destaque.hora || "A DEFINIR"}
                   </p>
                 </div>
               </div>
@@ -147,7 +147,7 @@ function ProximosJogos() {
                         {a} <span className="text-blue-400">X</span> {b}
                       </p>
                       <p className="mt-0.5 text-[0.5625rem] sm:text-[0.625rem] font-semibold text-slate-400 truncate">
-                        {jogo.diaSemana} · {jogo.hora} · {jogo.local}
+                        {[jogo.diaSemana, jogo.hora, jogo.local].filter(Boolean).join(" · ")}
                       </p>
                     </div>
                     <ArrowRight

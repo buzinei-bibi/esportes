@@ -2,6 +2,7 @@ import { useState } from "react";
 import Button from "../../components/Button/Button";
 import { EscudoHandebol, EscudoVolei, EscudoTenisDeMesa } from "../../components/Escudos/Escudos";
 import { REDES_SOCIAIS } from "../../data/jogos";
+import { api } from "../../services/api";
 import "./Contato.css";
 
 const EMAIL = "ttéesportes@gmail.com";
@@ -149,16 +150,34 @@ function Contato() {
   const [idLocal, setIdLocal] = useState("site");
   const local = LOCAIS.find((l) => l.id === idLocal);
   const [status, setStatus] = useState("");
+  const [enviando, setEnviando] = useState(false);
 
-  // sem servidor: abre o e-mail da pessoa com a mensagem já preenchida
-  function enviar(e) {
+  // grava a mensagem no banco pela api (o administrador lê em /contatos/)
+  async function enviar(e) {
     e.preventDefault();
-    const dados = new FormData(e.currentTarget);
-    const nome = dados.get("nome");
-    const titulo = `[${(dados.get("assunto") || "contato").toString().toUpperCase()}] ${nome}`;
-    const corpo = `${dados.get("mensagem")}\n\n${nome}\n${dados.get("email")}`;
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(corpo)}`;
-    setStatus("SEU APLICATIVO DE E-MAIL VAI ABRIR COM A MENSAGEM PRONTA. É SÓ ENVIAR.");
+    const formulário = e.currentTarget;
+    const dados = new FormData(formulário);
+
+    setEnviando(true);
+    setStatus("ENVIANDO...");
+    try {
+      const resposta = await api("/contatos/", {
+        method: "POST",
+        body: {
+          nome: dados.get("nome"),
+          email: dados.get("email"),
+          assunto: dados.get("assunto"),
+          mensagem: dados.get("mensagem"),
+        },
+      });
+      setStatus(resposta.message.toUpperCase());
+      formulário.reset();
+      setAssunto("");
+    } catch (erro) {
+      setStatus(erro.message.toUpperCase());
+    } finally {
+      setEnviando(false);
+    }
   }
 
   return (
@@ -305,8 +324,8 @@ function Contato() {
             </div>
 
             <div className="sm:col-span-2 flex flex-wrap items-center gap-4">
-              <button type="submit" className="ct-botao">
-                <span>ENVIAR MENSAGEM</span>
+              <button type="submit" className="ct-botao" disabled={enviando}>
+                <span>{enviando ? "ENVIANDO..." : "ENVIAR MENSAGEM"}</span>
                 <i className="bi bi-send-fill ct-seta" aria-hidden="true"></i>
               </button>
               <p role="status" className="text-xs text-blue-300 tracking-wide">

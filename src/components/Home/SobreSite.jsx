@@ -26,8 +26,8 @@ function lerData(data) {
 function resumoCategoria(esporte, categoria) {
   const { TIME_CASA, DADOS } = esporte.dados;
   const dados = DADOS[categoria.id];
-  const principal = dados.competicoesDisputadas
-    .map((c) => ({ nome: c.nome, linha: dados.classificacao[c.nome]?.find((l) => l.taubate) }))
+  const principal = dados.competiçõesDisputadas
+    .map((c) => ({ nome: c.nome, linha: dados.classificação[c.nome]?.find((l) => l.taubaté) }))
     .find((c) => c.linha);
   const ultimo = [...dados.resultados].sort((a, b) => lerData(b.data) - lerData(a.data))[0];
   let placar = null;
@@ -66,10 +66,10 @@ function CardTime({ esporte, proximo }) {
           </div>
           <div className="min-w-0">
             <p className="hs-rotulo">próximo jogo · {proximo.categoria}</p>
-            <p className="hs-proximo-vs">vs {proximo.adversario}</p>
+            <p className="hs-proximo-vs">vs {proximo.adversário}</p>
             <p className="hs-proximo-meta">
               <span>
-                <Clock size={11} aria-hidden="true" /> {proximo.diaSemana} · por volta das {horaAproximada(proximo.hora)}
+                <Clock size={11} aria-hidden="true" /> {proximo.diaSemana} · {proximo.hora ? `por volta das ${horaAproximada(proximo.hora)}` : "horário a definir"}
               </span>
               <span className="min-w-0">
                 <MapPin size={11} aria-hidden="true" className="shrink-0" />
@@ -173,7 +173,7 @@ function SobreSite() {
   const hoje = new Date();
   hoje.setHours(0, 0, 0, 0);
   const agendados = ESPORTES.reduce(
-    (n, e) => n + Object.values(e.dados.DADOS).reduce((m, cat) => m + cat.calendario.filter((j) => lerData(j.data) >= hoje).length, 0),
+    (n, e) => n + Object.values(e.dados.DADOS).reduce((m, cat) => m + cat.calendário.filter((j) => lerData(j.data) >= hoje).length, 0),
     0
   );
 

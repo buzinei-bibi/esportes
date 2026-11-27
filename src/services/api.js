@@ -1,0 +1,32 @@
+// todos os pedidos para a api do back-end passam por aqui
+// o endereço da api fica no arquivo .env (VITE_API_URL)
+const API = (import.meta.env.VITE_API_URL ?? "http://localhost:8080").replace(/\/$/, "");
+
+// api("/esportes/?modalidade=handebol")
+// api("/contatos/", { method: "POST", body: { nome, email, assunto, mensagem } })
+export async function api(caminho, { body, headers, ...opções } = {}) {
+  let resposta;
+  try {
+    resposta = await fetch(`${API}${caminho}`, {
+      ...opções,
+      headers: { "Content-Type": "application/json", ...headers },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch {
+    throw new Error("não foi possível falar com o servidor. confira se a api está rodando");
+  }
+
+  let json;
+  try {
+    json = await resposta.json();
+  } catch {
+    throw new Error("o servidor respondeu algo que não é json");
+  }
+
+  // a api sempre responde { status: "success" | "error", message, data }
+  if (!resposta.ok || json.status !== "success") {
+    throw new Error(json.message ?? "erro ao falar com o servidor");
+  }
+
+  return json;
+}

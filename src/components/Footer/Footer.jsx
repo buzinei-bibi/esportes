@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { REDES_SOCIAIS } from "../../data/jogos";
+import { api } from "../../services/api";
 
 // cada símbolo abre, em nova aba, a página de links das equipes (/redes), já destacando aquela rede
 const COR_DA_REDE = {
@@ -22,6 +24,27 @@ const TEXTO = "font-['Barlow',sans-serif]";
 // tablet: marca | newsletter, links embaixo
 // desktop: logo | acompanhe   —   links no centro da página   —   newsletter
 export default function Footer() {
+  const [aviso, setAviso] = useState("");
+  const [enviando, setEnviando] = useState(false);
+
+  // inscreve o e-mail na newsletter pela api
+  async function inscrever(e) {
+    e.preventDefault();
+    const formulário = e.currentTarget;
+    const email = new FormData(formulário).get("email");
+
+    setEnviando(true);
+    try {
+      const resposta = await api("/newsletter/", { method: "POST", body: { email } });
+      setAviso(resposta.message.toUpperCase());
+      formulário.reset();
+    } catch (erro) {
+      setAviso(erro.message.toUpperCase());
+    } finally {
+      setEnviando(false);
+    }
+  }
+
   return (
     <footer id="contatos" className={`relative w-full bg-linear-to-r from-slate-950 via-blue-950 to-slate-900 uppercase text-white ${TEXTO}`}>
       {/* mesmo recuo lateral do header: o logo do rodapé fica na mesma linha do logo do topo */}
@@ -94,20 +117,28 @@ export default function Footer() {
               RECEBA NOTÍCIAS ESPORTIVAS DIRETAMENTE NO SEU E-MAIL.
             </p>
 
-            <form onSubmit={(e) => e.preventDefault()} className="mt-2.5 flex w-full max-w-sm gap-2">
+            <form onSubmit={inscrever} className="mt-2.5 flex w-full max-w-sm gap-2">
               <input
                 type="email"
+                name="email"
+                required
                 placeholder="SEU E-MAIL"
                 aria-label="Seu e-mail"
                 className="flex-1 min-w-0 h-10 px-4 rounded-xl bg-slate-950/80 border border-white/15 text-xs text-white placeholder:text-slate-500 outline-none focus:border-blue-400 transition"
               />
               <button
                 type="submit"
-                className={`h-10 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 text-sm transition whitespace-nowrap ${TITULO}`}
+                disabled={enviando}
+                className={`h-10 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-sm transition whitespace-nowrap ${TITULO}`}
               >
-                ENVIAR
+                {enviando ? "..." : "ENVIAR"}
               </button>
             </form>
+            {aviso && (
+              <p role="status" className="mt-2 text-[0.6875rem] text-blue-300 tracking-wide">
+                {aviso}
+              </p>
+            )}
           </div>
         </div>
 
