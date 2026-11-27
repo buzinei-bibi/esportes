@@ -230,7 +230,7 @@ function News() {
         </section>
 
         {erro && (
-          <p role="alert" className="nt-conteudo text-center text-sm text-amber-300">não foi possível carregar as notícias: {erro}</p>
+          <p role="alert" className="nt-conteudo text-center text-sm text-amber-300">NÃO FOI POSSÍVEL CARREGAR AS NOTÍCIAS: {erro.toUpperCase()}</p>
         )}
 
         {/* uma fileira para cada esporte */}
