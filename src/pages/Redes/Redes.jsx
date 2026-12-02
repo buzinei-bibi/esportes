@@ -75,7 +75,7 @@ export default function Redes() {
   // é um "site à parte": título próprio na aba
   useEffect(() => {
     const anterior = document.title;
-    document.title = "Redes das equipes · Taubaté Esportes";
+    document.title = "redes das equipes · taubaté esportes";
     return () => {
       document.title = anterior;
     };
