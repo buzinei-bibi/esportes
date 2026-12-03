@@ -147,6 +147,17 @@
   transition: transform 0.6s var(--nt-ease);
 }
 .nt-card:hover .nt-foto img { transform: scale(1.05); }
+/* ícone de imagem no lugar da foto, na cor do esporte */
+.nt-foto.is-icone {
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--nt-accent) 70%, #fff);
+  background:
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--nt-accent) 18%, transparent), transparent 65%),
+    #0b1530;
+}
+.nt-foto.is-icone svg { opacity: 0.75; transition: transform 0.6s var(--nt-ease), opacity 0.3s; }
+.nt-card:hover .nt-foto.is-icone svg { transform: scale(1.08); opacity: 1; }
 .nt-foto::after {
   content: "";
   position: absolute;

@@ -2,9 +2,9 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Button from "../../components/Button/Button";
 import { api } from "../../services/api";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Image as IconeImagem } from "lucide-react";
 import { normalizar } from "../../data/busca";
-import { ESPORTES, srcSetDaFoto } from "../../data/jogos";
+import { ESPORTES } from "../../data/jogos";
 import "./News.css";
 
 // uma fileira por esporte, na ordem do banner da home (mesmas cores dos títulos da home)
@@ -112,15 +112,9 @@ function Fileira({ fileira, lista, agora }) {
               aria-label={`${noticia.título} (abre em nova aba)`}
               className="nt-card w-full"
             >
-              <div className="nt-foto">
-                <img
-                  src={`${esporte.foto}-640.webp`}
-                  srcSet={srcSetDaFoto(esporte.foto)}
-                  sizes="300px"
-                  alt=""
-                  loading="lazy"
-                  className={esporte.foco}
-                />
+              {/* sem foto real da notícia: um ícone de imagem no lugar (nada de imagem gerada por ia) */}
+              <div className="nt-foto is-icone" aria-hidden="true">
+                <IconeImagem size={34} strokeWidth={1.5} />
               </div>
               <div className="nt-card-corpo">
                 <h3 className="nt-card-titulo">{noticia.título}</h3>
