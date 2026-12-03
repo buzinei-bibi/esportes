@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" role="img" aria-label="Escudo ilustrativo APV PINDA HANDEBOL FEM.">
+  <!-- escudo ilustrativo (não oficial), gerado para os dados de exemplo do painel -->
+  <defs><clipPath id="forma"><path d="M14 8 H86 L92 16 V60 C92 87 72 104 50 114 C28 104 8 87 8 60 V16 Z"/></clipPath></defs>
+  <path d="M14 8 H86 L92 16 V60 C92 87 72 104 50 114 C28 104 8 87 8 60 V16 Z" fill="none" stroke="#0b1020" stroke-width="7" stroke-linejoin="round"/>
+  <g clip-path="url(#forma)"><rect width="50" height="120" fill="#7a1e2b"/><rect x="50" width="50" height="120" fill="#ffffff"/></g>
+  <path d="M14 8 H86 L92 16 V60 C92 87 72 104 50 114 C28 104 8 87 8 60 V16 Z" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+  
+  <circle cx="50" cy="66" r="19" fill="#ffffff" stroke="#0b1020" stroke-width="2.5"/>
+  <circle cx="50" cy="66" r="13" fill="#fff" stroke="#7a1e2b" stroke-width="2.6"/>
+      <path d="M50 59.5 L56.2 64 L53.8 71.2 H46.2 L43.8 64 Z" fill="#7a1e2b"/>
+      <path d="M50 59.5 V53.4 M56.2 64 L62.3 62 M53.8 71.2 L57.6 76.4 M46.2 71.2 L42.4 76.4 M43.8 64 L37.7 62" stroke="#7a1e2b" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

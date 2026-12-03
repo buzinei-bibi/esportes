@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" role="img" aria-label="Escudo ilustrativo CRUZEIRO VÔLEI SP">
+  <!-- escudo ilustrativo (não oficial), gerado para os dados de exemplo do painel -->
+  <defs><clipPath id="forma"><path d="M10 22 Q50 2 90 22 V56 C90 84 71 104 50 114 C29 104 10 84 10 56 Z"/></clipPath></defs>
+  <path d="M10 22 Q50 2 90 22 V56 C90 84 71 104 50 114 C29 104 10 84 10 56 Z" fill="none" stroke="#0b1020" stroke-width="7" stroke-linejoin="round"/>
+  <g clip-path="url(#forma)"><rect width="50" height="120" fill="#ffd100"/><rect x="50" width="50" height="120" fill="#141414"/></g>
+  <path d="M10 22 Q50 2 90 22 V56 C90 84 71 104 50 114 C29 104 10 84 10 56 Z" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M0,-5 L1.2,-1.6 4.8,-1.5 1.9,0.6 2.9,4.1 0,2 -2.9,4.1 -1.9,0.6 -4.8,-1.5 -1.2,-1.6Z" fill="#ffffff" stroke="#0b1020" stroke-width="0.8" transform="translate(50 33) scale(1.15)"/>
+  <circle cx="50" cy="66" r="19" fill="#ffffff" stroke="#0b1020" stroke-width="2.5"/>
+  <circle cx="50" cy="66" r="13" fill="#fff" stroke="#141414" stroke-width="2.6"/>
+      <path d="M50 53.5 C45 60 45 68 50 74 M38.5 61 C45 64.5 55 64.5 61.5 61 M41 75 C46 70 51 63 50 53.5" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

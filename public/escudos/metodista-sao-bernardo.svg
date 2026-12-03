@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-104 -104 208 208" role="img" aria-label="Escudo Metodista São Bernardo">
+  <!-- símbolo da Universidade Metodista (usado pelo time de handebol Metodista/São Bernardo), redesenhado em svg simples -->
+  <circle r="101" fill="#ffffff" stroke="#29398f" stroke-width="5"/>
+  <g transform="scale(0.8)">
+    <!-- três braços a 120°, unidos no centro -->
+    <g fill="#29398f">
+      <rect id="braco" x="-31" y="-90" width="62" height="92" rx="6"/>
+      <use href="#braco" transform="rotate(120)"/>
+      <use href="#braco" transform="rotate(240)"/>
+      <circle r="38"/>
+    </g>
+    <!-- dois sulcos brancos na ponta de cada braço -->
+    <g stroke="#ffffff" stroke-width="6" fill="none">
+      <path id="sulcos" d="M-10.5 -96 V-46 M10.5 -96 V-46"/>
+      <use href="#sulcos" transform="rotate(120)"/>
+      <use href="#sulcos" transform="rotate(240)"/>
+    </g>
+    <!-- estrela amarela de 6 pontas no centro -->
+    <polygon points="0,-26 22.52,-13 22.52,13 0,26 -22.52,13 -22.52,-13" fill="#ffffff"/>
+    <polygon points="0,-19 5.25,-9.09 16.45,-9.5 10.5,0 16.45,9.5 5.25,9.09 0,19 -5.25,9.09 -16.45,9.5 -10.5,0 -16.45,-9.5 -5.25,-9.09" fill="#f7c21a"/>
+  </g>
+</svg>

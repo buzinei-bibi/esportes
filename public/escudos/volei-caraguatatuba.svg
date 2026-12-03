@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" role="img" aria-label="Escudo ilustrativo VÔLEI CARAGUATATUBA">
+  <!-- escudo ilustrativo (não oficial), gerado para os dados de exemplo do painel -->
+  <defs><clipPath id="forma"><path d="M50 4 L91 17 V58 C91 86 72 104 50 116 C28 104 9 86 9 58 V17 Z"/></clipPath></defs>
+  <path d="M50 4 L91 17 V58 C91 86 72 104 50 116 C28 104 9 86 9 58 V17 Z" fill="none" stroke="#0b1020" stroke-width="7" stroke-linejoin="round"/>
+  <g clip-path="url(#forma)"><rect width="100" height="120" fill="#0077c8"/><path d="M0 34 L50 66 L100 34 V54 L50 86 L0 54 Z" fill="#ffd100"/></g>
+  <path d="M50 4 L91 17 V58 C91 86 72 104 50 116 C28 104 9 86 9 58 V17 Z" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+  
+  <circle cx="50" cy="66" r="19" fill="#ffffff" stroke="#0b1020" stroke-width="2.5"/>
+  <circle cx="50" cy="66" r="13" fill="#fff" stroke="#0077c8" stroke-width="2.6"/>
+      <path d="M50 53.5 C45 60 45 68 50 74 M38.5 61 C45 64.5 55 64.5 61.5 61 M41 75 C46 70 51 63 50 53.5" fill="none" stroke="#0077c8" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
