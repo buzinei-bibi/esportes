@@ -132,7 +132,10 @@
 }
 .hs-data b { font: 800 1.6rem/1 var(--hs-display); }
 .hs-data span { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #dbeafe; }
-.hs-proximo-vs { margin-top: 3px; font: 800 1.15rem/1.1 var(--hs-display); letter-spacing: 0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hs-proximo-vs { display: flex; align-items: center; gap: 6px; min-width: 0; margin-top: 3px; font: 800 1.15rem/1.1 var(--hs-display); letter-spacing: 0.02em; white-space: nowrap; }
+.hs-proximo-vs > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* escudo do adversário: pequeno, do tamanho da letra */
+.hs-proximo-escudo { flex: none; width: 20px; height: 20px; object-fit: contain; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.4)); }
 .hs-proximo-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 4px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--hs-muted); }
 .hs-proximo-meta > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Clock, MapPin } from "lucide-react";
 import { ESPORTES, listarProximosJogos, horaAproximada } from "../../data/jogos";
 import { EscudoHandebol, EscudoVolei, EscudoTenisDeMesa } from "../Escudos/Escudos";
+import { escudoDaEquipe } from "../../data/escudos";
 import "./SobreSite.css";
 
 // abaixo do banner: explica o que é o portal e apresenta as equipes
@@ -43,6 +44,7 @@ function resumoCategoria(esporte, categoria) {
 function CardTime({ esporte, proximo }) {
   const Escudo = ESCUDOS[esporte.id];
   const categorias = esporte.dados.CATEGORIAS.map((c) => resumoCategoria(esporte, c));
+  const escudoAdversario = proximo ? escudoDaEquipe(proximo.adversário) : null;
 
   return (
     <Link to={esporte.rota} className="hs-card" aria-label={`${esporte.nome}: ver resultados e agenda`}>
@@ -66,7 +68,12 @@ function CardTime({ esporte, proximo }) {
           </div>
           <div className="min-w-0">
             <p className="hs-rotulo">próximo jogo · {proximo.categoria}</p>
-            <p className="hs-proximo-vs">vs {proximo.adversário}</p>
+            <p className="hs-proximo-vs">
+              vs
+              {/* escudo pequeno do adversário (some se ele ainda não tiver escudo) */}
+              {escudoAdversario && <img src={escudoAdversario} alt="" className="hs-proximo-escudo" loading="lazy" decoding="async" />}
+              <span>{proximo.adversário}</span>
+            </p>
             <p className="hs-proximo-meta">
               <span>
                 <Clock size={11} aria-hidden="true" /> {proximo.diaSemana} · {proximo.hora ? `por volta das ${horaAproximada(proximo.hora)}` : "horário a definir"}
