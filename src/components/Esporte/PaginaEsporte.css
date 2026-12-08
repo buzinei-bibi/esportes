@@ -459,8 +459,10 @@
 .esp-numero-rotulo { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: var(--esp-claro); }
 .esp-numero-extra { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--esp-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.esp-comps { display: grid; padding: 12px clamp(14px, 2vw, 18px) 20px; }
-.esp-comps li { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+/* minmax(0, 1fr) + min-width: 0: a linha nunca fica mais larga que o cartão
+   (antes o nome numa linha só empurrava a lista para fora e o cartão cortava o fim) */
+.esp-comps { display: grid; grid-template-columns: minmax(0, 1fr); padding: 12px clamp(14px, 2vw, 18px) 20px; }
+.esp-comps li { display: flex; align-items: center; gap: 14px; padding: 10px 0; min-width: 0; }
 .esp-comps li + li { border-top: 1px solid rgb(255 255 255 / 0.06); }
 .esp-comp-pos {
   display: grid;
@@ -475,7 +477,8 @@
   border: 1px solid color-mix(in srgb, var(--esp-accent) 55%, transparent);
 }
 .esp-comp-pos.is-vazio { color: var(--esp-muted); background: rgb(255 255 255 / 0.03); border-color: rgb(255 255 255 / 0.08); }
-.esp-comp-nome { font: 700 1rem/1.1 var(--esp-display); letter-spacing: 0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* nome inteiro: se não couber, quebra em mais linhas (em vez de cortar) */
+.esp-comp-nome { font: 700 1rem/1.1 var(--esp-display); letter-spacing: 0.02em; overflow-wrap: anywhere; }
 .esp-comp-info { margin-top: 2px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--esp-muted); }
 
 /* ---------- trilho de resultados (igual às fileiras de notícias) ---------- */
@@ -651,6 +654,9 @@
 }
 @media (max-width: 767px) {
   .esp-cal-lista { grid-template-columns: minmax(0, 1fr); }
+  /* no celular o resumo do topo (liga, últimos jogos, aproveitamento) some:
+     os mesmos números aparecem em "temporada em números" */
+  .esp-stats { display: none; }
 }
 @media (max-width: 640px) {
   .esp-trilho { grid-auto-columns: 80%; gap: 12px; }

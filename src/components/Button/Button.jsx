@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { destinoDaBusca } from "../../data/busca";
 import { createPortal } from "react-dom";
 import {
-  Accessibility,
+  CirclePersonArmsSpread,
   X,
   Contrast,
   ALargeSmall,
@@ -433,7 +433,7 @@ function Button({ espacoFinal = true }) {
             aria-controls="menu-acessibilidade"
             className="fixed top-[calc(50vh+24px)] right-2 z-9991 size-8 rounded-full bg-blue-700 shadow-lg shadow-black/40 flex items-center justify-center hover:bg-blue-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
           >
-            <Accessibility className="size-4" />
+            <CirclePersonArmsSpread className="size-4" />
             {totalAtivos > 0 && (
               <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-yellow-300 text-black text-[0.56rem] font-bold grid place-items-center">
                 {totalAtivos}
@@ -465,7 +465,7 @@ function Button({ espacoFinal = true }) {
               <div className="flex items-start justify-between gap-3 p-4 sm:p-5">
                 <div className="min-w-0">
                   <h2 className={`font-bold flex items-center gap-2 whitespace-nowrap ${g ? "text-xl" : "text-[0.9375rem]"}`}>
-                    <Accessibility className="size-[22px] shrink-0" />
+                    <CirclePersonArmsSpread className="size-[22px] shrink-0" />
                     MENU ACESSIBILIDADE
                   </h2>
                   <p className="text-[0.6875rem] text-blue-200/70 mt-1.5 flex items-center gap-1.5">
