@@ -49,7 +49,7 @@ function Cartao({ item }) {
   return (
     <li className="group flex min-w-0 items-center rounded-2xl bg-white/[0.04] ring-1 ring-white/10 transition hover:bg-white/[0.08] hover:ring-blue-500/40 focus-within:ring-blue-400">
       {item.externo ? (
-        <a href={item.link} target="_blank" rel="noopener noreferrer" className={classe} aria-label={`${item.nome}: abrir na wikipedia`}>
+        <a href={item.link} target="_blank" rel="noopener noreferrer" className={classe} aria-label={`${item.nome}: abre em outra aba`}>
           {conteudo}
         </a>
       ) : (

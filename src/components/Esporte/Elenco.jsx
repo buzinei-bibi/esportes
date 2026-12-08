@@ -74,7 +74,7 @@ export default function Elenco({ casa, categoria, titulo, SecaoTitulo }) {
           return (
             <li key={a.ID_ATLETA} className="min-w-0 rounded-2xl bg-white/[0.04] p-3 ring-1 ring-white/10">
               {link ? (
-                <a href={link} target="_blank" rel="noopener noreferrer" aria-label={`${a.NOME}: abrir na wikipedia`} className="block hover:opacity-90">
+                <a href={link} target="_blank" rel="noopener noreferrer" aria-label={`${a.NOME}: abre em outra aba`} className="block hover:opacity-90">
                   {conteudo}
                 </a>
               ) : (

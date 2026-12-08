@@ -293,7 +293,7 @@ export default function Busca({ aberto, fechar }) {
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-2">
                           <span className="truncate text-[0.9375rem] font-bold tracking-wide">{item.nome}</span>
-                          {item.externo && <i className="bi bi-box-arrow-up-right shrink-0 text-[0.65rem] text-slate-500" aria-label="abre a wikipedia" />}
+                          {item.externo && <i className="bi bi-box-arrow-up-right shrink-0 text-[0.65rem] text-slate-500" aria-label="abre em outra aba" />}
                         </span>
                         <span className="mt-0.5 flex items-center gap-1.5 text-[0.6875rem] font-semibold tracking-wider text-slate-400">
                           <span className="shrink-0 text-blue-300">{item.rotulo ?? item.tipo}</span>
@@ -348,15 +348,9 @@ export default function Busca({ aberto, fechar }) {
           )}
         </div>
 
-        {/* rodapé: atalhos e fonte dos jogadores */}
-        <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-2.5 text-[0.625rem] font-semibold tracking-wider text-slate-500 shrink-0">
-          <span className="hidden sm:block">↑ ↓ PARA ESCOLHER · ENTER PARA ABRIR · ESC PARA FECHAR</span>
-          <span>
-            JOGADORES(AS) VIA{" "}
-            <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer" className="text-slate-400 underline hover:text-white">
-              WIKIDATA
-            </a>
-          </span>
+        {/* rodapé: atalhos do teclado (no celular não tem teclado, então some) */}
+        <div className="hidden sm:block border-t border-white/10 px-4 py-2.5 text-[0.625rem] font-semibold tracking-wider text-slate-500 shrink-0">
+          ↑ ↓ PARA ESCOLHER · ENTER PARA ABRIR · ESC PARA FECHAR
         </div>
       </div>
     </div>,
