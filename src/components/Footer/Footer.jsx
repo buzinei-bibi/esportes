@@ -14,6 +14,7 @@ const LINKS = [
   { nome: "HOME", link: "/", icone: "bi-house-door-fill" },
   { nome: "CONTATO", link: "/Contato", icone: "bi-person-fill" },
   { nome: "NOTÍCIAS", link: "/News", icone: "bi-newspaper" },
+  { nome: "FAVORITOS", link: "/Favoritos", icone: "bi-star-fill" },
 ];
 
 // fontes do site (as mesmas do banner)

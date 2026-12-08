@@ -1,22 +1,35 @@
-import { Link, useNavigate } from "react-router-dom";
-import { destinoDaBusca } from "../../data/busca";
+import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
+import Busca from "../Busca/Busca";
+import useFavoritos from "../../hooks/useFavoritos";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [sportsOpen, setSportsOpen] = useState(false);
+  const [buscaAberta, setBuscaAberta] = useState(false);
   const topoRef = useRef(null);
-  const navigate = useNavigate();
 
-  // busca: Enter no campo leva para a página certa (esporte, contato, notícias...)
-  function buscar(e) {
-    e.preventDefault();
-    const campo = [...e.currentTarget.querySelectorAll("input")].find((c) => c.offsetParent !== null);
-    const destino = destinoDaBusca(campo?.value);
-    if (!destino) return;
-    navigate(destino);
-    campo.blur();
-  }
+  // atalhos para abrir a busca: "/" ou ctrl+k (fora de campos de texto)
+  useEffect(() => {
+    function atalho(e) {
+      const digitando = e.target.closest?.("input, textarea, select, [contenteditable='true']");
+      if ((e.key === "/" && !digitando) || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) {
+        e.preventDefault();
+        setBuscaAberta(true);
+      }
+    }
+    // outras partes do site também abrem a busca (ex.: botão PESQUISAR da página de favoritos)
+    const abrir = () => setBuscaAberta(true);
+    window.addEventListener("keydown", atalho);
+    window.addEventListener("esportes:abrir-busca", abrir);
+    return () => {
+      window.removeEventListener("keydown", atalho);
+      window.removeEventListener("esportes:abrir-busca", abrir);
+    };
+  }, []);
+
+  // quantos favoritos a pessoa tem (bolinha no ícone da estrela)
+  const favoritos = useFavoritos().length;
 
   // guarda a altura do header em --altura-header (o banner da home ocupa o resto da tela)
   useEffect(() => {
@@ -64,40 +77,26 @@ export default function Header() {
           </div>
           {/* coluna central: pesquisa (sempre no meio da tela) */}
           <div className="justify-self-center flex justify-center min-w-0">
-            <form role="search" aria-label="Busca do site" onSubmit={buscar} className="flex items-center bg-black border border-white/10 lg:border-blue-500/50 focus-within:border-blue-400 lg:shadow-[0_0_0_4px_rgb(59_130_246/0.12),0_10px_30px_-10px_rgb(37_99_235/0.5)] lg:focus-within:shadow-[0_0_0_4px_rgb(59_130_246/0.25),0_10px_30px_-10px_rgb(37_99_235/0.6)] rounded-xl md:rounded-2xl px-3 md:px-4 h-10 md:h-12 lg:h-14 w-[min(56vw,15rem)] sm:w-[min(50vw,18rem)] md:w-[clamp(16rem,40vw,28rem)] lg:w-120 xl:w-136 2xl:w-152 min-w-0 transition-[border-color,box-shadow] duration-200">
+            {/* parece o campo de antes, mas abre a janela de busca */}
+            <button
+              type="button"
+              onClick={() => setBuscaAberta(true)}
+              aria-haspopup="dialog"
+              aria-label="Pesquisar times, jogadores, jogos, campeonatos e notícias"
+              className="flex items-center bg-black border border-white/10 lg:border-blue-500/50 focus-within:border-blue-400 lg:shadow-[0_0_0_4px_rgb(59_130_246/0.12),0_10px_30px_-10px_rgb(37_99_235/0.5)] lg:focus-within:shadow-[0_0_0_4px_rgb(59_130_246/0.25),0_10px_30px_-10px_rgb(37_99_235/0.6)] rounded-xl md:rounded-2xl px-3 md:px-4 h-10 md:h-12 lg:h-14 w-[min(56vw,15rem)] sm:w-[min(50vw,18rem)] md:w-[clamp(16rem,40vw,28rem)] lg:w-120 xl:w-136 2xl:w-152 min-w-0 transition-[border-color,box-shadow] duration-200">
               <i className="bi bi-search text-white/80 lg:text-blue-300 mr-2 md:mr-3 shrink-0 text-sm md:text-lg"></i>
               {/* MOBILE: só até 767px */}
-              <input
-                type="search"
-                name="busca"
-                placeholder="pesquise"
-                aria-label="Pesquisar no site"
-                className="block md:hidden bg-transparent outline-none text-white placeholder-white/80 text-xs w-full min-w-0 uppercase text-center pr-5.5"
-              />
+              <span className="block md:hidden text-white/80 text-xs w-full min-w-0 uppercase text-center pr-5.5 truncate">pesquise</span>
 
               {/* TABLET: 768px até 1023px */}
-              <input
-                type="search"
-                name="busca"
-                placeholder="pesquise aqui"
-                aria-label="Pesquisar no site"
-                className="hidden md:block lg:hidden bg-transparent outline-none text-white placeholder-white/80 text-sm w-full min-w-0 uppercase text-center pr-7.5"
-              />
+              <span className="hidden md:block lg:hidden text-white/80 text-sm w-full min-w-0 uppercase text-center pr-7.5 truncate">pesquise aqui</span>
 
               {/* DESKTOP: 1024px+ — frase completa em destaque */}
-              <input
-                type="search"
-                name="busca"
-                placeholder="pesquise por partidas, competições, times..."
-                aria-label="Pesquisar partidas, competições e times"
-                className="hidden lg:block bg-transparent outline-none text-white placeholder-white/90 font-semibold tracking-wide text-[0.8125rem] xl:text-sm w-full min-w-0 uppercase text-center pr-7.5"
-              />
-
-              {/* com 3 campos no formulário, o Enter só envia se houver um botão de enviar */}
-              <button type="submit" tabIndex={-1} className="sr-only">
-                Buscar
-              </button>
-            </form>
+              <span className="hidden lg:block text-white/90 font-semibold tracking-wide text-[0.8125rem] xl:text-sm w-full min-w-0 uppercase text-center pr-7.5 truncate">
+                pesquise times, jogadores, jogos...
+              </span>
+            </button>
+            <Busca aberto={buscaAberta} fechar={() => setBuscaAberta(false)} />
           </div>
 
           {/* coluna direita: logo (mobile) + ícones desktop */}
@@ -205,6 +204,23 @@ export default function Header() {
               </Link>
 
               <Link
+                to="/Favoritos"
+                aria-label={favoritos ? `Favoritos (${favoritos})` : "Favoritos"}
+                title="Favoritos"
+                className="hover:text-blue-300 flex flex-col items-center gap-1"
+              >
+                <span className="relative">
+                  <i className={`bi ${favoritos ? "bi-star-fill" : "bi-star"} text-lg xl:text-xl`}></i>
+                  {favoritos > 0 && (
+                    <span aria-hidden="true" className="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 grid place-items-center rounded-full bg-blue-600 text-[0.5625rem] font-bold leading-none">
+                      {favoritos > 99 ? "99+" : favoritos}
+                    </span>
+                  )}
+                </span>
+                <span className="hidden xl:block text-[0.625rem] tracking-wider leading-none">FAVORITOS</span>
+              </Link>
+
+              <Link
                 to="/Contato"
                 aria-label="Contatos"
                 title="Contatos"
@@ -265,6 +281,16 @@ export default function Header() {
           >
             <i className="bi bi-person text-2xl"></i>
             CONTATOS
+          </Link>
+
+          <Link
+            to="/Favoritos"
+            onClick={() => setMenuOpen(false)}
+            className="hover:text-blue-300 flex items-center gap-3"
+          >
+            <i className={`bi ${favoritos ? "bi-star-fill" : "bi-star"} text-2xl`}></i>
+            FAVORITOS
+            {favoritos > 0 && <span className="ml-auto rounded-full bg-blue-600 px-2 py-0.5 text-xs">{favoritos}</span>}
           </Link>
 
           <Link

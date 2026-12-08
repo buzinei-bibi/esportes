@@ -9,6 +9,7 @@ import Handebol from "./pages/Handebol/Handebol";
 import Volleyball from "./pages/Volleyball/Volleyball";
 import Tabletennis from "./pages/Tabletennis/Tabletennis";
 import Redes from "./pages/Redes/Redes";
+import Favoritos from "./pages/Favoritos/Favoritos";
 
 function App() {
   const { pathname } = useLocation();
@@ -33,6 +34,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/Contato" element={<Contato />} />
           <Route path="/News" element={<News />} />
+          <Route path="/Favoritos" element={<Favoritos />} />
           <Route path="/Button" element={<Button />} />
           <Route path="/Handebol" element={<Handebol />} />
           <Route path="/Volleyball" element={<Volleyball />} />

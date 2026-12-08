@@ -12,8 +12,10 @@ export async function api(caminho, { body, headers, ...opções } = {}) {
       headers: { "Content-Type": "application/json", ...headers },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
-  } catch {
-    throw new Error("não foi possível falar com o servidor. confira se a api está rodando");
+  } catch (erro) {
+    // pedido cancelado de propósito (ex.: a pessoa continuou digitando na busca): não é erro de conexão
+    if (erro.name === "AbortError") throw erro;
+    throw new Error("não foi possível falar com o servidor. confira se a api está rodando", { cause: erro });
   }
 
   let json;
