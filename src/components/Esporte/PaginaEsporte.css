@@ -46,7 +46,7 @@
 
 .esp-titulo {
   font-family: var(--esp-display);
-  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-size: clamp(3rem, calc(7vw * var(--a11y-escala, 1)), 5.5rem);
   line-height: 0.9;
   font-weight: 800;
 }
@@ -59,7 +59,7 @@
 .esp-sub {
   margin-top: 0.9rem;
   font-weight: 500;
-  font-size: clamp(0.85rem, 1.4vw, 1rem);
+  font-size: clamp(0.85rem, calc(1.4vw * var(--a11y-escala, 1)), 1rem);
   letter-spacing: 0.04em;
   color: #bfdbfe;
 }
@@ -108,7 +108,7 @@
   border: 1px solid rgb(255 255 255 / 0.1);
 }
 .esp-stat > div { transform: skewX(14deg); padding: 12px clamp(16px, 2vw, 24px); }
-.esp-stat-rotulo { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: var(--esp-muted); }
+.esp-stat-rotulo { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.14em; color: var(--esp-muted); }
 .esp-stat-valor { margin-top: 4px; font: 800 2rem/1 var(--esp-display); }
 .esp-stat-valor small { margin-left: 5px; font-size: 0.95rem; color: var(--esp-claro); }
 .esp-forma { display: flex; gap: 5px; margin-top: 7px; }
@@ -119,7 +119,7 @@
   align-items: center;
   gap: 12px;
   font-family: var(--esp-display);
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-size: clamp(1.5rem, calc(2.6vw * var(--a11y-escala, 1)), 2rem);
   font-weight: 800;
   line-height: 1;
   color: var(--esp-cor, var(--esp-claro));
@@ -155,7 +155,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 18px clamp(16px, 2vw, 22px) 0;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.14em;
 }
@@ -168,7 +168,7 @@
   gap: 8px 14px;
   padding: 14px clamp(16px, 2vw, 22px) 20px;
   border-top: 1px solid rgb(255 255 255 / 0.08);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: rgb(219 234 254 / 0.8);
@@ -217,13 +217,13 @@
 .esp-times-lado.is-fora { color: #cbd5e1; }
 .esp-times-x { font-size: 0.8em; color: var(--esp-claro); }
 
-.esp-time-nome { font: 700 clamp(0.9rem, 1.4vw, 1.1rem)/1.05 var(--esp-display); letter-spacing: 0.02em; }
+.esp-time-nome { font: 700 clamp(0.9rem, calc(1.4vw * var(--a11y-escala, 1)), 1.1rem)/1.05 var(--esp-display); letter-spacing: 0.02em; }
 .esp-time-nome.is-fora { color: #cbd5e1; }
 .esp-gols {
   display: flex;
   align-items: center;
   gap: clamp(8px, 1.2vw, 14px);
-  font: 800 clamp(3.4rem, 6vw, 5.4rem)/1 var(--esp-display);
+  font: 800 clamp(3.4rem, calc(6vw * var(--a11y-escala, 1)), 5.4rem)/1 var(--esp-display);
   font-variant-numeric: tabular-nums;
 }
 .esp-gols .is-menor { color: #64748b; }
@@ -247,7 +247,7 @@
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  font: 800 12px var(--esp-display);
+  font: 800 0.75rem var(--esp-display);
 }
 .esp-vd.is-v { color: var(--esp-v); background: rgb(52 211 153 / 0.16); box-shadow: inset 0 0 0 1px rgb(52 211 153 / 0.4); }
 .esp-vd.is-d { color: var(--esp-d); background: rgb(248 113 113 / 0.16); box-shadow: inset 0 0 0 1px rgb(248 113 113 / 0.4); }
@@ -266,8 +266,8 @@
   background: rgb(255 255 255 / 0.04);
   border: 1px solid rgb(255 255 255 / 0.08);
 }
-.esp-contagem-item b { display: block; font: 800 clamp(1.7rem, 3vw, 2.3rem)/1 var(--esp-display); font-variant-numeric: tabular-nums; }
-.esp-contagem-item span { font-size: 9.5px; font-weight: 700; letter-spacing: 0.16em; color: var(--esp-muted); }
+.esp-contagem-item b { display: block; font: 800 clamp(1.7rem, calc(3vw * var(--a11y-escala, 1)), 2.3rem)/1 var(--esp-display); font-variant-numeric: tabular-nums; }
+.esp-contagem-item span { font-size: 0.5938rem; font-weight: 700; letter-spacing: 0.16em; color: var(--esp-muted); }
 
 .esp-confronto {
   display: flex;
@@ -277,7 +277,7 @@
   gap: 4px 12px;
   padding: 18px clamp(14px, 2vw, 22px) 6px;
   text-align: center;
-  font: 800 clamp(1.15rem, 2vw, 1.5rem)/1.05 var(--esp-display);
+  font: 800 clamp(1.15rem, calc(2vw * var(--a11y-escala, 1)), 1.5rem)/1.05 var(--esp-display);
 }
 .esp-confronto .esp-times { justify-content: center; gap: 6px 12px; }
 .esp-confronto .esp-times-lado { gap: 8px; }
@@ -288,7 +288,7 @@
   justify-content: center;
   gap: 6px 18px;
   padding: 4px clamp(14px, 2vw, 22px) 18px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--esp-muted);
@@ -299,7 +299,7 @@
   margin-top: -10px;
   padding: 0 clamp(14px, 2vw, 22px) 16px;
   text-align: center;
-  font-size: 9.5px;
+  font-size: 0.5938rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--esp-muted);
@@ -363,7 +363,7 @@
 }
 .esp-link:hover { color: #fff; }
 .esp-link:focus-visible { outline: 2px solid var(--esp-claro); outline-offset: 3px; border-radius: 4px; }
-.esp-aviso { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--esp-muted); }
+.esp-aviso { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; color: var(--esp-muted); }
 .esp-aviso.is-livre { color: var(--esp-v); }
 
 .esp-chip {
@@ -395,9 +395,9 @@
 }
 .esp-data-bloco { flex: none; min-width: 52px; text-align: center; padding-right: 14px; border-right: 1px solid rgb(255 255 255 / 0.1); }
 .esp-data-bloco b { display: block; font: 800 1.6rem/1 var(--esp-display); }
-.esp-data-bloco span { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: var(--esp-claro); }
+.esp-data-bloco span { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.14em; color: var(--esp-claro); }
 .esp-depois-info { flex: 1; min-width: 0; }
-.esp-depois-comp { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #93c5fd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.esp-depois-comp { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.14em; color: #93c5fd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .esp-depois-jogo { margin-top: 3px; font: 700 1.05rem/1.1 var(--esp-display); }
 
 /* faixa de informações curtas dentro dos cards (tabela, retrospecto...) */
@@ -411,7 +411,7 @@
 }
 .esp-contexto-item { padding: 10px 8px; text-align: center; min-width: 0; }
 .esp-contexto-item + .esp-contexto-item { border-left: 1px solid rgb(255 255 255 / 0.07); }
-.esp-contexto dt { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--esp-muted); }
+.esp-contexto dt { font-size: 0.5938rem; font-weight: 700; letter-spacing: 0.14em; color: var(--esp-muted); }
 .esp-contexto dd { margin-top: 3px; font: 800 1.05rem/1.1 var(--esp-display); letter-spacing: 0.03em; font-variant-numeric: tabular-nums; }
 
 /* placar por tempo / por set no card do último resultado */
@@ -421,7 +421,7 @@
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 8px;
-  font-size: 9.5px;
+  font-size: 0.5938rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--esp-muted);
@@ -433,7 +433,7 @@
   align-items: center;
   gap: 10px;
 }
-.esp-periodo-rotulo { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #bfdbfe; }
+.esp-periodo-rotulo { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; color: #bfdbfe; }
 .esp-periodo b { font: 800 1rem/1 var(--esp-display); text-align: center; font-variant-numeric: tabular-nums; }
 .esp-periodo b.is-menor { color: #64748b; }
 .esp-periodo-barra { display: flex; gap: 3px; height: 8px; }
@@ -455,9 +455,9 @@
   transition: border-color 0.3s, transform 0.4s var(--esp-ease);
 }
 .esp-numero:hover { border-color: rgb(147 197 253 / 0.5); transform: translateY(-3px); }
-.esp-numero b { font: 800 clamp(1.9rem, 3vw, 2.5rem)/1 var(--esp-display); font-variant-numeric: tabular-nums; }
-.esp-numero-rotulo { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: var(--esp-claro); }
-.esp-numero-extra { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--esp-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.esp-numero b { font: 800 clamp(1.9rem, calc(3vw * var(--a11y-escala, 1)), 2.5rem)/1 var(--esp-display); font-variant-numeric: tabular-nums; }
+.esp-numero-rotulo { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.14em; color: var(--esp-claro); }
+.esp-numero-extra { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.08em; color: var(--esp-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* minmax(0, 1fr) + min-width: 0: a linha nunca fica mais larga que o cartão
    (antes o nome numa linha só empurrava a lista para fora e o cartão cortava o fim) */
@@ -479,7 +479,7 @@
 .esp-comp-pos.is-vazio { color: var(--esp-muted); background: rgb(255 255 255 / 0.03); border-color: rgb(255 255 255 / 0.08); }
 /* nome inteiro: se não couber, quebra em mais linhas (em vez de cortar) */
 .esp-comp-nome { font: 700 1rem/1.1 var(--esp-display); letter-spacing: 0.02em; overflow-wrap: anywhere; }
-.esp-comp-info { margin-top: 2px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--esp-muted); }
+.esp-comp-info { margin-top: 2px; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.08em; color: var(--esp-muted); }
 
 /* ---------- trilho de resultados (igual às fileiras de notícias) ---------- */
 .esp-seta {
@@ -526,7 +526,7 @@
 .esp-mini::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
 .esp-mini.is-v::before { background: var(--esp-v); }
 .esp-mini.is-d::before { background: var(--esp-d); }
-.esp-mini-topo { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; }
+.esp-mini-topo { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 4px; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.12em; }
 .esp-mini-topo span:first-child { color: #93c5fd; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .esp-mini-topo span:last-child { flex: none; color: var(--esp-muted); }
 .esp-mini-linha { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 700 1.05rem/1.1 var(--esp-display); }
@@ -543,7 +543,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 10px;
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--esp-muted);
@@ -553,13 +553,13 @@
 /* ---------- seletor com setas (classificação e confrontos) ---------- */
 .esp-seletor { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px clamp(14px, 2vw, 18px) 8px; }
 .esp-seletor-texto { flex: 1; min-width: 0; text-align: center; }
-.esp-seletor-rotulo { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--esp-muted); }
+.esp-seletor-rotulo { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.16em; color: var(--esp-muted); }
 .esp-seletor-nome { font: 800 1.1rem/1.15 var(--esp-display); letter-spacing: 0.03em; }
-.esp-seletor-conta { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; color: var(--esp-muted); }
+.esp-seletor-conta { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.1em; color: var(--esp-muted); }
 
 /* ---------- classificação ---------- */
-.esp-tabela { width: 100%; border-collapse: collapse; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
-.esp-tabela th { padding: 10px 8px; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: var(--esp-muted); text-align: center; }
+.esp-tabela { width: 100%; border-collapse: collapse; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; }
+.esp-tabela th { padding: 10px 8px; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.14em; color: var(--esp-muted); text-align: center; }
 .esp-tabela td { padding: 10px 8px; border-top: 1px solid rgb(255 255 255 / 0.06); text-align: center; font-variant-numeric: tabular-nums; }
 .esp-tabela :is(th, td):first-child { padding-left: clamp(14px, 2vw, 18px); text-align: left; }
 .esp-tabela :is(th, td):nth-child(2) { text-align: left; }
@@ -573,13 +573,13 @@
 .esp-tabela tr.is-casa td:first-child { box-shadow: inset 4px 0 0 var(--esp-accent); color: #fff; }
 .esp-tabela tr.is-corte td { border-top: 1px dashed rgb(255 255 255 / 0.18); }
 
-.esp-vazio { padding: 34px 20px 40px; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.7; color: var(--esp-muted); }
+.esp-vazio { padding: 34px 20px 40px; text-align: center; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.7; color: var(--esp-muted); }
 
 /* ---------- confrontos ---------- */
 .esp-duelo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 16px 22px 18px; }
 .esp-duelo-escudos { display: flex; align-items: center; gap: 8px; }
 .esp-duelo-num { font: 800 3.4rem/1 var(--esp-display); text-align: center; font-variant-numeric: tabular-nums; }
-.esp-duelo-rotulo { margin-top: 4px; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--esp-muted); }
+.esp-duelo-rotulo { margin-top: 4px; text-align: center; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.16em; color: var(--esp-muted); }
 .esp-barra { display: flex; height: 8px; margin: 0 22px; border-radius: 99px; overflow: hidden; background: rgb(255 255 255 / 0.08); }
 .esp-barra i { display: block; transition: width 0.6s var(--esp-ease); }
 .esp-historico { display: grid; gap: 8px; padding: 18px clamp(14px, 2vw, 18px) 22px; }
@@ -593,8 +593,8 @@
   border: 1px solid rgb(255 255 255 / 0.07);
 }
 .esp-historico-info { flex: 1; min-width: 0; }
-.esp-historico-info p:first-child { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: #93c5fd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.esp-historico-info p:last-child { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--esp-muted); }
+.esp-historico-info p:first-child { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.12em; color: #93c5fd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.esp-historico-info p:last-child { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.08em; color: var(--esp-muted); }
 .esp-historico b { font: 800 1.2rem var(--esp-display); font-variant-numeric: tabular-nums; }
 
 /* ---------- calendário ---------- */
@@ -621,14 +621,14 @@
 /* jogos em grade: um do lado do outro e, quando acaba a linha, embaixo */
 .esp-cal-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .esp-cal-data b { font-size: 1.5rem; }
-.esp-cal-data small { display: block; margin-top: 1px; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; color: var(--esp-muted); }
+.esp-cal-data small { display: block; margin-top: 1px; font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.1em; color: var(--esp-muted); }
 .esp-cal-meta {
   display: flex;
   align-items: center;
   gap: 4px 10px;
   min-width: 0;
   margin-top: 4px;
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: #94a3b8;

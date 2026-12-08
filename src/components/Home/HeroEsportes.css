@@ -109,7 +109,7 @@
 
 .he-title {
   font-family: var(--he-display);
-  font-size: clamp(3rem, min(6vw, 10.5svh), 6rem);
+  font-size: clamp(3rem, min(calc(6vw * var(--a11y-escala, 1)), 10.5svh), 6rem);
   line-height: 0.88;
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -124,7 +124,7 @@
   color: #94a3b8;
   font-family: var(--he-texto);
   font-weight: 500;
-  font-size: clamp(0.8rem, 1.55vw, 0.95rem);
+  font-size: clamp(0.8rem, calc(1.55vw * var(--a11y-escala, 1)), 0.95rem);
   letter-spacing: 0.03em;
   line-height: 1.55;
 }
@@ -493,8 +493,8 @@
   .he-escudo { height: 40px; margin-bottom: 1rem; }
   .he-visual-slide { width: min(78vw, 32svh, 300px); }
   .he-copy { align-self: start; }
-  .he-title { font-size: clamp(2.6rem, 12vw, 3.4rem); margin-bottom: 0.7rem; }
-  .he-text { margin-bottom: 1.25rem; font-size: clamp(0.6rem, 3.3vw, 0.85rem); letter-spacing: 0.01em; }
+  .he-title { font-size: clamp(2.6rem, calc(12vw * var(--a11y-escala, 1)), 3.4rem); margin-bottom: 0.7rem; }
+  .he-text { margin-bottom: 1.25rem; font-size: clamp(0.6rem, calc(3.3vw * var(--a11y-escala, 1)), 0.85rem); letter-spacing: 0.01em; }
   .he-cta { padding: 11px 22px; font-size: 0.95rem; }
   .he-cards { gap: 6px; }
   .he-card-inner { align-items: center; padding: 13px 6px; text-align: center; }

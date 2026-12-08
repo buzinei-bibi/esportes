@@ -82,7 +82,7 @@
   align-items: center;
   gap: 10px;
   margin-top: clamp(1.75rem, 5vh, 2.75rem);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   color: #93c5fd;
@@ -90,7 +90,7 @@
 .lk-sobretitulo::before,
 .lk-sobretitulo::after { content: ""; width: 28px; height: 4px; border-radius: 4px; background: #60a5fa; }
 
-.lk-titulo { margin-top: 0.7rem; font: 800 clamp(2.6rem, 6.5vw, 5rem)/0.92 var(--lk-display); }
+.lk-titulo { margin-top: 0.7rem; font: 800 clamp(2.6rem, calc(6.5vw * var(--a11y-escala, 1)), 5rem)/0.92 var(--lk-display); }
 .lk-titulo em { font-style: normal; color: #60a5fa; }
 
 /* as três redes (destacam os botões nos cards) */
@@ -142,8 +142,8 @@
 
 .lk-escudo { width: auto; height: 88px; filter: drop-shadow(0 10px 22px rgb(0 0 0 / 0.45)); transition: transform 0.5s var(--lk-ease); }
 .lk-card:hover .lk-escudo { transform: translateY(-4px) scale(1.04); }
-.lk-card-esporte { margin-top: 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: var(--lk-esporte-claro); }
-.lk-card-time { margin-top: 4px; font: 800 clamp(1.45rem, 2.2vw, 1.8rem)/1.05 var(--lk-display); }
+.lk-card-esporte { margin-top: 16px; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.2em; color: var(--lk-esporte-claro); }
+.lk-card-time { margin-top: 4px; font: 800 clamp(1.45rem, calc(2.2vw * var(--a11y-escala, 1)), 1.8rem)/1.05 var(--lk-display); }
 
 /* botões de link (no hover a cor da rede preenche da esquerda, como nos cards do contato) */
 .lk-links { display: grid; gap: 10px; width: 100%; margin-top: 20px; }
@@ -194,7 +194,7 @@
 /* rede escolhida no rodapé/contato: botão já aparece destacado */
 .lk-link.is-destaque { border-color: var(--lk-rede); box-shadow: 0 0 0 1px var(--lk-rede), 0 10px 26px -12px var(--lk-rede); }
 
-.lk-falta { margin-top: 14px; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: #64748b; }
+.lk-falta { margin-top: 14px; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.12em; color: #64748b; }
 
 /* ---------- rodapé da página ---------- */
 .lk-rodape { margin-top: 2.5rem; text-align: center; }

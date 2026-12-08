@@ -50,7 +50,7 @@ export default function Footer() {
     <footer id="contatos" className={`relative w-full bg-linear-to-r from-slate-950 via-blue-950 to-slate-900 uppercase text-white ${TEXTO}`}>
       {/* mesmo recuo lateral do header: o logo do rodapé fica na mesma linha do logo do topo */}
       <div className="w-full px-3 sm:px-4 md:px-6 lg:px-10 pt-7 pb-20 sm:pb-4">
-        <div className="relative grid gap-7 md:grid-cols-2 md:gap-x-12 md:gap-y-6 lg:grid-cols-[1fr_auto_1fr] lg:items-center xl:gap-x-16">
+        <div className="relative grid grid-cols-[minmax(0,1fr)] gap-7 md:grid-cols-2 md:gap-x-12 md:gap-y-6 lg:grid-cols-[1fr_auto_1fr] lg:items-center xl:gap-x-16">
           {/* MARCA: logo separado do texto. No desktop largo o logo fica na borda (alinhado ao do header)
               e o texto se aproxima da navegação */}
           <div className="flex flex-col items-center text-center gap-5 md:flex-row md:items-center md:text-left md:gap-10 lg:gap-14 xl:justify-self-end">

@@ -18,9 +18,9 @@ body {
    ================================================================ */
 
 /* ---- texto maior: escala tudo que usa rem ---- */
-html[data-a11y-texto="1"] { font-size: 112.5%; }
-html[data-a11y-texto="2"] { font-size: 125%; }
-html[data-a11y-texto="3"] { font-size: 150%; }
+html[data-a11y-texto="1"] { font-size: 112.5%; --a11y-escala: 1.125; }
+html[data-a11y-texto="2"] { font-size: 125%; --a11y-escala: 1.25; }
+html[data-a11y-texto="3"] { font-size: 150%; --a11y-escala: 1.5; }
 
 /* ---- zoom da página (o menu fica fora do #root) ---- */
 html[data-a11y-zoom="1"] #root { zoom: 1.15; }

@@ -33,7 +33,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   color: #93c5fd;
@@ -42,13 +42,13 @@
 .hs-titulo {
   margin-top: 0.9rem;
   max-width: 18ch;
-  font: 800 clamp(2.4rem, 5vw, 4.25rem)/0.92 var(--hs-display);
+  font: 800 clamp(2.4rem, calc(5vw * var(--a11y-escala, 1)), 4.25rem)/0.92 var(--hs-display);
 }
 .hs-titulo em { font-style: normal; color: #60a5fa; }
 .hs-texto {
   margin-top: 1rem;
   max-width: 46ch;
-  font-size: clamp(0.85rem, 1.3vw, 0.98rem);
+  font-size: clamp(0.85rem, calc(1.3vw * var(--a11y-escala, 1)), 0.98rem);
   font-weight: 500;
   line-height: 1.6;
   letter-spacing: 0.04em;
@@ -66,7 +66,7 @@
 }
 .hs-numeros dt,
 .hs-numeros dd { transform: skewX(14deg); }
-.hs-numeros dt { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: var(--hs-muted); }
+.hs-numeros dt { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.14em; color: var(--hs-muted); }
 .hs-numeros dd { margin-top: 4px; font: 800 2.3rem/1 var(--hs-display); }
 
 /* ---------- card de cada time ---------- */
@@ -104,11 +104,11 @@
 /* cabeçalho */
 .hs-card-topo { display: flex; align-items: center; gap: 16px; }
 .hs-escudo { flex: none; width: 58px; height: 64px; filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.45)); }
-.hs-card-nome { font: 800 clamp(1.7rem, 2.4vw, 2.1rem)/1 var(--hs-display); color: var(--hs-claro); }
-.hs-card-time { margin-top: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: var(--hs-muted); }
+.hs-card-nome { font: 800 clamp(1.7rem, calc(2.4vw * var(--a11y-escala, 1)), 2.1rem)/1 var(--hs-display); color: var(--hs-claro); }
+.hs-card-time { margin-top: 4px; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.14em; color: var(--hs-muted); }
 
 /* rótulo pequeno */
-.hs-rotulo { font-size: 9.5px; font-weight: 700; letter-spacing: 0.16em; color: var(--hs-claro); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hs-rotulo { font-size: 0.5938rem; font-weight: 700; letter-spacing: 0.16em; color: var(--hs-claro); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* próximo jogo */
 .hs-proximo {
@@ -131,12 +131,12 @@
   border: 1px solid color-mix(in srgb, var(--hs-accent) 55%, transparent);
 }
 .hs-data b { font: 800 1.6rem/1 var(--hs-display); }
-.hs-data span { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #dbeafe; }
+.hs-data span { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.14em; color: #dbeafe; }
 .hs-proximo-vs { display: flex; align-items: center; gap: 7px; min-width: 0; margin-top: 3px; font: 800 1.15rem/1.1 var(--hs-display); letter-spacing: 0.02em; white-space: nowrap; }
 .hs-proximo-vs > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 /* escudo do adversário: pequeno, um pouco maior que a letra */
 .hs-proximo-escudo { flex: none; width: 26px; height: 26px; object-fit: contain; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.4)); }
-.hs-proximo-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 4px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--hs-muted); }
+.hs-proximo-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 4px; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.08em; color: var(--hs-muted); }
 .hs-proximo-meta > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 
 /* categorias: posição e último resultado */
@@ -149,12 +149,12 @@
   padding: 9px 2px;
 }
 .hs-categorias li + li { border-top: 1px solid rgb(255 255 255 / 0.07); }
-.hs-categorias .hs-cat-cabecalho { padding-block: 0 6px; font-size: 9px; font-weight: 700; letter-spacing: 0.16em; color: var(--hs-muted); }
+.hs-categorias .hs-cat-cabecalho { padding-block: 0 6px; font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.16em; color: var(--hs-muted); }
 .hs-cat-cabecalho span:nth-child(2) { text-align: right; }
 .hs-cat-cabecalho span:nth-child(3) { min-width: 64px; text-align: right; }
 .hs-cat-ultimo { min-width: 64px; justify-content: flex-end; }
-.hs-cat-nome { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; color: #dbeafe; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hs-cat-pos { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--hs-muted); white-space: nowrap; }
+.hs-cat-nome { font-size: 0.6563rem; font-weight: 700; letter-spacing: 0.1em; color: #dbeafe; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hs-cat-pos { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.08em; color: var(--hs-muted); white-space: nowrap; }
 .hs-cat-pos b { font: 800 1.05rem var(--hs-display); color: #fff; }
 .hs-cat-ultimo { display: inline-flex; align-items: center; gap: 6px; font: 800 1rem var(--hs-display); font-variant-numeric: tabular-nums; }
 .hs-vd {
@@ -163,7 +163,7 @@
   width: 20px;
   height: 20px;
   border-radius: 6px;
-  font: 800 11px var(--hs-display);
+  font: 800 0.6875rem var(--hs-display);
 }
 .hs-vd.is-v { color: #34d399; background: rgb(52 211 153 / 0.16); box-shadow: inset 0 0 0 1px rgb(52 211 153 / 0.4); }
 .hs-vd.is-d { color: #f87171; background: rgb(248 113 113 / 0.16); box-shadow: inset 0 0 0 1px rgb(248 113 113 / 0.4); }

@@ -44,7 +44,7 @@
 
 .nt-titulo {
   font-family: var(--nt-display);
-  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-size: clamp(3rem, calc(7vw * var(--a11y-escala, 1)), 5.5rem);
   line-height: 0.9;
   font-weight: 800;
 }
@@ -62,7 +62,7 @@
   align-items: center;
   gap: 12px;
   font-family: var(--nt-display);
-  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-size: clamp(1.6rem, calc(3vw * var(--a11y-escala, 1)), 2.25rem);
   font-weight: 800;
   line-height: 1;
   color: var(--nt-accent);
@@ -226,7 +226,7 @@
 .nt-sub {
   margin-top: 0.9rem;
   font-weight: 500;
-  font-size: clamp(0.85rem, 1.4vw, 1rem);
+  font-size: clamp(0.85rem, calc(1.4vw * var(--a11y-escala, 1)), 1rem);
   letter-spacing: 0.04em;
   color: #bfdbfe;
   opacity: 0;

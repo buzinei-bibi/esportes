@@ -86,7 +86,7 @@
 
 .ct-titulo {
   font-family: var(--ct-display);
-  font-size: clamp(3rem, min(6vw, 10.5svh), 6rem);
+  font-size: clamp(3rem, min(calc(6vw * var(--a11y-escala, 1)), 10.5svh), 6rem);
   line-height: 0.88;
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -99,7 +99,7 @@
   margin-bottom: 1.75rem;
   color: #94a3b8;
   font-weight: 500;
-  font-size: clamp(0.8rem, 1.55vw, 0.95rem);
+  font-size: clamp(0.8rem, calc(1.55vw * var(--a11y-escala, 1)), 0.95rem);
   letter-spacing: 0.03em;
 }
 
@@ -264,7 +264,7 @@
   margin-top: 2px;
   font-family: var(--ct-display);
   font-weight: 700;
-  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-size: clamp(0.95rem, calc(1.3vw * var(--a11y-escala, 1)), 1.15rem);
   letter-spacing: 0.03em;
   line-height: 1.15;
   overflow-wrap: anywhere;
@@ -281,7 +281,7 @@
 }
 .ct-subtitulo {
   font-family: var(--ct-display);
-  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-size: clamp(2.2rem, calc(4vw * var(--a11y-escala, 1)), 3.5rem);
   line-height: 0.92;
   font-weight: 800;
 }
@@ -460,7 +460,7 @@ select.ct-campo option { background: #0b1530; }
   .ct-hero { height: auto; }
   .ct-palco { grid-template-columns: 1fr; gap: 0.5rem; padding-top: 1.25rem; }
   .ct-cena { order: -1; width: min(64vw, 30svh, 260px); }
-  .ct-titulo { font-size: clamp(2.6rem, 12vw, 3.4rem); margin-bottom: 0.7rem; }
+  .ct-titulo { font-size: clamp(2.6rem, calc(12vw * var(--a11y-escala, 1)), 3.4rem); margin-bottom: 0.7rem; }
   .ct-frase { white-space: normal; font-size: 0.85rem; margin-bottom: 1.25rem; }
   .ct-botao, .ct-link { font-size: 0.95rem; }
   .ct-cards { flex-direction: column; padding-bottom: 2rem; }
