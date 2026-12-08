@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import Button from "../Button/Button";
+import Elenco from "./Elenco";
 import {
   ChevronLeft,
   ChevronRight,
@@ -931,11 +932,12 @@ function Calendario({ dados, titulo, casa, EscudoCasa }) {
   titulos: troca os nomes das seções (as chaves de TITULOS_PADRAO)
   escudo: o componente do escudo do time (src/components/Escudos)
 */
-const ORDEM_PADRAO = ["destaque", "resultados", "temporada", "tabelas", "calendario"];
+const ORDEM_PADRAO = ["destaque", "resultados", "temporada", "elenco", "tabelas", "calendario"];
 const TITULOS_PADRAO = {
   ultimo: "último resultado",
   proximo: "próximo jogo",
   temporada: "temporada em números",
+  elenco: "elenco",
   resultados: "resultados",
   classificacao: "classificação",
   confrontos: "confrontos",
@@ -1019,6 +1021,8 @@ export default function PaginaEsporte({ esporte, titulo, destaque, cores, ordem 
     temporada: () =>
       resultados.length > 0 && <Temporada dados={dados} resultados={resultados} casa={TIME_CASA} titulo={t.temporada} />,
     calendario: () => <Calendario dados={dados} titulo={t.calendario} casa={TIME_CASA} EscudoCasa={escudo} />,
+    // atletas cadastrados no painel; sem nenhum, a seção não aparece
+    elenco: () => <Elenco casa={TIME_CASA} categoria={categoria} titulo={t.elenco} SecaoTitulo={SecaoTitulo} />,
   };
 
   return (
@@ -1065,7 +1069,8 @@ export default function PaginaEsporte({ esporte, titulo, destaque, cores, ordem 
             const conteudo = blocos[bloco](invertido === "invertido");
             if (!conteudo) return null;
             return (
-              <div key={bloco} className={i > 0 ? "mt-12 sm:mt-14" : ""}>
+              // empty:hidden: bloco que não mostrou nada (ex.: elenco sem atletas) não deixa espaço sobrando
+              <div key={bloco} className={`empty:hidden ${i > 0 ? "mt-12 sm:mt-14" : ""}`}>
                 {conteudo}
               </div>
             );
