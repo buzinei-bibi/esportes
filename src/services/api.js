@@ -3,7 +3,7 @@
 const API = (import.meta.env.VITE_API_URL ?? "http://localhost:8080").replace(/\/$/, "");
 
 // api("/esportes/?modalidade=handebol")
-// api("/contatos/", { method: "POST", body: { nome, email, assunto, mensagem } })
+// api("/contatos/", { method: "POST", body: { nome, email, telefone, assunto, mensagem } })
 export async function api(caminho, { body, headers, ...opções } = {}) {
   let resposta;
   try {

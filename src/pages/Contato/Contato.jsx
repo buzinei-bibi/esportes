@@ -166,6 +166,8 @@ function Contato() {
         body: {
           nome: dados.get("nome"),
           email: dados.get("email"),
+          // opcional: vazio não vai
+          telefone: dados.get("telefone") || undefined,
           assunto: dados.get("assunto"),
           mensagem: dados.get("mensagem"),
         },
@@ -298,6 +300,10 @@ function Contato() {
             <div>
               <label htmlFor="ct-email" className="ct-rotulo">E-MAIL</label>
               <input id="ct-email" name="email" type="email" required placeholder="SEU E-MAIL" autoComplete="email" className="ct-campo normal-case placeholder:uppercase" />
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="ct-telefone" className="ct-rotulo">TELEFONE <span className="opacity-70">(OPCIONAL)</span></label>
+              <input id="ct-telefone" name="telefone" type="tel" inputMode="tel" maxLength={20} pattern={"[0-9\\(\\)\\+\\s\\-]{8,20}"} title="SÓ NÚMEROS, ESPAÇO, PARÊNTESES, + E -" placeholder="(12) 99123-4567" autoComplete="tel" className="ct-campo" />
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="ct-assunto" className="ct-rotulo">ASSUNTO</label>
