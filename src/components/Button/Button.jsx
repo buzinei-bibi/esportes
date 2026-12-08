@@ -457,21 +457,21 @@ function Button({ espacoFinal = true }) {
             aria-label="Menu de acessibilidade"
             inert={!menuAberto}
             className={`fixed top-0 right-0 h-dvh w-[88%] flex flex-col bg-[#131829] scheme-dark z-9996 shadow-2xl transition-[translate,max-width] duration-300 ${
-              g ? "max-w-[23rem]" : "max-w-[18rem]"
+              g ? "max-w-[23rem]" : "max-w-[15rem] sm:max-w-[18rem]"
             } ${menuAberto ? "translate-x-0" : "translate-x-full"}`}
           >
             {/* cabeçalho */}
             <div className="shrink-0 bg-blue-950">
               {/* no celular (até sm) o menu é mais compacto; no computador e no modo superdimensionado, maior */}
-              <div className={`flex items-start justify-between gap-3 ${g ? "p-4 sm:p-5" : "p-3 sm:p-5"}`}>
+              <div className={`flex items-start justify-between gap-3 ${g ? "p-4 sm:p-5" : "px-2.5 py-2 sm:p-5"}`}>
                 <div className="min-w-0">
-                  <h2 className={`font-bold flex items-center gap-2 whitespace-nowrap ${g ? "text-xl" : "text-[0.875rem] sm:text-[0.9375rem]"}`}>
-                    <CirclePersonArmsSpread className={`shrink-0 ${g ? "size-[22px]" : "size-[18px] sm:size-[22px]"}`} />
+                  <h2 className={`font-bold flex items-center gap-2 whitespace-nowrap ${g ? "text-xl" : "text-[0.75rem] sm:text-[0.9375rem]"}`}>
+                    <CirclePersonArmsSpread className={`shrink-0 ${g ? "size-[22px]" : "size-[15px] sm:size-[22px]"}`} />
                     MENU ACESSIBILIDADE
                   </h2>
-                  <p className={`text-[0.6875rem] text-blue-200/70 flex items-center gap-1.5 ${g ? "mt-1.5" : "mt-1 sm:mt-1.5"}`}>
+                  <p className={`text-blue-200/70 flex items-center gap-1.5 ${g ? "text-[0.6875rem] mt-1.5" : "text-[0.5625rem] sm:text-[0.6875rem] mt-0.5 sm:mt-1.5"}`}>
                     ATALHO
-                    <kbd className="font-sans font-semibold text-white bg-white/10 border border-white/15 rounded-md px-1.5 py-0.5">
+                    <kbd className="font-sans font-semibold text-white bg-white/10 border border-white/15 rounded-md px-1 sm:px-1.5 py-px sm:py-0.5">
                       CTRL + L
                     </kbd>
                   </p>
@@ -480,14 +480,14 @@ function Button({ espacoFinal = true }) {
                   ref={fecharRef}
                   onClick={() => setMenuAberto(false)}
                   aria-label="Fechar menu de acessibilidade"
-                  className="size-9 sm:size-10 rounded-full border border-white/30 flex items-center justify-center hover:bg-white hover:text-blue-950 transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
+                  className={`${g ? "size-10" : "size-7 sm:size-10"} rounded-full border border-white/30 flex items-center justify-center hover:bg-white hover:text-blue-950 transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300`}
                 >
-                  <X size={18} />
+                  <X className={g ? "size-[18px]" : "size-3.5 sm:size-[18px]"} />
                 </button>
               </div>
 
-              <div className={`flex items-center justify-between gap-3 border-t border-white/10 ${g ? "px-4 sm:px-5 py-3" : "px-3 sm:px-5 py-2 sm:py-3"}`}>
-                <span id="rotulo-menu-grande" className={`font-semibold ${g ? "text-sm" : "text-xs"}`}>
+              <div className={`flex items-center justify-between gap-3 border-t border-white/10 ${g ? "px-4 sm:px-5 py-3" : "px-2.5 sm:px-5 py-1.5 sm:py-3"}`}>
+                <span id="rotulo-menu-grande" className={`font-semibold ${g ? "text-sm" : "text-[0.625rem] sm:text-xs"}`}>
                   MENU SUPERDIMENSIONADO
                 </span>
                 <button
@@ -495,13 +495,13 @@ function Button({ espacoFinal = true }) {
                   aria-checked={g}
                   aria-labelledby="rotulo-menu-grande"
                   onClick={() => alternar("grande")}
-                  className={`relative w-11 h-6 rounded-full transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${
+                  className={`relative ${g ? "w-11 h-6" : "w-9 h-5 sm:w-11 sm:h-6"} rounded-full transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${
                     g ? "bg-blue-500" : "bg-white/20"
                   }`}
                 >
                   <span
-                    className={`absolute top-1 left-1 size-4 rounded-full bg-white shadow transition-transform duration-200 ${
-                      g ? "translate-x-5" : ""
+                    className={`absolute rounded-full bg-white shadow transition-transform duration-200 ${
+                      g ? "top-1 left-1 size-4 translate-x-5" : "top-0.5 left-0.5 size-4 sm:top-1 sm:left-1"
                     }`}
                   />
                 </button>
@@ -509,13 +509,13 @@ function Button({ espacoFinal = true }) {
             </div>
 
             {/* opções */}
-            <div className={`flex-1 min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:#000_transparent] ${g ? "px-4 sm:px-5 py-4 space-y-4" : "px-3 sm:px-5 py-3 sm:py-4 space-y-3 sm:space-y-4"}`}>
+            <div className={`flex-1 min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:#000_transparent] ${g ? "px-4 sm:px-5 py-4 space-y-4" : "px-2.5 sm:px-5 py-2 sm:py-4 space-y-2 sm:space-y-4"}`}>
               {secoes.map((secao) => (
                 <section key={secao.titulo} aria-label={secao.titulo}>
-                  <h3 className={`font-semibold tracking-[0.14em] text-blue-200/60 ${g ? "text-xs mb-2.5" : "text-[0.625rem] mb-1.5 sm:mb-2.5"}`}>
+                  <h3 className={`font-semibold tracking-[0.14em] text-blue-200/60 ${g ? "text-xs mb-2.5" : "text-[0.5625rem] sm:text-[0.625rem] mb-1 sm:mb-2.5"}`}>
                     {secao.titulo}
                   </h3>
-                  <div className={`grid grid-cols-2 ${g ? "gap-2" : "gap-1.5 sm:gap-2"}`}>
+                  <div className={`grid grid-cols-2 ${g ? "gap-2" : "gap-1 sm:gap-2"}`}>
                     {secao.itens.map((item) => (
                       <Card
                         key={item.chave}
@@ -542,22 +542,22 @@ function Button({ espacoFinal = true }) {
             {aviso && (
               <p
                 role="status"
-                className="shrink-0 mx-4 sm:mx-5 mb-2 rounded-xl border border-blue-500/40 bg-blue-600/15 px-3 py-2 text-[0.6875rem] leading-snug text-blue-100"
+                className="shrink-0 mx-2.5 sm:mx-5 mb-2 rounded-xl border border-blue-500/40 bg-blue-600/15 px-2.5 sm:px-3 py-1.5 sm:py-2 text-[0.625rem] sm:text-[0.6875rem] leading-snug text-blue-100"
               >
                 {aviso}
               </p>
             )}
 
             {/* rodapé fixo */}
-            <div className={`shrink-0 border-t border-white/10 bg-[#131829] pb-[max(0.75rem,env(safe-area-inset-bottom))] ${g ? "px-4 sm:px-5 pt-3" : "px-3 sm:px-5 pt-2.5 sm:pt-3"}`}>
+            <div className={`shrink-0 border-t border-white/10 bg-[#131829] pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] ${g ? "px-4 sm:px-5 pt-3" : "px-2.5 sm:px-5 pt-2 sm:pt-3"}`}>
               <button
                 onClick={redefinirConfiguracoes}
                 disabled={totalAtivos === 0}
                 className={`w-full rounded-xl border border-white/15 bg-white/5 hover:bg-blue-600 hover:border-blue-600 disabled:opacity-40 disabled:hover:bg-white/5 disabled:hover:border-white/15 transition-colors font-bold flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${
-                  g ? "h-14 text-sm" : "h-10 sm:h-12 text-xs"
+                  g ? "h-14 text-sm" : "h-8 sm:h-12 text-[0.625rem] sm:text-xs"
                 }`}
               >
-                <RotateCcw size={16} className="shrink-0" />
+                <RotateCcw className={`shrink-0 ${g ? "size-4" : "size-3 sm:size-4"}`} />
                 REDEFINIR CONFIGURAÇÕES
                 {totalAtivos > 0 && (
                   <span className="text-blue-200/80 font-semibold">({totalAtivos})</span>
@@ -583,7 +583,7 @@ function Card({ icon: Icone, titulo, ativo, onClick, niveis, nivel, grande }) {
       className={`group relative border text-center flex flex-col items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${
         grande
           ? "rounded-2xl px-2 min-h-28 gap-2 py-3.5"
-          : "rounded-xl sm:rounded-2xl px-1.5 sm:px-2 min-h-[3.75rem] sm:min-h-[4.5rem] gap-1 sm:gap-1.5 py-2 sm:py-2.5"
+          : "rounded-lg sm:rounded-2xl px-1 sm:px-2 min-h-[3.1rem] sm:min-h-[4.5rem] gap-0.5 sm:gap-1.5 py-1.5 sm:py-2.5"
       } ${
         ativo
           ? "bg-blue-600/20 border-blue-500"
@@ -592,20 +592,20 @@ function Card({ icon: Icone, titulo, ativo, onClick, niveis, nivel, grande }) {
     >
       {/* selo de ativo (opções liga/desliga) */}
       {ativo && !niveis && (
-        <span className={`absolute rounded-full bg-blue-500 grid place-items-center ${grande ? "top-2 right-2 size-4" : "top-1.5 right-1.5 size-3.5 sm:top-2 sm:right-2 sm:size-4"}`}>
-          <Check size={10} strokeWidth={3} />
+        <span className={`absolute rounded-full bg-blue-500 grid place-items-center ${grande ? "top-2 right-2 size-4" : "top-1 right-1 size-3 sm:top-2 sm:right-2 sm:size-4"}`}>
+          <Check strokeWidth={3} className={grande ? "size-2.5" : "size-2 sm:size-2.5"} />
         </span>
       )}
 
       <span
         className={`grid place-items-center transition-colors ${
-          grande ? "rounded-xl size-10" : "rounded-lg sm:rounded-xl size-7 sm:size-8"
+          grande ? "rounded-xl size-10" : "rounded-md sm:rounded-xl size-6 sm:size-8"
         } ${ativo ? "bg-blue-600 text-white" : "bg-white/[0.06] text-white/85 group-hover:text-white"}`}
       >
-        <Icone className={grande ? "size-5" : "size-3.5 sm:size-4"} />
+        <Icone className={grande ? "size-5" : "size-3 sm:size-4"} />
       </span>
 
-      <span className={`font-semibold leading-tight tracking-wide ${grande ? "text-sm" : "text-[0.625rem] sm:text-[0.6875rem]"}`}>
+      <span className={`font-semibold leading-tight tracking-wide ${grande ? "text-sm" : "text-[0.5625rem] sm:text-[0.6875rem]"}`}>
         {titulo}
       </span>
 
@@ -617,13 +617,13 @@ function Card({ icon: Icone, titulo, ativo, onClick, niveis, nivel, grande }) {
               <span
                 key={i}
                 className={`h-1 rounded-full transition-all ${
-                  i < nivel ? "w-3 bg-blue-400" : "w-1.5 bg-white/20"
+                  i < nivel ? (grande ? "w-3" : "w-2 sm:w-3") + " bg-blue-400" : "w-1.5 bg-white/20"
                 }`}
               />
             ))}
           </span>
           {nomeNivel && (
-            <span className={`font-semibold text-blue-300 ${grande ? "text-xs" : "text-[0.5625rem]"}`}>
+            <span className={`font-semibold text-blue-300 ${grande ? "text-xs" : "text-[0.5rem] sm:text-[0.5625rem]"}`}>
               {nomeNivel}
             </span>
           )}
