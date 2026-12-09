@@ -8,8 +8,11 @@ import "./HeroEsportes.css";
 // escudo do time de cada modalidade (a chave é o id em ESPORTES)
 const ESCUDOS = { handebol: EscudoHandebol, volei: EscudoVolei, "tenis-de-mesa": EscudoTenisDeMesa };
 
-// tempo de cada slide: troca logo depois da jogada (gol, saque, toque na bola)
-const DURACAO_MS = { handebol: 3400, volei: 2800, "tenis-de-mesa": 2900 };
+// tempo de cada slide. a jogada é rápida: no handebol e no vôlei ela acontece nos primeiros ~60%
+// e a cena segura o final (bola no gol, bola no chão) até a troca; no tênis de mesa o slide mostra
+// duas trocas de bola seguidas (RALLY_MS cada)
+const DURACAO_MS = { handebol: 2400, volei: 2000, "tenis-de-mesa": 2000 };
+const RALLY_MS = 1000;
 
 // texto de cada slide (a ordem segue ESPORTES): nome do esporte + frase de impacto
 const SLIDES = {
@@ -130,12 +133,13 @@ function CenaVolei() {
       {/* chão */}
       <line x1="0" y1="361" x2="400" y2="361" stroke="var(--he-accent)" strokeWidth="2" opacity=".35" />
 
-      {/* rede vista de lado: poste, malha, fita e antena listrada */}
-      <line x1="200" y1="150" x2="200" y2="361" stroke="#94a3b8" strokeWidth="5" />
-      <rect x="193" y="156" width="14" height="92" fill="url(#he-rede-vb)" opacity=".7" />
-      <rect x="191" y="150" width="18" height="8" fill="#f8fafc" />
-      <line x1="200" y1="150" x2="200" y2="116" stroke="#f8fafc" strokeWidth="4" />
-      <line x1="200" y1="150" x2="200" y2="116" stroke="var(--he-accent)" strokeWidth="4" strokeDasharray="8.5 8.5" />
+      {/* rede vista de lado: poste, malha, fita e antena listrada.
+          mais baixa para a bola do saque passar por cima sem raspar (fita em y 186, antena até y 160) */}
+      <line x1="200" y1="186" x2="200" y2="361" stroke="#94a3b8" strokeWidth="5" />
+      <rect x="193" y="192" width="14" height="70" fill="url(#he-rede-vb)" opacity=".7" />
+      <rect x="191" y="186" width="18" height="8" fill="#f8fafc" />
+      <line x1="200" y1="186" x2="200" y2="160" stroke="#f8fafc" strokeWidth="4" />
+      <line x1="200" y1="186" x2="200" y2="160" stroke="var(--he-accent)" strokeWidth="4" strokeDasharray="6.5 6.5" />
 
       <ellipse className="vb-sombra" cx="0" cy="0" rx="30" ry="6" fill="#000" opacity=".35" />
       <ellipse className="vb-poeira" cx="325" cy="361" rx="34" ry="7" fill="none" stroke="var(--he-accent)" strokeWidth="3" />
@@ -158,7 +162,30 @@ function CenaVolei() {
   );
 }
 
-// tênis de mesa: a bola quica, a raquete rebate e ela quica na mesa do adversário; aí o banner volta para o handebol
+// raquete no estilo do emoji 🏓 (desenhada em SVG para ficar igual em todo aparelho), já na escala da mesa.
+// a origem é a ponta do cabo: é em volta dela que a raquete gira. cor = sufixo dos gradientes ("azul" ou "vermelha")
+function Raquete({ cor }) {
+  return (
+    <g transform="scale(.3)">
+      {/* cabo (fica por baixo da face) */}
+      <g transform="rotate(-45)">
+        <rect x="-13" y="-96" width="26" height="96" rx="13" fill="url(#he-g-cabo)" />
+        <ellipse cx="0" cy="-3" rx="13" ry="7" fill="#818cf8" />
+      </g>
+      {/* espessura da lâmina */}
+      <circle cx="-69" cy="-71" r="52" fill={cor === "azul" ? "#93c5fd" : "#fca5a5"} />
+      {/* face com borracha de pinos e brilho */}
+      <circle cx="-75" cy="-77" r="51" fill={`url(#he-g-face-${cor})`} />
+      <g clipPath="url(#he-recorte-face)">
+        <rect x="-126" y="-128" width="102" height="102" fill={`url(#he-pinos-${cor})`} />
+        <ellipse cx="-91" cy="-101" rx="26" ry="15" fill="#fff" opacity=".22" transform="rotate(-35 -91 -101)" />
+      </g>
+    </g>
+  );
+}
+
+// tênis de mesa: o adversário (raquete vermelha, à esquerda) bate, a bola quica do lado direito,
+// a raquete azul devolve e a bola quica de volta do lado esquerdo; aí o banner volta para o handebol
 function CenaTenisDeMesa() {
   return (
     <svg viewBox="0 0 400 400" className="he-cena">
@@ -167,19 +194,26 @@ function CenaTenisDeMesa() {
           <stop offset="0" stopColor="#ffffff" />
           <stop offset="1" stopColor="#d0d7e2" />
         </radialGradient>
-        {/* raquete no estilo do emoji 🏓, desenhada em SVG para ficar igual em todo aparelho */}
-        <radialGradient id="he-g-face" cx="35%" cy="30%" r="80%">
+        <radialGradient id="he-g-face-azul" cx="35%" cy="30%" r="80%">
           <stop offset="0" stopColor="#60a5fa" />
           <stop offset=".55" stopColor="#2563eb" />
           <stop offset="1" stopColor="#1e40af" />
+        </radialGradient>
+        <radialGradient id="he-g-face-vermelha" cx="35%" cy="30%" r="80%">
+          <stop offset="0" stopColor="#f87171" />
+          <stop offset=".55" stopColor="#dc2626" />
+          <stop offset="1" stopColor="#991b1b" />
         </radialGradient>
         <linearGradient id="he-g-cabo" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#a5b4fc" />
           <stop offset=".5" stopColor="#e0e7ff" />
           <stop offset="1" stopColor="#a5b4fc" />
         </linearGradient>
-        <pattern id="he-pinos" width="7" height="7" patternUnits="userSpaceOnUse">
+        <pattern id="he-pinos-azul" width="7" height="7" patternUnits="userSpaceOnUse">
           <circle cx="3.5" cy="3.5" r="1.3" fill="#1e3a8a" opacity=".35" />
+        </pattern>
+        <pattern id="he-pinos-vermelha" width="7" height="7" patternUnits="userSpaceOnUse">
+          <circle cx="3.5" cy="3.5" r="1.3" fill="#7f1d1d" opacity=".35" />
         </pattern>
         <clipPath id="he-recorte-face">
           <circle cx="-75" cy="-77" r="51" />
@@ -189,44 +223,54 @@ function CenaTenisDeMesa() {
       {/* mesa com rede */}
       <polygon points="0,300 400,300 400,330 0,330" fill="#0f2a5c" />
       <line x1="0" y1="300" x2="400" y2="300" stroke="#f8fafc" strokeWidth="3" />
-      <rect x="196" y="270" width="8" height="30" fill="#cbd5e1" opacity=".8" />
-      <rect x="160" y="270" width="80" height="4" fill="#f8fafc" opacity=".9" />
+      {/* rede vista de lado: fina e baixa, com a fita branca em cima */}
+      <rect x="198.5" y="283" width="3" height="17" fill="#cbd5e1" opacity=".7" />
+      <rect x="197" y="281" width="6" height="3" rx="1" fill="#f8fafc" opacity=".9" />
       <line x1="200" y1="330" x2="200" y2="380" stroke="#1e293b" strokeWidth="8" />
 
-      <ellipse className="tt-sombra" cx="0" cy="0" rx="5" ry="1.6" fill="#000" opacity=".45" />
-      <ellipse className="tt-quique" cx="100" cy="300" rx="12" ry="3" fill="none" stroke="#f8fafc" strokeWidth="1.5" />
+      {/* a sombra anda junto com a bola para os lados e muda de tamanho com a altura */}
+      <g className="tt-bola-x">
+        <ellipse className="tt-sombra" cx="0" cy="0" rx="5" ry="1.6" fill="#000" opacity=".45" />
+      </g>
+      {/* marca do quique em cada lado da mesa */}
+      <ellipse className="tt-quique-dir" cx="245" cy="300" rx="12" ry="3" fill="none" stroke="#f8fafc" strokeWidth="1.5" />
+      <ellipse className="tt-quique" cx="160" cy="300" rx="12" ry="3" fill="none" stroke="#f8fafc" strokeWidth="1.5" />
 
-      {/* mini raquete azul no estilo do emoji 🏓 (cabe sobre a mesa); gira a partir da ponta do cabo */}
-      <g transform="translate(318 294)">
-        <g className="tt-raquete">
-          <g transform="scale(.3)">
-            {/* cabo (fica por baixo da face) */}
-            <g transform="rotate(-45)">
-              <rect x="-13" y="-96" width="26" height="96" rx="13" fill="url(#he-g-cabo)" />
-              <ellipse cx="0" cy="-3" rx="13" ry="7" fill="#818cf8" />
-            </g>
-            {/* espessura da lâmina */}
-            <circle cx="-69" cy="-71" r="52" fill="#93c5fd" />
-            {/* face com borracha de pinos e brilho */}
-            <circle cx="-75" cy="-77" r="51" fill="url(#he-g-face)" />
-            <g clipPath="url(#he-recorte-face)">
-              <rect x="-126" y="-128" width="102" height="102" fill="url(#he-pinos)" />
-              <ellipse cx="-91" cy="-101" rx="26" ry="15" fill="#fff" opacity=".22" transform="rotate(-35 -91 -101)" />
-            </g>
+      {/* adversário: a mesma raquete espelhada, à esquerda */}
+      <g transform="translate(82 294)">
+        <g className="tt-raquete-esq">
+          <g transform="scale(-1 1)">
+            <Raquete cor="vermelha" />
           </g>
         </g>
       </g>
 
-      {/* estalo do toque */}
+      {/* raquete azul, à direita */}
+      <g transform="translate(318 294)">
+        <g className="tt-raquete">
+          <Raquete cor="azul" />
+        </g>
+      </g>
+
+      {/* estalo de cada toque */}
+      <g className="tt-estalo-esq" stroke="#f8fafc" strokeWidth="2" strokeLinecap="round">
+        <line x1="137" y1="264" x2="142" y2="259" />
+        <line x1="138" y1="274" x2="145" y2="274" />
+        <line x1="137" y1="284" x2="142" y2="289" />
+      </g>
       <g className="tt-estalo" stroke="#f8fafc" strokeWidth="2" strokeLinecap="round">
         <line x1="263" y1="264" x2="258" y2="259" />
         <line x1="262" y1="274" x2="255" y2="274" />
         <line x1="263" y1="284" x2="258" y2="289" />
       </g>
 
-      <g className="tt-bola">
-        <circle r="5" fill="url(#he-g-tt)" stroke="#94a3b8" strokeWidth=".7" />
-        <path d="M-4.1 -.9 Q 0 1.9 4.1 -.9" fill="none" stroke="#cbd5e1" strokeWidth=".7" />
+      {/* bola: o grupo de fora anda para os lados em velocidade constante (sem travar no meio),
+          o de dentro sobe e cai como com gravidade */}
+      <g className="tt-bola-x">
+        <g className="tt-bola-y">
+          <circle r="5" fill="url(#he-g-tt)" stroke="#94a3b8" strokeWidth=".7" />
+          <path d="M-4.1 -.9 Q 0 1.9 4.1 -.9" fill="none" stroke="#cbd5e1" strokeWidth=".7" />
+        </g>
       </g>
     </svg>
   );
@@ -295,7 +339,7 @@ function HeroEsportes() {
       aria-roledescription="carrossel"
       aria-label="Modalidades do portal"
       data-sport={esporte.id}
-      style={{ "--he-autoplay": `${DURACAO_MS[esporte.id]}ms` }}
+      style={{ "--he-autoplay": `${DURACAO_MS[esporte.id]}ms`, "--he-rally": `${RALLY_MS}ms` }}
       className={`he uppercase ${pausado ? "is-paused" : ""}`}
     >
       {/* faixa que varre a tela a cada troca (remonta para reiniciar) */}

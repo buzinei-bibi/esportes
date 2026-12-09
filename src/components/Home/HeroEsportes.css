@@ -238,14 +238,20 @@
 .vb-amassa { transform-box: fill-box; transform-origin: 50% 100%; }
 .vb-poeira,
 .vb-estalo,
-.tt-estalo { opacity: 0; }
+.tt-estalo,
+.tt-estalo-esq { opacity: 0; }
 .vb-poeira { transform-box: fill-box; transform-origin: center; }
-.tt-estalo { transform-box: fill-box; transform-origin: center; }
-.tt-quique { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.tt-bola { transform: translate(230px, 250px); }
-.tt-sombra { transform: translate(230px, 301px) scale(.6); }
+.tt-estalo,
+.tt-estalo-esq { transform-box: fill-box; transform-origin: center; }
+.tt-quique,
+.tt-quique-dir { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.tt-bola-x { transform: translateX(230px); }
+.tt-bola-y { transform: translateY(275px); }
+.tt-sombra { transform: translateY(301px) scale(.8); }
 /* gira em volta da ponta do cabo (origem do grupo) */
-.tt-raquete { transform-box: view-box; transform-origin: 0 0; transform: rotate(20deg); }
+.tt-raquete,
+.tt-raquete-esq { transform-box: view-box; transform-origin: 0 0; transform: rotate(20deg); }
+.tt-raquete-esq { transform: rotate(-20deg); }
 .hb-rede { transform-box: fill-box; transform-origin: 100% 50%; }
 
 /* as animações só rodam no slide ativo e recomeçam a cada troca */
@@ -261,113 +267,158 @@
 .he-visual-slide.is-active .vb-poeira { animation: vb-poeira var(--he-autoplay, 7s) ease-out infinite; }
 .he-visual-slide.is-active .vb-estalo { animation: vb-estalo var(--he-autoplay, 7s) ease-out infinite; }
 
-.he-visual-slide.is-active .tt-bola { animation: tt-bola var(--he-autoplay, 7s) linear infinite; }
-.he-visual-slide.is-active .tt-sombra { animation: tt-sombra var(--he-autoplay, 7s) linear infinite; }
-.he-visual-slide.is-active .tt-raquete { animation: tt-raquete var(--he-autoplay, 7s) linear infinite; }
-.he-visual-slide.is-active .tt-estalo { animation: tt-estalo var(--he-autoplay, 7s) ease-out infinite; }
-.he-visual-slide.is-active .tt-quique { animation: tt-quique var(--he-autoplay, 7s) ease-out infinite; }
+.he-visual-slide.is-active .tt-bola-x { animation: tt-bola-x var(--he-rally, 1s) linear infinite; }
+.he-visual-slide.is-active .tt-bola-y { animation: tt-bola-y var(--he-rally, 1s) linear infinite; }
+.he-visual-slide.is-active .tt-sombra { animation: tt-sombra var(--he-rally, 1s) linear infinite; }
+.he-visual-slide.is-active .tt-raquete { animation: tt-raquete var(--he-rally, 1s) linear infinite; }
+.he-visual-slide.is-active .tt-raquete-esq { animation: tt-raquete-esq var(--he-rally, 1s) linear infinite; }
+.he-visual-slide.is-active .tt-estalo-esq { animation: tt-estalo-esq var(--he-rally, 1s) ease-out infinite; }
+.he-visual-slide.is-active .tt-quique-dir { animation: tt-quique-dir var(--he-rally, 1s) ease-out infinite; }
+.he-visual-slide.is-active .tt-estalo { animation: tt-estalo var(--he-rally, 1s) ease-out infinite; }
+.he-visual-slide.is-active .tt-quique { animation: tt-quique var(--he-rally, 1s) ease-out infinite; }
 
-/* curvas: descendo acelera, subindo desacelera */
+/* curvas: descendo acelera, subindo desacelera.
+   handebol e vôlei: a jogada vai até ~60% do slide; do fim dela até 100% a cena fica parada no final */
+/* handebol: dois quiques, pega a bola e arremessa baixo e forte. a bola entra no gol por baixo do
+   travessão (o centro cruza a linha do gol, em x 215, por volta de y 275, longe do travessão em y 210),
+   bate na rede do fundo (49%) e cai; daí até a troca de slide fica parada no gol */
 @keyframes hb-bola {
-  0%   { transform: translate(55px, 230px); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
-  12%  { transform: translate(75px, 324px); animation-timing-function: cubic-bezier(0, 0, .5, 1); }
-  24%  { transform: translate(95px, 235px); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
-  36%  { transform: translate(115px, 324px); animation-timing-function: cubic-bezier(0, 0, .5, 1); }
-  52%  { transform: translate(150px, 180px); animation-timing-function: cubic-bezier(0, 0, .5, 1); }
-  60%  { transform: translate(165px, 158px); animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
-  80%  { transform: translate(318px, 255px); animation-timing-function: ease-out; }
-  84%  { transform: translate(328px, 258px); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
-  100% { transform: translate(332px, 324px); }
+  0%    { transform: translate(55px, 230px); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
+  7.5%  { transform: translate(75px, 324px); animation-timing-function: cubic-bezier(0, 0, .5, 1); }
+  15%   { transform: translate(95px, 235px); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
+  22.5% { transform: translate(115px, 324px); animation-timing-function: cubic-bezier(.2, .6, .5, 1); }
+  30%   { transform: translate(140px, 262px); animation-timing-function: linear; }
+  46%   { transform: translate(318px, 296px); animation-timing-function: cubic-bezier(0, 0, .5, 1); }
+  49%   { transform: translate(328px, 298px); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
+  58%, 100% { transform: translate(332px, 324px); }
 }
 @keyframes hb-sombra {
-  0%   { transform: translate(55px, 362px) scale(.55); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
-  12%  { transform: translate(75px, 362px) scale(1); animation-timing-function: cubic-bezier(0, 0, .5, 1); }
-  24%  { transform: translate(95px, 362px) scale(.6); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
-  36%  { transform: translate(115px, 362px) scale(1); animation-timing-function: cubic-bezier(0, 0, .5, 1); }
-  60%  { transform: translate(165px, 362px) scale(.35); }
-  80%  { transform: translate(318px, 362px) scale(.45); }
-  100% { transform: translate(332px, 362px) scale(1); }
+  0%    { transform: translate(55px, 362px) scale(.55); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
+  7.5%  { transform: translate(75px, 362px) scale(1); animation-timing-function: cubic-bezier(0, 0, .5, 1); }
+  15%   { transform: translate(95px, 362px) scale(.6); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
+  22.5% { transform: translate(115px, 362px) scale(1); animation-timing-function: cubic-bezier(.2, .6, .5, 1); }
+  30%   { transform: translate(140px, 362px) scale(.6); animation-timing-function: linear; }
+  46%   { transform: translate(318px, 362px) scale(.75); }
+  49%   { transform: translate(328px, 362px) scale(.75); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
+  58%, 100% { transform: translate(332px, 362px) scale(1); }
 }
 @keyframes hb-amassa {
-  0%, 10%, 14%, 34%, 38%, 100% { transform: none; }
-  12%, 36% { transform: scale(1.14, .82); }
+  0%, 6.25%, 8.75%, 21.25%, 23.75%, 62.5%, 100% { transform: none; }
+  7.5%, 22.5% { transform: scale(1.14, .82); }
 }
 @keyframes hb-rastro {
-  0%, 58% { opacity: 0; }
-  62%, 78% { opacity: .9; }
-  84%, 100% { opacity: 0; }
+  0%, 29% { opacity: 0; }
+  31%, 43% { opacity: .9; }
+  47%, 100% { opacity: 0; }
 }
 @keyframes hb-rede {
-  0%, 80% { transform: none; }
-  84% { transform: translateX(10px) scaleY(.96); }
-  92% { transform: translateX(-3px); }
-  100% { transform: none; }
+  0%, 46% { transform: none; }
+  49% { transform: translateX(10px) scaleY(.96); }
+  54% { transform: translateX(-3px); }
+  59%, 100% { transform: none; }
 }
 
+/* vôlei: saque viagem de jogo de verdade. a bola sobe rápido e é batida no alto (16%);
+   depois do toque ela sai MAIS rápida que na subida, passa por cima da rede, desce direto (30%),
+   dá um quique baixo e para (42%); daí até a troca de slide fica no chão.
+   a descida passa a uns 8 px da antena, sem raspar na rede */
 @keyframes vb-bola {
-  0%   { transform: translate(96px, 330px); opacity: 0; animation-timing-function: cubic-bezier(0, 0, .5, 1); }
-  8%   { transform: translate(96px, 300px); opacity: 1; animation-timing-function: cubic-bezier(0, 0, .5, 1); }
-  45%  { transform: translate(108px, 52px); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
-  58%  { transform: translate(122px, 78px); animation-timing-function: linear; }
-  74%  { transform: translate(205px, 66px); animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
-  100% { transform: translate(325px, 326px); opacity: 1; }
+  0%    { transform: translate(96px, 330px); opacity: 0; animation-timing-function: cubic-bezier(0, 0, .5, 1); }
+  4.8%  { transform: translate(96px, 300px); opacity: 1; animation-timing-function: linear; }
+  16%   { transform: translate(122px, 78px); animation-timing-function: linear; }
+  19.6% { transform: translate(215px, 85px); animation-timing-function: linear; }
+  30%   { transform: translate(325px, 326px); animation-timing-function: cubic-bezier(0, 0, .5, 1); }
+  36%   { transform: translate(345px, 292px); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
+  42%, 100% { transform: translate(360px, 326px); opacity: 1; }
 }
 @keyframes vb-sombra {
-  0%   { transform: translate(96px, 362px) scale(1); opacity: 0; }
-  8%   { transform: translate(96px, 362px) scale(.9); opacity: 1; }
-  45%  { transform: translate(108px, 362px) scale(.35); }
-  58%  { transform: translate(122px, 362px) scale(.4); }
-  74%  { transform: translate(205px, 362px) scale(.45); }
-  100% { transform: translate(325px, 362px) scale(1); opacity: 1; }
+  0%    { transform: translate(96px, 362px) scale(1); opacity: 0; }
+  4.8%  { transform: translate(96px, 362px) scale(.9); opacity: 1; animation-timing-function: linear; }
+  16%   { transform: translate(122px, 362px) scale(.4); animation-timing-function: linear; }
+  19.6% { transform: translate(215px, 362px) scale(.45); animation-timing-function: linear; }
+  30%   { transform: translate(325px, 362px) scale(1); animation-timing-function: cubic-bezier(0, 0, .5, 1); }
+  36%   { transform: translate(345px, 362px) scale(.85); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
+  42%, 100% { transform: translate(360px, 362px) scale(1); opacity: 1; }
 }
 @keyframes vb-amassa {
-  0%, 100% { transform: none; }
+  0%, 60%, 100% { transform: none; }
 }
 @keyframes vb-poeira {
-  0%, 100% { opacity: 0; }
+  0%, 60%, 100% { opacity: 0; }
 }
 @keyframes vb-estalo {
-  0%, 57% { opacity: 0; transform: scale(.5); }
-  59% { opacity: 1; transform: scale(1); }
-  70%, 100% { opacity: 0; transform: scale(1.4); }
+  0%, 15.5% { opacity: 0; transform: scale(.5); }
+  16.5% { opacity: 1; transform: scale(1); }
+  24%, 100% { opacity: 0; transform: scale(1.4); }
 }
 
-/* tênis de mesa: quica, a raquete toca na bola e o banner troca para o handebol */
-@keyframes tt-bola {
-  0%   { transform: translate(-20px, 170px); animation-timing-function: linear; }
-  24%  { transform: translate(100px, 185px); animation-timing-function: cubic-bezier(.4, 0, .9, .7); }
-  38%  { transform: translate(190px, 250px); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
-  46%  { transform: translate(240px, 295px); animation-timing-function: cubic-bezier(0, 0, .5, 1); }
-  62%  { transform: translate(271px, 274px); animation-timing-function: cubic-bezier(0, 0, .5, 1); }
-  76%  { transform: translate(185px, 236px); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
-  90%  { transform: translate(100px, 295px); animation-timing-function: cubic-bezier(0, 0, .5, 1); }
-  100% { transform: translate(70px, 272px); }
+/* tênis de mesa: troca de bola rápida, de profissional.
+   a vermelha (esquerda) bate em 5%, a bola quica do lado direito em 42%, a azul devolve em 50%
+   e a bola quica do lado esquerdo em 92%, voltando para a vermelha (o fim emenda com o começo);
+   aí o banner troca para o handebol.
+   para não travar no meio, o movimento é separado em dois:
+   - tt-bola-x: para os lados, em linha reta e velocidade constante (linear);
+   - tt-bola-y: altura, rasante (passa uns 8 px acima da fita da rede, em y 281),
+     subindo e freando até o topo e caindo cada vez mais rápido até a mesa */
+@keyframes tt-bola-x {
+  0%   { transform: translateX(140px); }
+  5%   { transform: translateX(129px); }
+  50%  { transform: translateX(271px); }
+  100% { transform: translateX(140px); }
 }
+@keyframes tt-bola-y {
+  0%   { transform: translateY(283px); animation-timing-function: cubic-bezier(0, 0, .58, 1); }
+  21%  { transform: translateY(262px); animation-timing-function: cubic-bezier(.42, 0, 1, 1); }
+  42%  { transform: translateY(295px); animation-timing-function: cubic-bezier(0, 0, .58, 1); }
+  69.5% { transform: translateY(260px); animation-timing-function: cubic-bezier(.42, 0, 1, 1); }
+  92.4% { transform: translateY(295px); animation-timing-function: linear; }
+  100% { transform: translateY(283px); }
+}
+/* sombra: maior quando a bola está perto da mesa */
 @keyframes tt-sombra {
-  0%   { transform: translate(-20px, 301px) scale(.4); }
-  24%  { transform: translate(100px, 301px) scale(.5); }
-  38%  { transform: translate(190px, 301px) scale(.7); }
-  46%  { transform: translate(240px, 301px) scale(1); }
-  62%  { transform: translate(271px, 301px) scale(.75); }
-  76%  { transform: translate(185px, 301px) scale(.5); }
-  90%  { transform: translate(100px, 301px) scale(1); }
-  100% { transform: translate(70px, 301px) scale(.7); }
+  0%   { transform: translateY(301px) scale(.85); animation-timing-function: cubic-bezier(0, 0, .58, 1); }
+  21%  { transform: translateY(301px) scale(.65); animation-timing-function: cubic-bezier(.42, 0, 1, 1); }
+  42%  { transform: translateY(301px) scale(1); animation-timing-function: cubic-bezier(0, 0, .58, 1); }
+  69.5% { transform: translateY(301px) scale(.65); animation-timing-function: cubic-bezier(.42, 0, 1, 1); }
+  92.4% { transform: translateY(301px) scale(1); animation-timing-function: linear; }
+  100% { transform: translateY(301px) scale(.85); }
 }
+/* azul (direita): prepara, bate em 50% e volta para a posição */
 @keyframes tt-raquete {
-  0%, 46% { transform: rotate(20deg); animation-timing-function: ease-out; }
-  56% { transform: rotate(30deg); animation-timing-function: cubic-bezier(.6, 0, 1, 1); }
-  62% { transform: rotate(-10deg); animation-timing-function: ease-out; }
-  72%, 100% { transform: rotate(-20deg); }
+  0%, 40% { transform: rotate(20deg); animation-timing-function: ease-out; }
+  45% { transform: rotate(30deg); animation-timing-function: cubic-bezier(.6, 0, 1, 1); }
+  50% { transform: rotate(-10deg); animation-timing-function: ease-out; }
+  60% { transform: rotate(-20deg); animation-timing-function: ease-in-out; }
+  80%, 100% { transform: rotate(20deg); }
+}
+/* vermelha (esquerda, espelhada: os ângulos são os da azul com o sinal trocado):
+   começa armada, bate em 5%, volta para a posição e se arma de novo no fim */
+@keyframes tt-raquete-esq {
+  0% { transform: rotate(-30deg); animation-timing-function: cubic-bezier(.6, 0, 1, 1); }
+  5% { transform: rotate(10deg); animation-timing-function: ease-out; }
+  14% { transform: rotate(20deg); animation-timing-function: ease-in-out; }
+  34%, 92% { transform: rotate(-20deg); animation-timing-function: ease-in; }
+  100% { transform: rotate(-30deg); }
+}
+@keyframes tt-quique-dir {
+  0%, 41% { opacity: 0; transform: scale(.4); }
+  43% { opacity: .9; transform: scale(.8); }
+  54%, 100% { opacity: 0; transform: scale(1.6); }
 }
 @keyframes tt-quique {
-  0%, 89% { opacity: 0; transform: scale(.4); }
-  91% { opacity: .9; transform: scale(.8); }
+  0%, 91.5% { opacity: 0; transform: scale(.4); }
+  93% { opacity: .9; transform: scale(.8); }
   100% { opacity: 0; transform: scale(1.6); }
 }
+@keyframes tt-estalo-esq {
+  0%, 4% { opacity: 0; transform: scale(.5); }
+  6% { opacity: 1; transform: scale(1); }
+  16%, 100% { opacity: 0; transform: scale(1.4); }
+}
 @keyframes tt-estalo {
-  0%, 61% { opacity: 0; transform: scale(.5); }
-  63% { opacity: 1; transform: scale(1); }
-  74%, 100% { opacity: 0; transform: scale(1.4); }
+  0%, 49% { opacity: 0; transform: scale(.5); }
+  51% { opacity: 1; transform: scale(1); }
+  62%, 100% { opacity: 0; transform: scale(1.4); }
 }
 
 /* faixa que varre a tela a cada troca */
