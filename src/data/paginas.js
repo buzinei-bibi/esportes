@@ -32,6 +32,14 @@ export const PAGINAS = {
     titulo: `favoritos · ${SITE}`,
     descricao: "os times, campeonatos e atletas que você salvou no taubaté esportes.",
   },
+  "/privacidade": {
+    titulo: `política de privacidade · ${SITE}`,
+    descricao: "quais dados o taubaté esportes coleta, para quê, por quanto tempo e como pedir para ver, corrigir ou apagar.",
+  },
+  "/termos": {
+    titulo: `termos de uso · ${SITE}`,
+    descricao: "as regras de uso do taubaté esportes, portal informativo e gratuito dos esportes de taubaté.",
+  },
   "/redes": {
     titulo: `redes das equipes · ${SITE}`,
     descricao: "instagram, facebook e sites oficiais das equipes de handebol, vôlei e tênis de mesa de taubaté.",

@@ -1,12 +1,14 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import Button from "../../components/Button/Button";
 import { EscudoHandebol, EscudoVolei, EscudoTenisDeMesa } from "../../components/Escudos/Escudos";
 import { REDES_SOCIAIS } from "../../data/jogos";
 import { api } from "../../services/api";
 import Armadilha from "../../components/Armadilha/Armadilha";
+import { EMAIL_CONTATO } from "../../data/contato";
 import "./Contato.css";
 
-const EMAIL = "ttéesportes@gmail.com";
+const EMAIL = EMAIL_CONTATO;
 const TELEFONE = "+55 (12) 12345-6789";
 // endereço da dona do site: a rua do Maracanã (exemplo: só a rua, sem número)
 const ENDERECO = "R. PROF. EURICO RABELO - MARACANÃ, RIO DE JANEIRO - RJ, 20271-150";
@@ -149,6 +151,8 @@ function CenaContato() {
 function Contato() {
   const [assunto, setAssunto] = useState("");
   const [idLocal, setIdLocal] = useState("site");
+  // o mapa do google só carrega depois do clique: antes disso nada vai para o google (privacidade)
+  const [mapaLiberado, setMapaLiberado] = useState(false);
   const local = LOCAIS.find((l) => l.id === idLocal);
   const [status, setStatus] = useState("");
   const [enviando, setEnviando] = useState(false);
@@ -343,6 +347,14 @@ function Contato() {
                 {status}
               </p>
             </div>
+
+            <p className="sm:col-span-2 text-[0.6875rem] tracking-wider text-slate-400">
+              AO ENVIAR, VOCÊ CONCORDA COM A{" "}
+              <Link to="/Privacidade" className="underline underline-offset-2 hover:text-white">
+                POLÍTICA DE PRIVACIDADE
+              </Link>
+              . USAMOS SEUS DADOS SÓ PARA RESPONDER.
+            </p>
           </form>
         </section>
 
@@ -388,13 +400,28 @@ function Contato() {
             </div>
 
             <div className="ct-mapa">
-              <iframe
-                key={local.id}
-                src={mapaEmbutido(local)}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title={`Mapa: ${local.local.toLowerCase()}`}
-              />
+              {mapaLiberado ? (
+                <iframe
+                  key={local.id}
+                  src={mapaEmbutido(local)}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title={`Mapa: ${local.local.toLowerCase()}`}
+                />
+              ) : (
+                <div className="ct-mapa-capa">
+                  <i className="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                  <button type="button" className="ct-botao" onClick={() => setMapaLiberado(true)}>
+                    <span>MOSTRAR MAPA</span>
+                  </button>
+                  <p>
+                    O MAPA É DO GOOGLE E SÓ CARREGA SE VOCÊ CLICAR.{" "}
+                    <Link to="/Privacidade#terceiros" className="underline underline-offset-2 hover:text-white">
+                      SAIBA MAIS
+                    </Link>
+                  </p>
+                </div>
+              )}
             </div>
           </div>
 

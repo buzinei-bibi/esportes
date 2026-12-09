@@ -11,7 +11,10 @@ import Volleyball from "./pages/Volleyball/Volleyball";
 import Tabletennis from "./pages/Tabletennis/Tabletennis";
 import Redes from "./pages/Redes/Redes";
 import Favoritos from "./pages/Favoritos/Favoritos";
+import Privacidade from "./pages/Legal/Privacidade";
+import Termos from "./pages/Legal/Termos";
 import { aplicarPagina } from "./data/paginas";
+import { contarVisita } from "./services/analytics";
 
 function App() {
   const { pathname } = useLocation();
@@ -19,6 +22,7 @@ function App() {
   // título da aba e descrição de cada página (lista em src/data/paginas.js)
   useEffect(() => {
     aplicarPagina(pathname);
+    contarVisita(pathname);
   }, [pathname]);
 
   // página de links das redes: abre como um site à parte, sem header nem rodapé
@@ -46,6 +50,8 @@ function App() {
           <Route path="/Handebol" element={<Handebol />} />
           <Route path="/Volleyball" element={<Volleyball />} />
           <Route path="/Tabletennis" element={<Tabletennis />} />
+          <Route path="/Privacidade" element={<Privacidade />} />
+          <Route path="/Termos" element={<Termos />} />
 
           <Route path="*" element={<NaoEncontrada />} />
         </Routes>

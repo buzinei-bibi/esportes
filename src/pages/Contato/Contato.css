@@ -370,6 +370,21 @@ select.ct-campo option { background: #0b1530; }
   background: var(--ct-accent);
   z-index: 1;
 }
+/* capa no lugar do mapa até a pessoa clicar em "mostrar mapa" */
+.ct-mapa-capa {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  height: clamp(240px, 28vw, 320px);
+  padding: 20px;
+  text-align: center;
+  background:
+    repeating-linear-gradient(-30deg, rgb(255 255 255 / 0.03) 0 2px, transparent 2px 22px),
+    linear-gradient(135deg, #0b1533, #020617);
+}
+.ct-mapa-capa > i { font-size: 2.2rem; color: var(--ct-accent-claro); }
+.ct-mapa-capa p { max-width: 34ch; font-size: 0.7rem; letter-spacing: 0.08em; color: #94a3b8; }
 .ct-mapa iframe { display: block; width: 100%; height: clamp(240px, 28vw, 320px); border: 0; filter: saturate(0.85); }
 
 /* escolha do local no mapa (o do site ou a casa de cada equipe) */

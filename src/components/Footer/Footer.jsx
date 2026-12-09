@@ -1,8 +1,7 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import Armadilha from "../Armadilha/Armadilha";
 import { REDES_SOCIAIS } from "../../data/jogos";
-import { api } from "../../services/api";
+import useNewsletter from "../../hooks/useNewsletter";
 
 // cada símbolo abre, em nova aba, a página de links das equipes (/redes), já destacando aquela rede
 const COR_DA_REDE = {
@@ -26,27 +25,7 @@ const TEXTO = "font-['Barlow',sans-serif]";
 // tablet: marca | newsletter, links embaixo
 // desktop: logo | acompanhe   —   links no centro da página   —   newsletter
 export default function Footer() {
-  const [aviso, setAviso] = useState("");
-  const [enviando, setEnviando] = useState(false);
-
-  // inscreve o e-mail na newsletter pela api
-  async function inscrever(e) {
-    e.preventDefault();
-    const formulário = e.currentTarget;
-    const dados = new FormData(formulário);
-    const email = dados.get("email");
-
-    setEnviando(true);
-    try {
-      const resposta = await api("/newsletter/", { method: "POST", body: { email, website: dados.get("website") || undefined } });
-      setAviso(resposta.message.toUpperCase());
-      formulário.reset();
-    } catch (erro) {
-      setAviso(erro.message.toUpperCase());
-    } finally {
-      setEnviando(false);
-    }
-  }
+  const { inscrever, enviando, aviso } = useNewsletter();
 
   return (
     <footer id="contatos" className={`relative w-full bg-linear-to-r from-slate-950 via-blue-950 to-slate-900 uppercase text-white ${TEXTO}`}>
@@ -138,6 +117,13 @@ export default function Footer() {
                 {enviando ? "..." : "ENVIAR"}
               </button>
             </form>
+            <p className="mt-2 text-[0.625rem] tracking-wider text-slate-400">
+              SÓ NOTÍCIAS, SEM SPAM. VEJA A{" "}
+              <Link to="/Privacidade" className="underline underline-offset-2 hover:text-white">
+                PRIVACIDADE
+              </Link>
+              .
+            </p>
             {aviso && (
               <p role="status" className="mt-2 text-[0.6875rem] text-blue-300 tracking-wide">
                 {aviso}
@@ -149,6 +135,14 @@ export default function Footer() {
         {/* BARRA FINAL */}
         <p className="mt-6 pt-3 border-t border-white/10 text-center text-[0.65rem] tracking-wider text-slate-400">
           © {new Date().getFullYear()} TAUBATÉ ESPORTES — TODOS OS DIREITOS RESERVADOS
+          <span aria-hidden="true"> · </span>
+          <Link to="/Privacidade" className="hover:text-white transition">
+            PRIVACIDADE
+          </Link>
+          <span aria-hidden="true"> · </span>
+          <Link to="/Termos" className="hover:text-white transition">
+            TERMOS DE USO
+          </Link>
         </p>
       </div>
     </footer>
