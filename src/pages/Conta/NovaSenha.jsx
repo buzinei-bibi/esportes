@@ -48,7 +48,7 @@ export default function NovaSenha() {
             </Link>
           </div>
         ) : (
-          <form className="cc-form" onSubmit={enviar}>
+          <form className="cc-form cc-card mt-6!" onSubmit={enviar}>
             <CampoSenha rotulo="SENHA NOVA" valor={senha} mudar={setSenha} forte autoComplete="new-password" />
             <CampoSenha rotulo="REPITA A SENHA NOVA" valor={confirmar} mudar={setConfirmar} autoComplete="new-password" aria-invalid={confirmar !== "" && confirmar !== senha} />
             <Aviso tipo={aviso?.tipo}>{aviso?.texto}</Aviso>

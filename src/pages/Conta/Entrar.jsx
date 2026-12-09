@@ -106,71 +106,73 @@ export default function Entrar() {
           </div>
         )}
 
-        {modo !== "esqueci" && (
-          <div className="cc-abas" role="tablist" aria-label="Entrar ou criar conta">
-            <button type="button" role="tab" aria-selected={modo === "entrar"} onClick={() => trocar("entrar")}>
-              ENTRAR
-            </button>
-            <button type="button" role="tab" aria-selected={modo === "criar"} onClick={() => trocar("criar")}>
-              CRIAR CONTA
-            </button>
-          </div>
-        )}
-
-        <form className="cc-form relative" onSubmit={enviar} noValidate={false}>
-          {modo === "criar" && (
-            <>
-              <Armadilha />
-              <Campo rotulo="NOME" value={nome} onChange={(e) => setNome(e.target.value)} required minLength={2} maxLength={60} autoComplete="name" placeholder="COMO QUER SER CHAMADO(A)" />
-            </>
-          )}
-          <Campo rotulo="E-MAIL" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={150} autoComplete="email" placeholder="SEU E-MAIL" />
-
-          {modo === "entrar" && <CampoSenha valor={senha} mudar={setSenha} />}
-          {modo === "criar" && (
-            <>
-              <CampoSenha valor={senha} mudar={setSenha} forte autoComplete="new-password" />
-              <CampoSenha rotulo="REPITA A SENHA" valor={confirmar} mudar={setConfirmar} autoComplete="new-password" aria-invalid={confirmar !== "" && confirmar !== senha} />
-              <label className="cc-check">
-                <input type="checkbox" checked={aceite} onChange={(e) => setAceite(e.target.checked)} required />
-                <span>
-                  LI E CONCORDO COM OS <Link to="/Termos">TERMOS DE USO</Link> E A <Link to="/Privacidade">POLÍTICA DE PRIVACIDADE</Link>.
-                </span>
-              </label>
-            </>
-          )}
-
-          <Aviso tipo={aviso?.tipo}>{aviso?.texto}</Aviso>
-          {naoConfirmado && (
-            <button type="button" className="cc-botao-fraco" onClick={reenviar} disabled={enviando}>
-              <i className="bi bi-envelope-arrow-up" aria-hidden="true" />
-              MANDAR O LINK DE CONFIRMAÇÃO DE NOVO
-            </button>
-          )}
-
-          <button type="submit" className="cc-botao" disabled={enviando}>
-            {enviando ? "AGUARDE..." : modo === "criar" ? "CRIAR CONTA" : modo === "esqueci" ? "MANDAR O LINK" : "ENTRAR"}
-            <i className="bi bi-arrow-right" aria-hidden="true" />
-          </button>
-
-          <div className="flex flex-wrap justify-between gap-3">
-            {modo === "entrar" && (
-              <button type="button" className="cc-link" onClick={() => trocar("esqueci")}>
-                ESQUECI MINHA SENHA
+        <div className="cc-card mt-6">
+          {modo !== "esqueci" && (
+            <div className="cc-abas" role="tablist" aria-label="Entrar ou criar conta">
+              <button type="button" role="tab" aria-selected={modo === "entrar"} onClick={() => trocar("entrar")}>
+                ENTRAR
               </button>
-            )}
-            {modo === "esqueci" && (
-              <button type="button" className="cc-link" onClick={() => trocar("entrar")}>
-                VOLTAR PARA ENTRAR
+              <button type="button" role="tab" aria-selected={modo === "criar"} onClick={() => trocar("criar")}>
+                CRIAR CONTA
               </button>
-            )}
+            </div>
+          )}
+
+          <form className="cc-form relative" onSubmit={enviar} noValidate={false}>
             {modo === "criar" && (
-              <button type="button" className="cc-link" onClick={() => trocar("entrar")}>
-                JÁ TENHO CONTA
+              <>
+                <Armadilha />
+                <Campo rotulo="NOME" value={nome} onChange={(e) => setNome(e.target.value)} required minLength={2} maxLength={60} autoComplete="name" placeholder="COMO QUER SER CHAMADO(A)" />
+              </>
+            )}
+            <Campo rotulo="E-MAIL" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={150} autoComplete="email" placeholder="SEU E-MAIL" />
+
+            {modo === "entrar" && <CampoSenha valor={senha} mudar={setSenha} />}
+            {modo === "criar" && (
+              <>
+                <CampoSenha valor={senha} mudar={setSenha} forte autoComplete="new-password" />
+                <CampoSenha rotulo="REPITA A SENHA" valor={confirmar} mudar={setConfirmar} autoComplete="new-password" aria-invalid={confirmar !== "" && confirmar !== senha} />
+                <label className="cc-check">
+                  <input type="checkbox" checked={aceite} onChange={(e) => setAceite(e.target.checked)} required />
+                  <span>
+                    LI E CONCORDO COM OS <Link to="/Termos">TERMOS DE USO</Link> E A <Link to="/Privacidade">POLÍTICA DE PRIVACIDADE</Link>.
+                  </span>
+                </label>
+              </>
+            )}
+
+            <Aviso tipo={aviso?.tipo}>{aviso?.texto}</Aviso>
+            {naoConfirmado && (
+              <button type="button" className="cc-botao-fraco" onClick={reenviar} disabled={enviando}>
+                <i className="bi bi-envelope-arrow-up" aria-hidden="true" />
+                MANDAR O LINK DE CONFIRMAÇÃO DE NOVO
               </button>
             )}
-          </div>
-        </form>
+
+            <button type="submit" className="cc-botao" disabled={enviando}>
+              {enviando ? "AGUARDE..." : modo === "criar" ? "CRIAR CONTA" : modo === "esqueci" ? "MANDAR O LINK" : "ENTRAR"}
+              <i className="bi bi-arrow-right" aria-hidden="true" />
+            </button>
+
+            <div className="flex flex-wrap justify-between gap-3">
+              {modo === "entrar" && (
+                <button type="button" className="cc-link" onClick={() => trocar("esqueci")}>
+                  ESQUECI MINHA SENHA
+                </button>
+              )}
+              {modo === "esqueci" && (
+                <button type="button" className="cc-link" onClick={() => trocar("entrar")}>
+                  VOLTAR PARA ENTRAR
+                </button>
+              )}
+              {modo === "criar" && (
+                <button type="button" className="cc-link" onClick={() => trocar("entrar")}>
+                  JÁ TENHO CONTA
+                </button>
+              )}
+            </div>
+          </form>
+        </div>
       </section>
       <Button espacoFinal={false} />
     </>

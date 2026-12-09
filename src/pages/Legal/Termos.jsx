@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import PaginaLegal from "./PaginaLegal";
 import { EMAIL_CONTATO } from "../../data/contato";
+import { AVATARES } from "../../data/avatares";
 
 const Email = () => <a href={`mailto:${EMAIL_CONTATO}`}>{EMAIL_CONTATO}</a>;
 
@@ -47,6 +48,17 @@ const SECOES = [
           As fotos de atletas vêm do <strong>Wikimedia Commons</strong> e aparecem com o nome do autor e a licença.
           Se você é dono de alguma imagem ou marca e quer que ela seja retirada, escreva para <Email />.
         </p>
+        <p>Fotos dos avatares que o torcedor pode escolher no perfil:</p>
+        <ul>
+          {AVATARES.filter((a) => a.tipo === "foto").map((a) => (
+            <li key={a.chave}>
+              <strong>{a.nome}</strong> — foto de {a.autor},{" "}
+              <a href={a.pagina} target="_blank" rel="noopener noreferrer">
+                {a.licenca}
+              </a>
+            </li>
+          ))}
+        </ul>
       </>
     ),
   },

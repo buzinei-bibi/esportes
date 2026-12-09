@@ -56,7 +56,7 @@ export default function Header() {
     <div ref={topoRef} className="sticky top-0 z-50 text-white uppercase bg-linear-to-r from-slate-950 via-blue-950 to-slate-900">
       <header className="w-full flex flex-col">
         {/* barra principal */}
-        <div className="w-full px-3 sm:px-4 md:px-6 lg:px-10 py-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3 md:gap-4 lg:gap-8">
+        <div className="w-full px-3 sm:px-4 md:px-6 lg:px-10 py-3 grid grid-cols-[auto_minmax(0,1fr)_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3 md:gap-4 lg:gap-8">
           {/* coluna esquerda: menu (mobile) + logo (desktop) */}
           <div className="flex items-center gap-3 justify-self-start min-w-0">
             <button
@@ -84,15 +84,15 @@ export default function Header() {
               />
             </Link>
           </div>
-          {/* coluna central: pesquisa (sempre no meio da tela) */}
-          <div className="justify-self-center flex justify-center min-w-0">
+          {/* coluna central: pesquisa (no celular ocupa o espaço entre o menu e logo + conta; a partir do tablet fica no meio da tela) */}
+          <div className="justify-self-stretch md:justify-self-center flex justify-center min-w-0">
             {/* parece o campo de antes, mas abre a janela de busca */}
             <button
               type="button"
               onClick={() => setBuscaAberta(true)}
               aria-haspopup="dialog"
               aria-label="Pesquisar times, jogadores, jogos, campeonatos e notícias"
-              className="flex items-center bg-black border border-white/10 lg:border-blue-500/50 focus-within:border-blue-400 lg:shadow-[0_0_0_4px_rgb(59_130_246/0.12),0_10px_30px_-10px_rgb(37_99_235/0.5)] lg:focus-within:shadow-[0_0_0_4px_rgb(59_130_246/0.25),0_10px_30px_-10px_rgb(37_99_235/0.6)] rounded-xl md:rounded-2xl px-3 md:px-4 h-10 md:h-12 lg:h-14 w-[min(56vw,15rem)] sm:w-[min(50vw,18rem)] md:w-[clamp(16rem,40vw,28rem)] lg:w-120 xl:w-136 2xl:w-152 min-w-0 transition-[border-color,box-shadow] duration-200">
+              className="flex items-center bg-black border border-white/10 lg:border-blue-500/50 focus-within:border-blue-400 lg:shadow-[0_0_0_4px_rgb(59_130_246/0.12),0_10px_30px_-10px_rgb(37_99_235/0.5)] lg:focus-within:shadow-[0_0_0_4px_rgb(59_130_246/0.25),0_10px_30px_-10px_rgb(37_99_235/0.6)] rounded-xl md:rounded-2xl px-3 md:px-4 h-10 md:h-12 lg:h-14 w-full max-w-60 sm:max-w-72 md:max-w-none md:w-[clamp(16rem,40vw,28rem)] lg:w-120 xl:w-136 2xl:w-152 min-w-0 transition-[border-color,box-shadow] duration-200">
               <i className="bi bi-search text-white/80 lg:text-blue-300 mr-2 md:mr-3 shrink-0 text-sm md:text-lg"></i>
               {/* MOBILE: só até 767px */}
               <span className="block md:hidden text-white/80 text-xs w-full min-w-0 uppercase text-center pr-5.5 truncate">pesquise</span>
@@ -108,8 +108,8 @@ export default function Header() {
             <Busca aberto={buscaAberta} fechar={() => setBuscaAberta(false)} />
           </div>
 
-          {/* coluna direita: logo (mobile) + ícones desktop */}
-          <div className="justify-self-end shrink-0 flex items-center">
+          {/* coluna direita: logo e conta (mobile) + ícones desktop */}
+          <div className="justify-self-end shrink-0 flex items-center gap-2 sm:gap-3 md:gap-0">
             {/* logo no mobile (lado oposto ao menu) */}
             <Link
               to="/"
@@ -121,6 +121,20 @@ export default function Header() {
                 alt="Taubaté Esportes: página inicial"
                 className="w-9 sm:w-10 h-auto object-contain"
               />
+            </Link>
+
+            {/* conta no mobile: ao lado do logo (foto/avatar de quem entrou, ou o ícone de entrar) */}
+            <Link
+              to={torcedor ? "/Conta" : "/Entrar"}
+              onClick={() => setMenuOpen(false)}
+              aria-label={torcedor ? `Sua conta (${torcedor.NOME})` : "Entrar ou criar conta"}
+              className="md:hidden shrink-0 grid place-items-center h-9 w-9 sm:h-10 sm:w-10 rounded-full hover:text-blue-300"
+            >
+              {torcedor ? (
+                <Avatar torcedor={torcedor} tamanho="h-8 w-8 sm:h-9 sm:w-9" className="ring-2 ring-blue-500/60" />
+              ) : (
+                <i className="bi bi-person-circle text-[1.75rem] sm:text-3xl leading-none"></i>
+              )}
             </Link>
 
             <nav className="hidden md:flex items-center gap-4 xl:gap-6 font-semibold shrink-0">
@@ -318,18 +332,6 @@ export default function Header() {
             {favoritos > 0 && <span className="ml-auto rounded-full bg-blue-600 px-2 py-0.5 text-xs">{favoritos}</span>}
           </Link>
 
-          <Link
-            to={torcedor ? "/Conta" : "/Entrar"}
-            onClick={() => setMenuOpen(false)}
-            className="hover:text-blue-300 flex items-center gap-3"
-          >
-            {torcedor ? (
-              <Avatar torcedor={torcedor} tamanho="h-7 w-7" />
-            ) : (
-              <i className="bi bi-person-circle text-2xl"></i>
-            )}
-            <span className="truncate">{torcedor ? "SUA CONTA" : "ENTRAR"}</span>
-          </Link>
 
           <Link
             to="/Handebol"

@@ -157,26 +157,72 @@
 .cc-aviso[data-tipo="ok"] { border-color: #4ade80; background: rgb(74 222 128 / 0.08); color: #bbf7d0; }
 .cc-aviso i { font-size: 1rem; line-height: 1.3; }
 
-/* perfil */
-.cc-secao { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgb(255 255 255 / 0.08); }
-.cc-secao h2 { font: 800 1.6rem/1 var(--cc-display); color: #fff; }
-.cc-secao > p { margin-top: 0.4rem; font-size: 0.72rem; letter-spacing: 0.06em; color: #94a3b8; }
-.cc-avatares { margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 12px; }
+/* cards (perfil e formulários da conta) */
+.cc-card {
+  padding: clamp(16px, 4vw, 24px);
+  border-radius: 20px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.035);
+}
+/* dentro do card, o primeiro bloco não precisa de espaço em cima */
+.cc-card > .cc-abas:first-child,
+.cc-card > .cc-form:first-child { margin-top: 0; }
+.cc-card-titulo { font: 800 1.35rem/1 var(--cc-display); letter-spacing: 0.02em; color: #fff; }
+.cc-card-texto { margin-top: 0.35rem; font-size: 0.68rem; letter-spacing: 0.06em; line-height: 1.5; color: #94a3b8; }
+.cc-largo { max-width: 1080px; }
+
+/* topo do perfil: foto | nome e e-mail | favoritos e sair */
+.cc-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+.cc-titulo-perfil { font-size: clamp(1.9rem, calc(4.6vw * var(--a11y-escala, 1)), 2.9rem); overflow-wrap: anywhere; }
+.cc-topo-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+/* celular: os botões ocupam a linha de baixo inteira, meio a meio */
+@media (max-width: 639px) {
+  .cc-topo-acoes { flex-basis: 100%; }
+  .cc-topo-acoes > * { flex: 1 1 0; }
+}
+
+/* foto/avatar | nome e senha (no celular, um embaixo do outro) */
+.cc-grade { margin-top: 16px; display: grid; gap: 16px; align-items: start; }
+@media (min-width: 900px) {
+  .cc-grade { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
+
+.cc-avatares { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 420px) { .cc-avatares { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .cc-avatares { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .cc-avatares button {
   display: grid;
   justify-items: center;
+  align-content: start;
   gap: 6px;
-  padding: 8px 4px;
+  padding: 10px 4px 8px;
   border-radius: 14px;
+  background: rgb(2 6 23 / 0.35);
   font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.25;
   color: #cbd5e1;
-  transition: background 0.2s;
+  transition: background 0.2s, box-shadow 0.2s;
 }
-.cc-avatares button:hover { background: rgb(255 255 255 / 0.05); }
-.cc-avatares button[aria-pressed="true"] { background: rgb(37 99 235 / 0.18); color: #fff; box-shadow: inset 0 0 0 2px #3b82f6; }
-.cc-creditos { margin-top: 0.8rem; font-size: 0.6rem; letter-spacing: 0.04em; line-height: 1.6; color: #64748b; text-transform: none; }
-.cc-creditos a { text-decoration: underline; text-underline-offset: 2px; }
-.cc-creditos a:hover { color: #cbd5e1; }
+.cc-avatares button span { min-height: 2.5em; display: grid; place-items: center; text-align: center; }
+.cc-avatares button:hover { background: rgb(255 255 255 / 0.07); }
+.cc-avatares button[aria-pressed="true"] { background: rgb(37 99 235 / 0.2); color: #fff; box-shadow: inset 0 0 0 2px #3b82f6; }
+
+.cc-botao-compacto { height: 50px; padding-inline: 18px; font-size: 1rem; }
+
+/* excluir conta: card fechado, discreto, no fim */
+.cc-card-perigo { margin-top: 16px; border-color: rgb(248 113 113 / 0.18); background: rgb(127 29 29 / 0.08); }
+.cc-card-perigo summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  font: 700 1rem var(--cc-display);
+  letter-spacing: 0.1em;
+  color: #fca5a5;
+}
+.cc-card-perigo summary::-webkit-details-marker { display: none; }
+.cc-card-perigo[open] summary .bi-chevron-down { transform: rotate(180deg); }
+.cc-card-perigo .cc-form { margin-top: 12px; }
