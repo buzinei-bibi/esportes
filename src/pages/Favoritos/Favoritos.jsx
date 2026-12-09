@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import useFavoritos, { alternarFavorito, favoritosDoNavegador, limparFavoritos } from "../../hooks/useFavoritos";
 import useConta from "../../services/conta";
+import { linkExterno, rotaInterna } from "../../services/links";
 import { Avatar, IconeEsporte } from "../../components/Busca/Visual";
 
 // tipos na ordem em que aparecem nos filtros
@@ -49,12 +50,13 @@ function Cartao({ item }) {
 
   return (
     <li className="group flex min-w-0 items-center rounded-2xl bg-white/[0.04] ring-1 ring-white/10 transition hover:bg-white/[0.08] hover:ring-blue-500/40 focus-within:ring-blue-400">
-      {item.externo ? (
-        <a href={item.link} target="_blank" rel="noopener noreferrer" className={classe} aria-label={`${item.nome}: abre em outra aba`}>
+      {/* links que vêm do favorito guardado: só http(s) e páginas do próprio site */}
+      {item.externo && linkExterno(item.link) ? (
+        <a href={linkExterno(item.link)} target="_blank" rel="noopener noreferrer" className={classe} aria-label={`${item.nome}: abre em outra aba`}>
           {conteudo}
         </a>
       ) : (
-        <Link to={item.rota ?? "/"} className={classe}>
+        <Link to={rotaInterna(item.rota)} className={classe}>
           {conteudo}
         </Link>
       )}

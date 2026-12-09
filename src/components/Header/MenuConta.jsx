@@ -1,12 +1,12 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Avatar from "../Avatar/Avatar";
 import { AVATARES } from "../../data/avatares";
 import useConta, { atualizarPerfil, enviarFoto, removerFoto, sair } from "../../services/conta";
 
 // menu da conta: abre ao tocar na foto do topo (computador e celular).
 // mostra com qual e-mail a pessoa entrou, a escolha da foto (avatares prontos ou foto própria),
-// o atalho para nome e senha e o SAIR.
+// e o SAIR. (nome, senha e excluir a conta ficam em /Conta, com link na política de privacidade)
 // outras partes do site podem abrir este menu com o evento "esportes:abrir-conta"
 export default function MenuConta({ tamanho = "h-7 w-7", rotulo = false }) {
   const { torcedor } = useConta();
@@ -85,7 +85,7 @@ export default function MenuConta({ tamanho = "h-7 w-7", rotulo = false }) {
           id={id}
           role="dialog"
           aria-label="Sua conta"
-          className="absolute right-0 top-[calc(100%+10px)] z-60 w-[min(300px,calc(100vw-24px))] overflow-hidden rounded-2xl border border-white/10 bg-slate-950/95 text-left normal-case shadow-2xl shadow-black/60 backdrop-blur"
+          className="absolute right-0 top-[calc(100%+10px)] z-60 w-[min(300px,calc(100vw-24px))] overflow-hidden rounded-2xl border border-white/10 bg-slate-950/95 text-left uppercase shadow-2xl shadow-black/60 backdrop-blur"
         >
           {/* com quem está logado */}
           <div className="px-4 pt-4 pb-3">
@@ -122,7 +122,8 @@ export default function MenuConta({ tamanho = "h-7 w-7", rotulo = false }) {
               </button>
               <input ref={arquivo} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={escolherArquivo} tabIndex={-1} aria-hidden="true" />
 
-              {AVATARES.map((a) => {
+              {/* só as fotos de atletas (os desenhos e o escudo não aparecem para escolher) */}
+              {AVATARES.filter((a) => a.tipo === "foto").map((a) => {
                 const escolhido = !usandoFoto && torcedor.AVATAR === a.chave;
                 return (
                   <button
@@ -154,19 +155,15 @@ export default function MenuConta({ tamanho = "h-7 w-7", rotulo = false }) {
             )}
           </div>
 
-          {/* nome e senha, sair */}
+          {/* sair */}
           <div className="border-t border-white/10 py-1.5">
-            <Link to="/Conta" className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/5 hover:text-white">
-              <i className="bi bi-person-gear text-lg" aria-hidden="true" />
-              Nome e senha
-            </Link>
             <button
               type="button"
               onClick={() => sair().then(() => navegar("/", { replace: true }))}
-              className="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/5 hover:text-white"
+              className="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold tracking-[0.08em] text-slate-200 hover:bg-white/5 hover:text-white"
             >
               <i className="bi bi-box-arrow-right text-lg" aria-hidden="true" />
-              Sair
+              SAIR
             </button>
           </div>
         </div>

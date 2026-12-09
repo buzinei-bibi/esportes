@@ -6,6 +6,7 @@ import { ESPORTES } from "../../data/jogos";
 import { buscarNaApi, buscarNaWikidata, carregarTimesDaCasa } from "../../services/busca";
 import useFavoritos, { alternarFavorito } from "../../hooks/useFavoritos";
 import { Avatar, IconeEsporte } from "./Visual";
+import { linkExterno, rotaInterna } from "../../services/links";
 
 // filtros (chips) do topo; "tipos" diz quais itens cada um mostra
 const FILTROS = [
@@ -157,10 +158,12 @@ export default function Busca({ aberto, fechar }) {
   }
 
   function abrir(item) {
+    // links que vêm de dados: só http(s) e páginas do próprio site (ver services/links.js)
     if (item.externo) {
-      if (item.link) window.open(item.link, "_blank", "noopener,noreferrer");
+      const link = linkExterno(item.link);
+      if (link) window.open(link, "_blank", "noopener,noreferrer");
     } else if (item.rota) {
-      navigate(item.rota);
+      navigate(rotaInterna(item.rota));
     }
     sair();
   }

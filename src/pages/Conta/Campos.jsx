@@ -35,7 +35,8 @@ export function CampoSenha({ rotulo = "SENHA", valor, mudar, forte = false, auto
           onChange={(e) => mudar(e.target.value)}
           autoComplete={autoComplete}
           aria-describedby={forte ? `${id}-regras` : undefined}
-          maxLength={200}
+          // senha nova: no máximo 72 (o bcrypt da api só usa os primeiros 72 bytes)
+          maxLength={forte ? 72 : 200}
           required
           {...props}
         />
