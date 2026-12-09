@@ -1,20 +1,15 @@
-import { useRef, useState } from "react";
-import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import Button from "../../components/Button/Button";
-import Avatar from "../../components/Avatar/Avatar";
-import { AVATARES } from "../../data/avatares";
-import useFavoritos from "../../hooks/useFavoritos";
-import useConta, { atualizarPerfil, enviarFoto, excluirConta, removerFoto, sair, senhaForte } from "../../services/conta";
+import useConta, { atualizarPerfil, excluirConta, senhaForte } from "../../services/conta";
 import { Aviso, Campo, CampoSenha } from "./Campos";
 import "./Conta.css";
 
-// /Conta — perfil do torcedor: foto ou avatar, nome, senha, favoritos, sair e excluir a conta
+// /Conta — nome, senha e excluir a conta (foto, avatar e sair ficam no menu da foto do topo)
 export default function Perfil() {
   const { torcedor, carregando } = useConta();
-  const favoritos = useFavoritos();
   const local = useLocation();
   const navegar = useNavigate();
-  const arquivo = useRef(null);
   const [avisos, setAvisos] = useState({ topo: local.state?.aviso ? { tipo: "ok", texto: local.state.aviso } : null });
   const [ocupado, setOcupado] = useState(null);
   const [nome, setNome] = useState(null);
@@ -39,12 +34,6 @@ export default function Perfil() {
       setOcupado(null);
     }
   }
-
-  const escolherFoto = (e) => {
-    const escolhido = e.target.files?.[0];
-    e.target.value = "";
-    if (escolhido) fazer("foto", () => enviarFoto(escolhido), "FOTO SALVA!");
-  };
 
   const salvarNome = (e) => {
     e.preventDefault();
@@ -74,11 +63,9 @@ export default function Perfil() {
     });
   };
 
-  const usandoFoto = Boolean(torcedor.FOTO);
-
   return (
     <>
-      {/* ordem: nome, foto ou avatar, senha, sua conta (favoritos e sair) e, por último, excluir */}
+      {/* ordem: nome, senha e, por último, excluir. foto, avatar e sair ficam no menu da foto do topo */}
       <section className="cc cc-medio grid gap-4" aria-labelledby="cc-titulo">
         <h1 id="cc-titulo" className="sr-only">
           Sua conta
@@ -103,51 +90,6 @@ export default function Perfil() {
           )}
         </form>
 
-        {/* foto ou avatar */}
-        <div className="cc-card">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h2 className="cc-card-titulo">FOTO OU AVATAR</h2>
-              <p className="cc-card-texto">A FOTO É OPCIONAL. SE PREFERIR, ESCOLHA UM AVATAR PRONTO.</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <input ref={arquivo} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={escolherFoto} tabIndex={-1} aria-hidden="true" />
-              <button type="button" className="cc-botao-fraco" onClick={() => arquivo.current?.click()} disabled={ocupado === "foto"}>
-                <i className="bi bi-camera" aria-hidden="true" />
-                {ocupado === "foto" ? "ENVIANDO..." : usandoFoto ? "TROCAR FOTO" : "ENVIAR FOTO"}
-              </button>
-              {usandoFoto && (
-                <button type="button" className="cc-botao-fraco" onClick={() => fazer("foto", removerFoto, "FOTO REMOVIDA.")} disabled={ocupado === "foto"} aria-label="Tirar a foto">
-                  <i className="bi bi-x-lg" aria-hidden="true" />
-                  <span className="hidden sm:inline">TIRAR</span>
-                </button>
-              )}
-            </div>
-          </div>
-          {avisos.foto && (
-            <div className="mt-3">
-              <Aviso tipo={avisos.foto.tipo}>{avisos.foto.texto}</Aviso>
-            </div>
-          )}
-
-          <div className="cc-avatares" role="group" aria-label="Avatares prontos">
-            {AVATARES.map((a) => (
-              <button
-                key={a.chave}
-                type="button"
-                aria-pressed={!usandoFoto && torcedor.AVATAR === a.chave}
-                onClick={() => fazer("foto", () => atualizarPerfil({ avatar: a.chave }), `AVATAR ESCOLHIDO: ${a.nome}.`)}
-                disabled={ocupado === "foto"}
-                // fotos de atletas: o crédito (autor e licença) aparece ao passar o mouse; a lista completa fica nos termos de uso
-                title={a.tipo === "foto" ? `${a.nome} · foto: ${a.autor} (${a.licenca}), Wikimedia Commons` : a.nome}
-              >
-                <Avatar chave={a.chave} tamanho="h-14 w-14 sm:h-16 sm:w-16" />
-                <span>{a.tipo === "foto" ? a.nome : a.nome.replace(/^(BOLA|RAQUETE) DE /, "").replace(/^ESCUDO DO TAUBATÉ ESPORTES$/, "ESCUDO")}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* senha */}
         <form className="cc-card" onSubmit={salvarSenha}>
           <h2 className="cc-card-titulo">TROCAR A SENHA</h2>
@@ -167,28 +109,6 @@ export default function Perfil() {
             </button>
           </div>
         </form>
-
-        {/* sua conta: quem está logado, favoritos e sair */}
-        <div className="cc-card">
-          <h2 className="cc-card-titulo">SUA CONTA</h2>
-          <div className="cc-topo mt-4">
-            <Avatar torcedor={torcedor} tamanho="h-16 w-16 sm:h-20 sm:w-20" className="ring-4 ring-blue-500/40" />
-            <div className="min-w-0 flex-1">
-              <p className="cc-conta-nome">{torcedor.NOME}</p>
-              <p className="mt-1 text-xs tracking-wider text-slate-400 normal-case [overflow-wrap:anywhere]">{torcedor.EMAIL}</p>
-            </div>
-            <div className="cc-topo-acoes">
-              <Link to="/Favoritos" className="cc-botao-fraco">
-                <i className="bi bi-star-fill text-blue-400" aria-hidden="true" />
-                {favoritos.length} {favoritos.length === 1 ? "FAVORITO" : "FAVORITOS"}
-              </Link>
-              <button type="button" className="cc-botao-fraco" onClick={() => sair().then(() => navegar("/", { replace: true }))}>
-                <i className="bi bi-box-arrow-right" aria-hidden="true" />
-                SAIR
-              </button>
-            </div>
-          </div>
-        </div>
 
         {/* excluir (sempre por último) */}
         <details className="cc-card cc-card-perigo">

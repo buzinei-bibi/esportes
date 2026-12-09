@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Busca from "../Busca/Busca";
 import useFavoritos from "../../hooks/useFavoritos";
 import useConta from "../../services/conta";
-import Avatar from "../Avatar/Avatar";
+import MenuConta from "./MenuConta";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -38,7 +38,6 @@ export default function Header() {
   const favoritos = useFavoritos().length;
   // conta do torcedor (login opcional): mostra a foto/avatar ou "ENTRAR"
   const { torcedor } = useConta();
-  const primeiroNome = torcedor?.NOME.split(" ")[0] ?? "";
 
   // guarda a altura do header em --altura-header (o banner da home ocupa o resto da tela)
   useEffect(() => {
@@ -123,19 +122,21 @@ export default function Header() {
               />
             </Link>
 
-            {/* conta no mobile: ao lado do logo (foto/avatar de quem entrou, ou o ícone de entrar) */}
-            <Link
-              to={torcedor ? "/Conta" : "/Entrar"}
-              onClick={() => setMenuOpen(false)}
-              aria-label={torcedor ? `Sua conta (${torcedor.NOME})` : "Entrar ou criar conta"}
-              className="md:hidden shrink-0 grid place-items-center h-9 w-9 sm:h-10 sm:w-10 rounded-full hover:text-blue-300"
-            >
-              {torcedor ? (
-                <Avatar torcedor={torcedor} tamanho="h-8 w-8 sm:h-9 sm:w-9" className="ring-2 ring-blue-500/60" />
-              ) : (
+            {/* conta no mobile: ao lado do logo. logado: a foto abre o menu da conta; sem login: ícone de entrar */}
+            {torcedor ? (
+              <div className="md:hidden shrink-0">
+                <MenuConta tamanho="h-8 w-8 sm:h-9 sm:w-9" />
+              </div>
+            ) : (
+              <Link
+                to="/Entrar"
+                onClick={() => setMenuOpen(false)}
+                aria-label="Entrar ou criar conta"
+                className="md:hidden shrink-0 grid place-items-center h-9 w-9 sm:h-10 sm:w-10 rounded-full hover:text-blue-300"
+              >
                 <i className="bi bi-person-circle text-[1.75rem] sm:text-3xl leading-none"></i>
-              )}
-            </Link>
+              </Link>
+            )}
 
             <nav className="hidden md:flex items-center gap-4 xl:gap-6 font-semibold shrink-0">
               <Link
@@ -253,21 +254,19 @@ export default function Header() {
                 <span className="hidden xl:block text-[0.625rem] tracking-wider leading-none">CONTATOS</span>
               </Link>
 
-              <Link
-                to={torcedor ? "/Conta" : "/Entrar"}
-                aria-label={torcedor ? `Sua conta (${torcedor.NOME})` : "Entrar ou criar conta"}
-                title={torcedor ? "Sua conta" : "Entrar"}
-                className="hover:text-blue-300 flex flex-col items-center gap-1"
-              >
-                {torcedor ? (
-                  <Avatar torcedor={torcedor} tamanho="h-7 w-7 xl:h-7 xl:w-7" className="ring-2 ring-blue-500/60" />
-                ) : (
+              {torcedor ? (
+                <MenuConta tamanho="h-7 w-7" rotulo />
+              ) : (
+                <Link
+                  to="/Entrar"
+                  aria-label="Entrar ou criar conta"
+                  title="Entrar"
+                  className="hover:text-blue-300 flex flex-col items-center gap-1"
+                >
                   <i className="bi bi-person-circle text-lg xl:text-xl"></i>
-                )}
-                <span className="hidden xl:block max-w-20 truncate text-[0.625rem] tracking-wider leading-none">
-                  {torcedor ? primeiroNome : "ENTRAR"}
-                </span>
-              </Link>
+                  <span className="hidden xl:block text-[0.625rem] tracking-wider leading-none">ENTRAR</span>
+                </Link>
+              )}
             </nav>
           </div>
         </div>

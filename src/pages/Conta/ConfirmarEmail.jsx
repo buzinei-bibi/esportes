@@ -47,10 +47,10 @@ export default function ConfirmarEmail() {
         <div className="mt-6 flex flex-wrap gap-3">
           {estado.tipo === "ok" && (
             <>
-              <Link to="/Conta" className="cc-botao">
-                ESCOLHER FOTO OU AVATAR
-                <i className="bi bi-arrow-right" aria-hidden="true" />
-              </Link>
+              <button type="button" className="cc-botao" onClick={() => window.dispatchEvent(new Event("esportes:abrir-conta"))}>
+                ESCOLHER FOTO
+                <i className="bi bi-person-circle" aria-hidden="true" />
+              </button>
               <Link to="/Favoritos" className="cc-botao-fraco">
                 <i className="bi bi-star" aria-hidden="true" />
                 VER FAVORITOS
