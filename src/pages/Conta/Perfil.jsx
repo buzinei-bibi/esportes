@@ -78,121 +78,119 @@ export default function Perfil() {
 
   return (
     <>
-      <section className="cc cc-largo" aria-labelledby="cc-titulo">
-        {/* topo: quem está logado, favoritos e sair */}
-        <div className="cc-card cc-topo">
-          <Avatar torcedor={torcedor} tamanho="h-20 w-20 sm:h-24 sm:w-24" className="ring-4 ring-blue-500/40" />
-          <div className="min-w-0 flex-1">
-            <p className="cc-eyebrow">SUA CONTA</p>
-            <h1 id="cc-titulo" className="cc-titulo cc-titulo-perfil">
-              OLÁ, <em>{torcedor.NOME}</em>
-            </h1>
-            <p className="mt-1.5 text-xs tracking-wider text-slate-400 normal-case [overflow-wrap:anywhere]">{torcedor.EMAIL}</p>
-          </div>
-          <div className="cc-topo-acoes">
-            <Link to="/Favoritos" className="cc-botao-fraco">
-              <i className="bi bi-star-fill text-blue-400" aria-hidden="true" />
-              {favoritos.length} {favoritos.length === 1 ? "FAVORITO" : "FAVORITOS"}
-            </Link>
-            <button type="button" className="cc-botao-fraco" onClick={() => sair().then(() => navegar("/", { replace: true }))}>
-              <i className="bi bi-box-arrow-right" aria-hidden="true" />
-              SAIR
+      {/* ordem: nome, foto ou avatar, senha, sua conta (favoritos e sair) e, por último, excluir */}
+      <section className="cc cc-medio grid gap-4" aria-labelledby="cc-titulo">
+        <h1 id="cc-titulo" className="sr-only">
+          Sua conta
+        </h1>
+        {avisos.topo && <Aviso tipo={avisos.topo.tipo}>{avisos.topo.texto}</Aviso>}
+
+        {/* nome */}
+        <form className="cc-card" onSubmit={salvarNome}>
+          <h2 className="cc-card-titulo">NOME</h2>
+          <div className="mt-3 flex items-end gap-2">
+            <div className="min-w-0 flex-1">
+              <Campo rotulo="COMO QUER SER CHAMADO(A)" value={nome ?? torcedor.NOME} onChange={(e) => setNome(e.target.value)} required minLength={2} maxLength={60} autoComplete="name" />
+            </div>
+            <button type="submit" className="cc-botao cc-botao-compacto" disabled={ocupado === "nome" || nome === null || nome === torcedor.NOME}>
+              SALVAR
             </button>
           </div>
-        </div>
-        {avisos.topo && (
-          <div className="mt-4">
-            <Aviso tipo={avisos.topo.tipo}>{avisos.topo.texto}</Aviso>
-          </div>
-        )}
-
-        <div className="cc-grade">
-          {/* foto ou avatar */}
-          <div className="cc-card cc-card-avatar">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h2 className="cc-card-titulo">FOTO OU AVATAR</h2>
-                <p className="cc-card-texto">A FOTO É OPCIONAL. SE PREFERIR, ESCOLHA UM AVATAR PRONTO.</p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <input ref={arquivo} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={escolherFoto} tabIndex={-1} aria-hidden="true" />
-                <button type="button" className="cc-botao-fraco" onClick={() => arquivo.current?.click()} disabled={ocupado === "foto"}>
-                  <i className="bi bi-camera" aria-hidden="true" />
-                  {ocupado === "foto" ? "ENVIANDO..." : usandoFoto ? "TROCAR FOTO" : "ENVIAR FOTO"}
-                </button>
-                {usandoFoto && (
-                  <button type="button" className="cc-botao-fraco" onClick={() => fazer("foto", removerFoto, "FOTO REMOVIDA.")} disabled={ocupado === "foto"} aria-label="Tirar a foto">
-                    <i className="bi bi-x-lg" aria-hidden="true" />
-                    <span className="hidden sm:inline">TIRAR</span>
-                  </button>
-                )}
-              </div>
+          {avisos.nome && (
+            <div className="mt-3">
+              <Aviso tipo={avisos.nome.tipo}>{avisos.nome.texto}</Aviso>
             </div>
-            {avisos.foto && (
-              <div className="mt-3">
-                <Aviso tipo={avisos.foto.tipo}>{avisos.foto.texto}</Aviso>
-              </div>
-            )}
+          )}
+        </form>
 
-            <div className="cc-avatares" role="group" aria-label="Avatares prontos">
-              {AVATARES.map((a) => (
-                <button
-                  key={a.chave}
-                  type="button"
-                  aria-pressed={!usandoFoto && torcedor.AVATAR === a.chave}
-                  onClick={() => fazer("foto", () => atualizarPerfil({ avatar: a.chave }), `AVATAR ESCOLHIDO: ${a.nome}.`)}
-                  disabled={ocupado === "foto"}
-                  // fotos de atletas: o crédito (autor e licença) aparece ao passar o mouse; a lista completa fica nos termos de uso
-                  title={a.tipo === "foto" ? `${a.nome} · foto: ${a.autor} (${a.licenca}), Wikimedia Commons` : a.nome}
-                >
-                  <Avatar chave={a.chave} tamanho="h-14 w-14 sm:h-16 sm:w-16" />
-                  <span>{a.tipo === "foto" ? a.nome : a.nome.replace(/^(BOLA|RAQUETE) DE /, "").replace(/^ESCUDO DO TAUBATÉ ESPORTES$/, "ESCUDO")}</span>
-                </button>
-              ))}
+        {/* foto ou avatar */}
+        <div className="cc-card">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="cc-card-titulo">FOTO OU AVATAR</h2>
+              <p className="cc-card-texto">A FOTO É OPCIONAL. SE PREFERIR, ESCOLHA UM AVATAR PRONTO.</p>
             </div>
-          </div>
-
-          {/* nome e senha */}
-          <div className="grid gap-4 content-start">
-            <form className="cc-card" onSubmit={salvarNome}>
-              <h2 className="cc-card-titulo">NOME</h2>
-              <div className="mt-3 flex items-end gap-2">
-                <div className="min-w-0 flex-1">
-                  <Campo rotulo="COMO QUER SER CHAMADO(A)" value={nome ?? torcedor.NOME} onChange={(e) => setNome(e.target.value)} required minLength={2} maxLength={60} autoComplete="name" />
-                </div>
-                <button type="submit" className="cc-botao cc-botao-compacto" disabled={ocupado === "nome" || nome === null || nome === torcedor.NOME}>
-                  SALVAR
+            <div className="flex flex-wrap gap-2">
+              <input ref={arquivo} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={escolherFoto} tabIndex={-1} aria-hidden="true" />
+              <button type="button" className="cc-botao-fraco" onClick={() => arquivo.current?.click()} disabled={ocupado === "foto"}>
+                <i className="bi bi-camera" aria-hidden="true" />
+                {ocupado === "foto" ? "ENVIANDO..." : usandoFoto ? "TROCAR FOTO" : "ENVIAR FOTO"}
+              </button>
+              {usandoFoto && (
+                <button type="button" className="cc-botao-fraco" onClick={() => fazer("foto", removerFoto, "FOTO REMOVIDA.")} disabled={ocupado === "foto"} aria-label="Tirar a foto">
+                  <i className="bi bi-x-lg" aria-hidden="true" />
+                  <span className="hidden sm:inline">TIRAR</span>
                 </button>
-              </div>
-              {avisos.nome && (
-                <div className="mt-3">
-                  <Aviso tipo={avisos.nome.tipo}>{avisos.nome.texto}</Aviso>
-                </div>
               )}
-            </form>
+            </div>
+          </div>
+          {avisos.foto && (
+            <div className="mt-3">
+              <Aviso tipo={avisos.foto.tipo}>{avisos.foto.texto}</Aviso>
+            </div>
+          )}
 
-            <form className="cc-card" onSubmit={salvarSenha}>
-              <h2 className="cc-card-titulo">TROCAR A SENHA</h2>
-              <div className="cc-form mt-3!">
-                <CampoSenha rotulo="SENHA ATUAL" valor={senhas.atual} mudar={(v) => setSenhas((s) => ({ ...s, atual: v }))} />
-                <CampoSenha rotulo="SENHA NOVA" valor={senhas.nova} mudar={(v) => setSenhas((s) => ({ ...s, nova: v }))} forte autoComplete="new-password" />
-                <CampoSenha
-                  rotulo="REPITA A SENHA NOVA"
-                  valor={senhas.repetir}
-                  mudar={(v) => setSenhas((s) => ({ ...s, repetir: v }))}
-                  autoComplete="new-password"
-                  aria-invalid={senhas.repetir !== "" && senhas.repetir !== senhas.nova}
-                />
-                <Aviso tipo={avisos.senha?.tipo}>{avisos.senha?.texto}</Aviso>
-                <button type="submit" className="cc-botao" disabled={ocupado === "senha"}>
-                  {ocupado === "senha" ? "AGUARDE..." : "TROCAR SENHA"}
-                </button>
-              </div>
-            </form>
+          <div className="cc-avatares" role="group" aria-label="Avatares prontos">
+            {AVATARES.map((a) => (
+              <button
+                key={a.chave}
+                type="button"
+                aria-pressed={!usandoFoto && torcedor.AVATAR === a.chave}
+                onClick={() => fazer("foto", () => atualizarPerfil({ avatar: a.chave }), `AVATAR ESCOLHIDO: ${a.nome}.`)}
+                disabled={ocupado === "foto"}
+                // fotos de atletas: o crédito (autor e licença) aparece ao passar o mouse; a lista completa fica nos termos de uso
+                title={a.tipo === "foto" ? `${a.nome} · foto: ${a.autor} (${a.licenca}), Wikimedia Commons` : a.nome}
+              >
+                <Avatar chave={a.chave} tamanho="h-14 w-14 sm:h-16 sm:w-16" />
+                <span>{a.tipo === "foto" ? a.nome : a.nome.replace(/^(BOLA|RAQUETE) DE /, "").replace(/^ESCUDO DO TAUBATÉ ESPORTES$/, "ESCUDO")}</span>
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* excluir */}
+        {/* senha */}
+        <form className="cc-card" onSubmit={salvarSenha}>
+          <h2 className="cc-card-titulo">TROCAR A SENHA</h2>
+          <div className="cc-form mt-3!">
+            <CampoSenha rotulo="SENHA ATUAL" valor={senhas.atual} mudar={(v) => setSenhas((s) => ({ ...s, atual: v }))} />
+            <CampoSenha rotulo="SENHA NOVA" valor={senhas.nova} mudar={(v) => setSenhas((s) => ({ ...s, nova: v }))} forte autoComplete="new-password" />
+            <CampoSenha
+              rotulo="REPITA A SENHA NOVA"
+              valor={senhas.repetir}
+              mudar={(v) => setSenhas((s) => ({ ...s, repetir: v }))}
+              autoComplete="new-password"
+              aria-invalid={senhas.repetir !== "" && senhas.repetir !== senhas.nova}
+            />
+            <Aviso tipo={avisos.senha?.tipo}>{avisos.senha?.texto}</Aviso>
+            <button type="submit" className="cc-botao" disabled={ocupado === "senha"}>
+              {ocupado === "senha" ? "AGUARDE..." : "TROCAR SENHA"}
+            </button>
+          </div>
+        </form>
+
+        {/* sua conta: quem está logado, favoritos e sair */}
+        <div className="cc-card">
+          <h2 className="cc-card-titulo">SUA CONTA</h2>
+          <div className="cc-topo mt-4">
+            <Avatar torcedor={torcedor} tamanho="h-16 w-16 sm:h-20 sm:w-20" className="ring-4 ring-blue-500/40" />
+            <div className="min-w-0 flex-1">
+              <p className="cc-conta-nome">{torcedor.NOME}</p>
+              <p className="mt-1 text-xs tracking-wider text-slate-400 normal-case [overflow-wrap:anywhere]">{torcedor.EMAIL}</p>
+            </div>
+            <div className="cc-topo-acoes">
+              <Link to="/Favoritos" className="cc-botao-fraco">
+                <i className="bi bi-star-fill text-blue-400" aria-hidden="true" />
+                {favoritos.length} {favoritos.length === 1 ? "FAVORITO" : "FAVORITOS"}
+              </Link>
+              <button type="button" className="cc-botao-fraco" onClick={() => sair().then(() => navegar("/", { replace: true }))}>
+                <i className="bi bi-box-arrow-right" aria-hidden="true" />
+                SAIR
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* excluir (sempre por último) */}
         <details className="cc-card cc-card-perigo">
           <summary>
             <i className="bi bi-trash3" aria-hidden="true" />

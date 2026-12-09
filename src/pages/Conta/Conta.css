@@ -170,6 +170,9 @@
 .cc-card-titulo { font: 800 1.35rem/1 var(--cc-display); letter-spacing: 0.02em; color: #fff; }
 .cc-card-texto { margin-top: 0.35rem; font-size: 0.68rem; letter-spacing: 0.06em; line-height: 1.5; color: #94a3b8; }
 .cc-largo { max-width: 1080px; }
+/* perfil: uma coluna só, na ordem nome, foto, senha, sua conta e excluir */
+.cc-medio { max-width: 760px; }
+.cc-conta-nome { font: 800 clamp(1.5rem, calc(4vw * var(--a11y-escala, 1)), 2rem)/1 var(--cc-display); color: #fff; overflow-wrap: anywhere; }
 
 /* topo do perfil: foto | nome e e-mail | favoritos e sair */
 .cc-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
@@ -212,7 +215,7 @@
 .cc-botao-compacto { height: 50px; padding-inline: 18px; font-size: 1rem; }
 
 /* excluir conta: card fechado, discreto, no fim */
-.cc-card-perigo { margin-top: 16px; border-color: rgb(248 113 113 / 0.18); background: rgb(127 29 29 / 0.08); }
+.cc-card-perigo { border-color: rgb(248 113 113 / 0.18); background: rgb(127 29 29 / 0.08); }
 .cc-card-perigo summary {
   display: flex;
   align-items: center;
