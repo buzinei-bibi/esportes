@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import Armadilha from "../Armadilha/Armadilha";
 import { REDES_SOCIAIS } from "../../data/jogos";
 import { api } from "../../services/api";
 
@@ -32,11 +33,12 @@ export default function Footer() {
   async function inscrever(e) {
     e.preventDefault();
     const formulário = e.currentTarget;
-    const email = new FormData(formulário).get("email");
+    const dados = new FormData(formulário);
+    const email = dados.get("email");
 
     setEnviando(true);
     try {
-      const resposta = await api("/newsletter/", { method: "POST", body: { email } });
+      const resposta = await api("/newsletter/", { method: "POST", body: { email, website: dados.get("website") || undefined } });
       setAviso(resposta.message.toUpperCase());
       formulário.reset();
     } catch (erro) {
@@ -60,7 +62,7 @@ export default function Footer() {
               className="shrink-0 xl:absolute xl:left-0 xl:top-1/2 xl:-translate-y-1/2"
             >
               <img
-                src="/Imagens/logotipo.png"
+                src="/Imagens/logotipo-192.png"
                 alt="Taubaté Esportes"
                 className="w-12 md:w-11 lg:w-12 h-auto object-contain"
               />
@@ -95,7 +97,7 @@ export default function Footer() {
 
           {/* NAVEGAÇÃO (no centro da página) */}
           <nav aria-label="Rodapé" className="md:col-span-2 md:order-last lg:col-span-1 lg:order-none lg:justify-self-center">
-            <p className={`hidden lg:block mb-2 text-center text-xs text-slate-500 ${TITULO}`}>NAVEGAÇÃO</p>
+            <p className={`hidden lg:block mb-2 text-center text-xs text-slate-400 ${TITULO}`}>NAVEGAÇÃO</p>
             <ul className={`flex flex-wrap justify-center lg:flex-col lg:items-start gap-x-6 gap-y-2 text-[0.95rem] text-blue-300 ${TITULO}`}>
               {LINKS.map((item) => (
                 <li key={item.nome}>
@@ -118,14 +120,15 @@ export default function Footer() {
               RECEBA NOTÍCIAS ESPORTIVAS DIRETAMENTE NO SEU E-MAIL.
             </p>
 
-            <form onSubmit={inscrever} className="mt-2.5 flex w-full max-w-sm gap-2">
+            <form onSubmit={inscrever} className="relative mt-2.5 flex w-full max-w-sm gap-2">
+              <Armadilha />
               <input
                 type="email"
                 name="email"
                 required
                 placeholder="SEU E-MAIL"
                 aria-label="Seu e-mail"
-                className="flex-1 min-w-0 h-10 px-4 rounded-xl bg-slate-950/80 border border-white/15 text-xs text-white placeholder:text-slate-500 outline-none focus:border-blue-400 transition"
+                className="flex-1 min-w-0 h-10 px-4 rounded-xl bg-slate-950/80 border border-white/15 text-xs text-white placeholder:text-slate-400 outline-none focus:border-blue-400 transition"
               />
               <button
                 type="submit"
@@ -144,7 +147,7 @@ export default function Footer() {
         </div>
 
         {/* BARRA FINAL */}
-        <p className="mt-6 pt-3 border-t border-white/10 text-center text-[0.65rem] tracking-wider text-slate-500">
+        <p className="mt-6 pt-3 border-t border-white/10 text-center text-[0.65rem] tracking-wider text-slate-400">
           © {new Date().getFullYear()} TAUBATÉ ESPORTES — TODOS OS DIREITOS RESERVADOS
         </p>
       </div>

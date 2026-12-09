@@ -83,7 +83,7 @@ function CardsAtletas() {
                   {atleta.nome && (
                     <span className="mt-1.5 block text-[0.6875rem] sm:text-xs font-bold text-white/80">
                       {atleta.nome}
-                      {atleta.posicao && <span className="text-white/50"> · {atleta.posicao}</span>}
+                      {atleta.posicao && <span className="text-white/70"> · {atleta.posicao}</span>}
                     </span>
                   )}
                   <span className="mt-3 inline-flex items-center gap-2 text-[0.625rem] sm:text-xs font-black">

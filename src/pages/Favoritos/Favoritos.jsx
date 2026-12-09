@@ -25,7 +25,7 @@ function Cartao({ item }) {
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
           <span className="truncate text-base font-bold tracking-wide">{item.nome}</span>
-          {item.externo && <i className="bi bi-box-arrow-up-right shrink-0 text-[0.65rem] text-slate-500" aria-hidden="true" />}
+          {item.externo && <i className="bi bi-box-arrow-up-right shrink-0 text-[0.65rem] text-slate-400" aria-hidden="true" />}
         </span>
         <span className="mt-1 flex items-center gap-1.5 text-[0.6875rem] font-semibold tracking-wider text-slate-400">
           <span className="shrink-0 text-blue-300">{item.rotulo ?? item.tipo}</span>
@@ -39,7 +39,7 @@ function Cartao({ item }) {
             </>
           )}
         </span>
-        {item.detalhe && <span className="mt-1 block truncate text-[0.6875rem] font-semibold tracking-wider text-slate-500">{item.detalhe}</span>}
+        {item.detalhe && <span className="mt-1 block truncate text-[0.6875rem] font-semibold tracking-wider text-slate-400">{item.detalhe}</span>}
       </span>
     </>
   );
@@ -161,7 +161,7 @@ export default function Favoritos() {
                     }`}
                   >
                     {t.rotulo}
-                    <span className={escolhido ? "text-blue-100" : "text-slate-500"}>{total}</span>
+                    <span className={escolhido ? "text-blue-100" : "text-slate-400"}>{total}</span>
                   </button>
                 );
               })}

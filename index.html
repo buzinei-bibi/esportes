@@ -2,30 +2,58 @@
 <html lang="pt-br">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/Imagens/logotipo.png" />
-    <link rel="apple-touch-icon" href="/Imagens/logotipo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>taubaté esportes · handebol, vôlei e tênis de mesa de taubaté</title>
+    <meta
+      name="description"
+      content="jogos, resultados, classificação e notícias do handebol, do vôlei e do tênis de mesa de taubaté: as modalidades que quase não aparecem na mídia local."
+    />
+    <link rel="canonical" href="https://esportes-zgzb.onrender.com/" />
+    <meta name="theme-color" content="#020617" />
+
+    <!-- ícones (versões pequenas do logotipo) -->
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- prévia ao compartilhar o link (whatsapp, instagram, facebook, x) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="taubaté esportes" />
+    <meta property="og:title" content="taubaté esportes · handebol, vôlei e tênis de mesa" />
+    <meta
+      property="og:description"
+      content="jogos, resultados, classificação e notícias dos esportes de taubaté que quase não aparecem na mídia."
+    />
+    <meta property="og:url" content="https://esportes-zgzb.onrender.com/" />
+    <meta property="og:image" content="https://esportes-zgzb.onrender.com/Imagens/compartilhar.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="escudo do taubaté esportes com atletas de handebol, vôlei e tênis de mesa" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://esportes-zgzb.onrender.com/Imagens/compartilhar.jpg" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&display=swap"
       rel="stylesheet"
     />
-    <title>taubaté esportes</title>
   </head>
-  <div vw class="enabled">
-  <div vw-access-button class="active"></div>
-  <div vw-plugin-wrapper>
-    <div class="vw-plugin-top-wrapper"></div>
-  </div>
-</div>
-
-<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-<script>
-  new window.VLibras.Widget("https://vlibras.gov.br/app");
-</script>
   <body>
     <div id="root"></div>
+
+    <!-- vlibras (tradução para libras) -->
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+      </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      new window.VLibras.Widget("https://vlibras.gov.br/app");
+    </script>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

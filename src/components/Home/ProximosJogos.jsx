@@ -153,7 +153,7 @@ function ProximosJogos() {
                     <ArrowRight
                       size={16}
                       aria-hidden="true"
-                      className="shrink-0 text-slate-500 group-hover:text-white group-hover:translate-x-0.5 transition"
+                      className="shrink-0 text-slate-400 group-hover:text-white group-hover:translate-x-0.5 transition"
                     />
                   </Link>
                 </li>

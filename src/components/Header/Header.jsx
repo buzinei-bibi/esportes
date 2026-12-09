@@ -69,8 +69,8 @@ export default function Header() {
               className="hidden md:block shrink-0"
             >
               <img
-                src="/Imagens/logotipo.png"
-                alt="logotipo"
+                src="/Imagens/logotipo-192.png"
+                alt="Taubaté Esportes: página inicial"
                 className="w-10 md:w-11 lg:w-12 h-auto object-contain"
               />
             </Link>
@@ -108,8 +108,8 @@ export default function Header() {
               className="block md:hidden shrink-0"
             >
               <img
-                src="/Imagens/logotipo.png"
-                alt="logotipo"
+                src="/Imagens/logotipo-192.png"
+                alt="Taubaté Esportes: página inicial"
                 className="w-9 sm:w-10 h-auto object-contain"
               />
             </Link>

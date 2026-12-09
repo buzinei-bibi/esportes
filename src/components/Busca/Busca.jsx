@@ -227,7 +227,7 @@ export default function Busca({ aberto, fechar }) {
             autoComplete="off"
             spellCheck={false}
             maxLength={80}
-            className="min-w-0 flex-1 bg-transparent text-base sm:text-lg font-semibold tracking-wide outline-none placeholder:text-slate-500 [&::-webkit-search-cancel-button]:hidden"
+            className="min-w-0 flex-1 bg-transparent text-base sm:text-lg font-semibold tracking-wide outline-none placeholder:text-slate-400 [&::-webkit-search-cancel-button]:hidden"
           />
           <button type="button" onClick={sair} aria-label="Fechar a busca" title="Fechar (Esc)" className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-2xl text-slate-300 hover:bg-white/10 hover:text-white">
             <i className="bi bi-x-lg" aria-hidden="true" />
@@ -259,7 +259,7 @@ export default function Busca({ aberto, fechar }) {
                   {esperando ? (
                     <span className="h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent" aria-label="carregando" />
                   ) : (
-                    <span className={escolhido ? "text-blue-100" : "text-slate-500"}>{contagem[f.id]}</span>
+                    <span className={escolhido ? "text-blue-100" : "text-slate-400"}>{contagem[f.id]}</span>
                   )}
                 </button>
               );
@@ -293,7 +293,7 @@ export default function Busca({ aberto, fechar }) {
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-2">
                           <span className="truncate text-[0.9375rem] font-bold tracking-wide">{item.nome}</span>
-                          {item.externo && <i className="bi bi-box-arrow-up-right shrink-0 text-[0.65rem] text-slate-500" aria-label="abre em outra aba" />}
+                          {item.externo && <i className="bi bi-box-arrow-up-right shrink-0 text-[0.65rem] text-slate-400" aria-label="abre em outra aba" />}
                         </span>
                         <span className="mt-0.5 flex items-center gap-1.5 text-[0.6875rem] font-semibold tracking-wider text-slate-400">
                           <span className="shrink-0 text-blue-300">{item.rotulo ?? item.tipo}</span>
@@ -322,7 +322,7 @@ export default function Busca({ aberto, fechar }) {
                       aria-label={favorito ? `Tirar ${item.nome} dos favoritos` : `Favoritar ${item.nome}`}
                       title={favorito ? "TIRAR DOS FAVORITOS" : "FAVORITAR"}
                       className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-lg hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-blue-400 ${
-                        favorito ? "text-blue-400" : "text-slate-500 hover:text-white"
+                        favorito ? "text-blue-400" : "text-slate-400 hover:text-white"
                       }`}
                     >
                       <i className={`bi ${favorito ? "bi-star-fill" : "bi-star"}`} aria-hidden="true" />
@@ -344,12 +344,12 @@ export default function Busca({ aberto, fechar }) {
             </div>
           )}
           {externos.erro && externos.termo === termo && (
-            <p className="px-4 pb-3 text-[0.6875rem] font-semibold tracking-wider text-slate-500">A BUSCA DE JOGADORES(AS) ESTÁ FORA DO AR AGORA.</p>
+            <p className="px-4 pb-3 text-[0.6875rem] font-semibold tracking-wider text-slate-400">A BUSCA DE JOGADORES(AS) ESTÁ FORA DO AR AGORA.</p>
           )}
         </div>
 
         {/* rodapé: atalhos do teclado (no celular não tem teclado, então some) */}
-        <div className="hidden sm:block border-t border-white/10 px-4 py-2.5 text-[0.625rem] font-semibold tracking-wider text-slate-500 shrink-0">
+        <div className="hidden sm:block border-t border-white/10 px-4 py-2.5 text-[0.625rem] font-semibold tracking-wider text-slate-400 shrink-0">
           ↑ ↓ PARA ESCOLHER · ENTER PARA ABRIR · ESC PARA FECHAR
         </div>
       </div>

@@ -14,7 +14,7 @@ function Foto({ foto }) {
   return foto && !falhou ? (
     <img src={foto} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setFalhou(true)} className="h-full w-full object-cover object-top" />
   ) : (
-    <span className="grid h-full w-full place-items-center text-4xl text-slate-500">
+    <span className="grid h-full w-full place-items-center text-4xl text-slate-400">
       <i className="bi bi-person" aria-hidden="true" />
     </span>
   );
@@ -29,7 +29,7 @@ function Credito({ foto, credito }) {
   const texto = [autor, credito?.licenca].filter(Boolean).join(" · ");
   return (
     // até 2 linhas (no celular o card é estreito e a licença não pode sumir)
-    <p className="mt-1.5 line-clamp-2 break-words text-[0.5625rem] font-semibold leading-snug tracking-wider text-slate-500" title={`FOTO: ${texto}`}>
+    <p className="mt-1.5 line-clamp-2 break-words text-[0.5625rem] font-semibold leading-snug tracking-wider text-slate-400" title={`FOTO: ${texto}`}>
       FOTO:{" "}
       <a href={paginaDaFoto(arquivo)} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-white hover:underline">
         {texto}

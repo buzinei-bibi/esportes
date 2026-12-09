@@ -1,4 +1,5 @@
-import { Routes, Route, useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import { Routes, Route, Link, useLocation } from "react-router-dom";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
 import Button from "./components/Button/Button";
@@ -10,9 +11,15 @@ import Volleyball from "./pages/Volleyball/Volleyball";
 import Tabletennis from "./pages/Tabletennis/Tabletennis";
 import Redes from "./pages/Redes/Redes";
 import Favoritos from "./pages/Favoritos/Favoritos";
+import { aplicarPagina } from "./data/paginas";
 
 function App() {
   const { pathname } = useLocation();
+
+  // título da aba e descrição de cada página (lista em src/data/paginas.js)
+  useEffect(() => {
+    aplicarPagina(pathname);
+  }, [pathname]);
 
   // página de links das redes: abre como um site à parte, sem header nem rodapé
   if (pathname.toLowerCase().startsWith("/redes")) return <Redes />;
@@ -40,20 +47,39 @@ function App() {
           <Route path="/Volleyball" element={<Volleyball />} />
           <Route path="/Tabletennis" element={<Tabletennis />} />
 
-          <Route
-            path="*"
-            element={
-              <div className="flex items-center justify-center h-screen">
-                <h1 className="text-3xl font-bold text-white">
-                  404 - página não encontrada
-                </h1>
-              </div>
-            }
-          />
+          <Route path="*" element={<NaoEncontrada />} />
         </Routes>
       </main>
       <Footer />
     </div>
+  );
+}
+
+// página 404: aparece em qualquer endereço que não existe
+function NaoEncontrada() {
+  return (
+    <section className="flex flex-col items-center justify-center gap-6 min-h-[70vh] px-4 text-center text-white uppercase">
+      <p className="text-7xl sm:text-8xl font-extrabold text-blue-400" aria-hidden="true">404</p>
+      <h1 className="text-2xl sm:text-3xl font-bold">página não encontrada</h1>
+      <p className="max-w-md text-slate-300">
+        o endereço pode ter mudado ou estar escrito errado. escolha um dos caminhos abaixo.
+      </p>
+      <nav aria-label="páginas do site" className="flex flex-wrap justify-center gap-3">
+        <Link to="/" className="rounded-xl bg-blue-600 hover:bg-blue-500 px-5 py-3 font-semibold transition">
+          voltar para a home
+        </Link>
+        {[
+          ["handebol", "/Handebol"],
+          ["vôlei", "/Volleyball"],
+          ["tênis de mesa", "/Tabletennis"],
+          ["notícias", "/News"],
+        ].map(([nome, link]) => (
+          <Link key={link} to={link} className="rounded-xl border border-white/20 hover:border-blue-400 px-5 py-3 transition">
+            {nome}
+          </Link>
+        ))}
+      </nav>
+    </section>
   );
 }
 

@@ -3,6 +3,7 @@ import Button from "../../components/Button/Button";
 import { EscudoHandebol, EscudoVolei, EscudoTenisDeMesa } from "../../components/Escudos/Escudos";
 import { REDES_SOCIAIS } from "../../data/jogos";
 import { api } from "../../services/api";
+import Armadilha from "../../components/Armadilha/Armadilha";
 import "./Contato.css";
 
 const EMAIL = "ttéesportes@gmail.com";
@@ -170,6 +171,8 @@ function Contato() {
           telefone: dados.get("telefone") || undefined,
           assunto: dados.get("assunto"),
           mensagem: dados.get("mensagem"),
+          // campo escondido contra robôs (pessoas deixam vazio)
+          website: dados.get("website") || undefined,
         },
       });
       setStatus(resposta.message.toUpperCase());
@@ -328,6 +331,8 @@ function Contato() {
               <label htmlFor="ct-mensagem" className="ct-rotulo">MENSAGEM</label>
               <textarea id="ct-mensagem" name="mensagem" rows="4" required placeholder="ESCREVA SUA MENSAGEM" className="ct-campo resize-none" />
             </div>
+
+            <Armadilha />
 
             <div className="sm:col-span-2 flex flex-wrap items-center gap-4">
               <button type="submit" className="ct-botao" disabled={enviando}>

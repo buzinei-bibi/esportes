@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import Button from "../../components/Button/Button";
@@ -72,15 +71,6 @@ export default function Redes() {
   const [params] = useSearchParams();
   const destaque = REDES_SOCIAIS.find((r) => r.id === params.get("rede"))?.id;
 
-  // é um "site à parte": título próprio na aba
-  useEffect(() => {
-    const anterior = document.title;
-    document.title = "redes das equipes · taubaté esportes";
-    return () => {
-      document.title = anterior;
-    };
-  }, []);
-
   return (
     <div className="lk uppercase">
       <div className="lk-varre" aria-hidden="true" />
@@ -88,7 +78,7 @@ export default function Redes() {
       <main className="lk-conteudo">
         <header className="lk-topo">
           <Link to="/" className="lk-marca lk-sobe" aria-label="Taubaté Esportes: ir para o site">
-            <img src="/Imagens/logotipo.png" alt="" />
+            <img src="/Imagens/logotipo-192.png" alt="" />
             <span>
               taubaté <em>esportes</em>
             </span>
