@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Routes, Route, Link, useLocation } from "react-router-dom";
+import { Routes, Route, Link, useLocation, useNavigate } from "react-router-dom";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
 import Button from "./components/Button/Button";
@@ -13,11 +13,31 @@ import Redes from "./pages/Redes/Redes";
 import Favoritos from "./pages/Favoritos/Favoritos";
 import Privacidade from "./pages/Legal/Privacidade";
 import Termos from "./pages/Legal/Termos";
+import Entrar from "./pages/Conta/Entrar";
+import Perfil from "./pages/Conta/Perfil";
+import ConfirmarEmail from "./pages/Conta/ConfirmarEmail";
+import NovaSenha from "./pages/Conta/NovaSenha";
+import SairNewsletter from "./pages/Conta/SairNewsletter";
+import { iniciarConta } from "./services/conta";
 import { aplicarPagina } from "./data/paginas";
 import { contarVisita } from "./services/analytics";
 
 function App() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const navegar = useNavigate();
+
+  // confere o login guardado ao abrir o site
+  useEffect(() => {
+    iniciarConta();
+  }, []);
+
+  // estrela tocada sem login: leva para "entrar ou criar conta" e depois volta para cá
+  useEffect(() => {
+    const pedir = (e) =>
+      navegar(`/Entrar?motivo=${e.detail?.motivo ?? ""}&voltar=${encodeURIComponent(pathname + search)}`);
+    window.addEventListener("esportes:pedir-login", pedir);
+    return () => window.removeEventListener("esportes:pedir-login", pedir);
+  }, [navegar, pathname, search]);
 
   // título da aba e descrição de cada página (lista em src/data/paginas.js)
   useEffect(() => {
@@ -52,6 +72,11 @@ function App() {
           <Route path="/Tabletennis" element={<Tabletennis />} />
           <Route path="/Privacidade" element={<Privacidade />} />
           <Route path="/Termos" element={<Termos />} />
+          <Route path="/Entrar" element={<Entrar />} />
+          <Route path="/Conta" element={<Perfil />} />
+          <Route path="/conta/confirmar" element={<ConfirmarEmail />} />
+          <Route path="/conta/nova-senha" element={<NovaSenha />} />
+          <Route path="/newsletter/sair" element={<SairNewsletter />} />
 
           <Route path="*" element={<NaoEncontrada />} />
         </Routes>

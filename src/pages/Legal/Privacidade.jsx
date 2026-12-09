@@ -32,6 +32,23 @@ const SECOES = [
         <p>
           Para ler o site você <strong>não precisa de cadastro</strong>. Só coletamos dados quando você mesmo envia:
         </p>
+        <h3>Conta de torcedor (opcional)</h3>
+        <ul>
+          <li>
+            <strong>O que:</strong> nome, e-mail, senha (guardada embaralhada, nunca em texto), a foto de perfil se você
+            enviar uma (ou o avatar pronto que escolher) e os itens que você favoritar.
+          </li>
+          <li>
+            <strong>Para quê:</strong> entrar na conta, salvar os seus favoritos e mostrar a sua foto ou avatar para você.
+            Mandamos e-mails só para confirmar o seu e-mail e para criar uma senha nova quando você pedir.
+          </li>
+          <li>
+            <strong>Base legal:</strong> o serviço que você pediu ao criar a conta (art. 7º, V da LGPD).
+          </li>
+          <li>
+            <strong>Quem vê:</strong> só você. A foto e o nome não aparecem para outras pessoas no site.
+          </li>
+        </ul>
         <h3>Formulário de contato</h3>
         <ul>
           <li>
@@ -54,7 +71,8 @@ const SECOES = [
             <strong>Para quê:</strong> mandar notícias dos esportes de Taubaté. Nada além disso.
           </li>
           <li>
-            <strong>Base legal:</strong> o seu consentimento. Para sair da lista, basta pedir pelo <Email />.
+            <strong>Base legal:</strong> o seu consentimento. Todo e-mail da newsletter tem um link para sair da lista na
+            hora (ou peça pelo <Email />).
           </li>
         </ul>
         <h3>Dados técnicos</h3>
@@ -95,9 +113,11 @@ const SECOES = [
     titulo: "o que fica no seu navegador",
     conteudo: (
       <p>
-        As suas escolhas do <strong>menu de acessibilidade</strong> e os <strong>favoritos</strong> ficam guardados
-        só no seu navegador (armazenamento local). Eles não são enviados para nós e você pode apagá-los quando
-        quiser: pelo botão “redefinir” do menu, tirando os favoritos ou limpando os dados do site no navegador.
+        As suas escolhas do <strong>menu de acessibilidade</strong> ficam guardadas só no seu navegador
+        (armazenamento local) e não são enviadas para nós. Se você entrar na conta, o navegador também guarda o
+        <strong> código do login</strong>, para você não precisar entrar de novo a cada visita; ele é apagado quando você
+        clica em “sair”. Nada disso é cookie de rastreamento, e você pode apagar tudo limpando os dados do site no
+        navegador.
       </p>
     ),
   },
@@ -112,8 +132,8 @@ const SECOES = [
             <strong>Render</strong> — hospeda as páginas do site.
           </li>
           <li>
-            <strong>Hospedagem g1a</strong> — hospeda a API e o banco de dados onde ficam as mensagens de contato e
-            os e-mails da newsletter, e envia os e-mails do site.
+            <strong>Hospedagem g1a</strong> — hospeda a API e o banco de dados onde ficam as contas, as fotos de perfil,
+            os favoritos, as mensagens de contato e os e-mails da newsletter, e envia os e-mails do site.
           </li>
           <li>
             <strong>Google Fonts</strong> — entrega as fontes do site.
@@ -127,7 +147,8 @@ const SECOES = [
           </li>
           <li>
             <strong>Wikidata e Wikimedia Commons</strong> — a busca de jogadores(as) envia o texto digitado para a
-            Wikidata, e as fotos de atletas vêm do Wikimedia Commons, sempre com autor e licença.
+            Wikidata, e as fotos de atletas (inclusive as dos avatares prontos) vêm do Wikimedia Commons, sempre com
+            autor e licença.
           </li>
           <li>
             <strong>GoatCounter</strong> — estatísticas de visitas, como explicado acima.
@@ -157,6 +178,16 @@ const SECOES = [
     conteudo: (
       <ul>
         <li>
+          <strong>Conta, foto e favoritos:</strong> enquanto a conta existir. Ao excluir a conta (no seu perfil), tudo é
+          apagado na hora. Uma foto trocada ou removida é apagada do servidor.
+        </li>
+        <li>
+          <strong>Login:</strong> vale 30 dias sem usar o site; depois disso é preciso entrar de novo.
+        </li>
+        <li>
+          <strong>Cadastro não confirmado:</strong> o link de confirmação vale 48 horas; o de criar senha nova, 30 minutos.
+        </li>
+        <li>
           <strong>Mensagens de contato:</strong> até serem respondidas e apagadas pelo painel, ou antes, se você
           pedir.
         </li>
@@ -185,7 +216,9 @@ const SECOES = [
           <li>a portabilidade dos dados para outro serviço.</li>
         </ul>
         <p>
-          Basta escrever para <Email />. Respondemos em até <strong>15 dias</strong>. Se achar que o seu pedido não
+          Quem tem conta pode trocar o nome, a foto e a senha e <strong>excluir a conta</strong> direto na página{" "}
+          <Link to="/Conta">sua conta</Link>. Para o resto, basta escrever para <Email />. Respondemos em até{" "}
+          <strong>15 dias</strong>. Se achar que o seu pedido não
           foi atendido, você também pode procurar a{" "}
           <a href="https://www.gov.br/anpd" target="_blank" rel="noopener noreferrer">
             ANPD
@@ -202,7 +235,8 @@ const SECOES = [
       <ul>
         <li>todo o site e a API funcionam só por conexão segura (https);</li>
         <li>só os administradores, com login e senha, veem as mensagens e a lista da newsletter;</li>
-        <li>as senhas dos administradores são guardadas embaralhadas (hash), nunca em texto;</li>
+        <li>todas as senhas (de torcedores e administradores) são guardadas embaralhadas (hash), nunca em texto;</li>
+        <li>a conta só funciona depois de confirmar o e-mail, e a senha precisa ser forte;</li>
         <li>há limite de tentativas de login e de envios de formulário contra robôs.</li>
       </ul>
     ),
@@ -236,7 +270,7 @@ export default function Privacidade() {
       titulo="política de"
       destaque="privacidade"
       atualizada="09/12/2026"
-      resumo="Em resumo: você lê o site sem cadastro e sem cookies. Só guardamos o que você mesmo envia (contato e newsletter), só para responder e mandar notícias, e nunca repassamos para ninguém. Quer ver, corrigir ou apagar os seus dados? Escreva para o nosso e-mail."
+      resumo="Em resumo: você lê o site sem cadastro e sem cookies. Só guardamos o que você mesmo envia (a conta opcional, o contato e a newsletter), só para salvar seus favoritos, responder e mandar notícias, e nunca repassamos para ninguém. A conta pode ser excluída quando quiser, no seu perfil."
       secoes={SECOES}
     />
   );

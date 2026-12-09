@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import Busca from "../Busca/Busca";
 import useFavoritos from "../../hooks/useFavoritos";
+import useConta from "../../services/conta";
+import Avatar from "../Avatar/Avatar";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -20,16 +22,23 @@ export default function Header() {
     }
     // outras partes do site também abrem a busca (ex.: botão PESQUISAR da página de favoritos)
     const abrir = () => setBuscaAberta(true);
+    // estrela tocada sem login: fecha a busca (o site vai para "entrar ou criar conta")
+    const fechar = () => setBuscaAberta(false);
     window.addEventListener("keydown", atalho);
     window.addEventListener("esportes:abrir-busca", abrir);
+    window.addEventListener("esportes:pedir-login", fechar);
     return () => {
       window.removeEventListener("keydown", atalho);
       window.removeEventListener("esportes:abrir-busca", abrir);
+      window.removeEventListener("esportes:pedir-login", fechar);
     };
   }, []);
 
   // quantos favoritos a pessoa tem (bolinha no ícone da estrela)
   const favoritos = useFavoritos().length;
+  // conta do torcedor (login opcional): mostra a foto/avatar ou "ENTRAR"
+  const { torcedor } = useConta();
+  const primeiroNome = torcedor?.NOME.split(" ")[0] ?? "";
 
   // guarda a altura do header em --altura-header (o banner da home ocupa o resto da tela)
   useEffect(() => {
@@ -226,8 +235,24 @@ export default function Header() {
                 title="Contatos"
                 className="hover:text-blue-300 flex flex-col items-center gap-1"
               >
-                <i className="bi bi-person text-lg xl:text-xl"></i>
+                <i className="bi bi-chat-dots text-lg xl:text-xl"></i>
                 <span className="hidden xl:block text-[0.625rem] tracking-wider leading-none">CONTATOS</span>
+              </Link>
+
+              <Link
+                to={torcedor ? "/Conta" : "/Entrar"}
+                aria-label={torcedor ? `Sua conta (${torcedor.NOME})` : "Entrar ou criar conta"}
+                title={torcedor ? "Sua conta" : "Entrar"}
+                className="hover:text-blue-300 flex flex-col items-center gap-1"
+              >
+                {torcedor ? (
+                  <Avatar torcedor={torcedor} tamanho="h-7 w-7 xl:h-7 xl:w-7" className="ring-2 ring-blue-500/60" />
+                ) : (
+                  <i className="bi bi-person-circle text-lg xl:text-xl"></i>
+                )}
+                <span className="hidden xl:block max-w-20 truncate text-[0.625rem] tracking-wider leading-none">
+                  {torcedor ? primeiroNome : "ENTRAR"}
+                </span>
               </Link>
             </nav>
           </div>
@@ -279,7 +304,7 @@ export default function Header() {
             onClick={() => setMenuOpen(false)}
             className="hover:text-blue-300 flex items-center gap-3"
           >
-            <i className="bi bi-person text-2xl"></i>
+            <i className="bi bi-chat-dots text-2xl"></i>
             CONTATOS
           </Link>
 
@@ -291,6 +316,19 @@ export default function Header() {
             <i className={`bi ${favoritos ? "bi-star-fill" : "bi-star"} text-2xl`}></i>
             FAVORITOS
             {favoritos > 0 && <span className="ml-auto rounded-full bg-blue-600 px-2 py-0.5 text-xs">{favoritos}</span>}
+          </Link>
+
+          <Link
+            to={torcedor ? "/Conta" : "/Entrar"}
+            onClick={() => setMenuOpen(false)}
+            className="hover:text-blue-300 flex items-center gap-3"
+          >
+            {torcedor ? (
+              <Avatar torcedor={torcedor} tamanho="h-7 w-7" />
+            ) : (
+              <i className="bi bi-person-circle text-2xl"></i>
+            )}
+            <span className="truncate">{torcedor ? "SUA CONTA" : "ENTRAR"}</span>
           </Link>
 
           <Link

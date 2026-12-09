@@ -22,12 +22,13 @@ export async function api(caminho, { body, headers, ...opções } = {}) {
   try {
     json = await resposta.json();
   } catch {
-    throw new Error("o servidor respondeu algo que não é json");
+    throw Object.assign(new Error("o servidor respondeu algo que não é json"), { status: resposta.status });
   }
 
   // a api sempre responde { status: "success" | "error", message, data }
+  // o erro leva junto o código http (ex.: 401 sem login, 403 e-mail ainda não confirmado)
   if (!resposta.ok || json.status !== "success") {
-    throw new Error(json.message ?? "erro ao falar com o servidor");
+    throw Object.assign(new Error(json.message ?? "erro ao falar com o servidor"), { status: resposta.status });
   }
 
   return json;

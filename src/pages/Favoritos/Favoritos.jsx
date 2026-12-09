@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import useFavoritos, { alternarFavorito, limparFavoritos } from "../../hooks/useFavoritos";
+import useFavoritos, { alternarFavorito, favoritosDoNavegador, limparFavoritos } from "../../hooks/useFavoritos";
+import useConta from "../../services/conta";
 import { Avatar, IconeEsporte } from "../../components/Busca/Visual";
 
 // tipos na ordem em que aparecem nos filtros
@@ -73,7 +74,10 @@ function Cartao({ item }) {
 // página FAVORITOS: o que a pessoa marcou com a estrela na busca
 export default function Favoritos() {
   const favoritos = useFavoritos();
+  const { torcedor, carregando } = useConta();
   const [filtro, setFiltro] = useState("TODOS");
+  // favoritos do tempo em que ficavam só no navegador: vão para a conta no primeiro login
+  const doNavegador = torcedor ? 0 : favoritosDoNavegador().length;
 
   const tipos = TIPOS.filter((t) => favoritos.some((f) => f.tipo === t.tipo));
   // filtro escolhido sumiu (tirou o último daquele tipo): volta para TODOS
@@ -81,7 +85,7 @@ export default function Favoritos() {
   const lista = ativo === "TODOS" ? favoritos : favoritos.filter((f) => f.tipo === ativo);
 
   function limpar() {
-    if (window.confirm("Tirar todos os favoritos deste navegador?")) limparFavoritos();
+    if (window.confirm("Tirar todos os favoritos da sua conta?")) limparFavoritos();
   }
 
   return (
@@ -91,7 +95,7 @@ export default function Favoritos() {
         <div>
           <p className="inline-flex items-center gap-2 text-[0.625rem] sm:text-xs font-semibold tracking-[0.22em] text-blue-300">
             <span aria-hidden="true" className="h-px w-6 bg-blue-400" />
-            SALVOS NESTE NAVEGADOR
+            {torcedor ? "SALVOS NA SUA CONTA" : "COM A SUA CONTA GRÁTIS"}
           </p>
           <h1 className={`mt-2 text-5xl sm:text-7xl leading-none ${TITULO}`}>
             FAVOR<span className="text-blue-500">ITOS</span>
@@ -123,7 +127,33 @@ export default function Favoritos() {
         </div>
       </div>
 
-      {favoritos.length === 0 ? (
+      {!torcedor && !carregando ? (
+        // sem login: os favoritos ficam na conta
+        <div className="mt-10 rounded-3xl border border-dashed border-white/15 px-6 py-14 text-center">
+          <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-blue-600/15 text-3xl text-blue-400">
+            <i className="bi bi-person-circle" aria-hidden="true" />
+          </span>
+          <h2 className={`mt-5 text-2xl sm:text-3xl ${TITULO}`}>ENTRE PARA SALVAR OS SEUS FAVORITOS</h2>
+          <p className="mx-auto mt-2 max-w-md text-xs sm:text-sm text-slate-400">
+            COM A CONTA GRÁTIS, OS TIMES, ATLETAS, JOGOS E CAMPEONATOS QUE VOCÊ FAVORITAR APARECEM EM QUALQUER APARELHO.
+          </p>
+          {doNavegador > 0 && (
+            <p className="mx-auto mt-3 max-w-md text-xs font-semibold tracking-wider text-blue-300">
+              VOCÊ TEM {doNavegador} {doNavegador === 1 ? "FAVORITO SALVO" : "FAVORITOS SALVOS"} NESTE NAVEGADOR: {doNavegador === 1 ? "ELE VAI" : "ELES VÃO"} PARA A SUA CONTA QUANDO VOCÊ ENTRAR.
+            </p>
+          )}
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
+            <Link to="/Entrar?voltar=/Favoritos" className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 h-11 text-xs font-bold tracking-wider hover:bg-blue-500 transition-colors">
+              <i className="bi bi-box-arrow-in-right" aria-hidden="true" />
+              ENTRAR
+            </Link>
+            <Link to="/Entrar?modo=criar&voltar=/Favoritos" className="inline-flex items-center gap-2 rounded-xl bg-white/5 px-5 h-11 text-xs font-bold tracking-wider text-slate-200 ring-1 ring-white/10 hover:bg-white/10 transition-colors">
+              <i className="bi bi-person-plus" aria-hidden="true" />
+              CRIAR CONTA
+            </Link>
+          </div>
+        </div>
+      ) : favoritos.length === 0 ? (
         // nada salvo ainda
         <div className="mt-10 rounded-3xl border border-dashed border-white/15 px-6 py-14 text-center">
           <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-blue-600/15 text-3xl text-blue-400">

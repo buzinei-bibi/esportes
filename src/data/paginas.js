@@ -40,6 +40,26 @@ export const PAGINAS = {
     titulo: `termos de uso · ${SITE}`,
     descricao: "as regras de uso do taubaté esportes, portal informativo e gratuito dos esportes de taubaté.",
   },
+  "/entrar": {
+    titulo: `entrar ou criar conta · ${SITE}`,
+    descricao: "entre ou crie a sua conta grátis no taubaté esportes para salvar os seus times, campeonatos e atletas favoritos.",
+  },
+  "/conta": {
+    titulo: `sua conta · ${SITE}`,
+    descricao: "a sua conta no taubaté esportes: foto, avatar, senha e favoritos.",
+  },
+  "/conta/confirmar": {
+    titulo: `confirmar e-mail · ${SITE}`,
+    descricao: "confirmação do e-mail da conta no taubaté esportes.",
+  },
+  "/conta/nova-senha": {
+    titulo: `senha nova · ${SITE}`,
+    descricao: "crie uma senha nova para a sua conta no taubaté esportes.",
+  },
+  "/newsletter/sair": {
+    titulo: `sair da newsletter · ${SITE}`,
+    descricao: "pare de receber a newsletter do taubaté esportes.",
+  },
   "/redes": {
     titulo: `redes das equipes · ${SITE}`,
     descricao: "instagram, facebook e sites oficiais das equipes de handebol, vôlei e tênis de mesa de taubaté.",

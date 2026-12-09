@@ -12,7 +12,7 @@ const COR_DA_REDE = {
 
 const LINKS = [
   { nome: "HOME", link: "/", icone: "bi-house-door-fill" },
-  { nome: "CONTATO", link: "/Contato", icone: "bi-person-fill" },
+  { nome: "CONTATO", link: "/Contato", icone: "bi-chat-dots-fill" },
   { nome: "NOTÍCIAS", link: "/News", icone: "bi-newspaper" },
   { nome: "FAVORITOS", link: "/Favoritos", icone: "bi-star-fill" },
 ];

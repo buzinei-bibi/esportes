@@ -1,0 +1,182 @@
+/* telas da conta (entrar, criar conta, senha, perfil) e da newsletter:
+   mesma linguagem das páginas de privacidade e contato, sem caixas pesadas */
+.cc {
+  --cc-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 7vw, 4.5rem) clamp(16px, 4.5vw, 32px) clamp(3rem, 8vw, 5rem);
+  font-family: "Barlow", system-ui, sans-serif;
+  color: #e2e8f0;
+  text-transform: uppercase;
+}
+.cc-largo { max-width: 880px; }
+.cc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--cc-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #60a5fa;
+}
+.cc-eyebrow::before { content: ""; width: 44px; height: 3px; background: currentColor; transform: skewX(-30deg); }
+.cc-titulo {
+  margin-top: 0.6rem;
+  font: 800 clamp(2.4rem, calc(6vw * var(--a11y-escala, 1)), 3.6rem)/0.95 var(--cc-display);
+  color: #fff;
+}
+.cc-titulo em { font-style: normal; color: #60a5fa; }
+.cc-texto { margin-top: 0.8rem; font-size: 0.85rem; line-height: 1.6; letter-spacing: 0.03em; color: #94a3b8; }
+
+/* abas entrar / criar conta */
+.cc-abas { margin-top: 1.75rem; display: flex; gap: 6px; padding: 4px; border-radius: 14px; background: rgb(255 255 255 / 0.05); }
+.cc-abas button {
+  flex: 1;
+  height: 42px;
+  border-radius: 10px;
+  font: 700 1rem var(--cc-display);
+  letter-spacing: 0.08em;
+  color: #cbd5e1;
+  transition: background 0.2s, color 0.2s;
+}
+.cc-abas button[aria-selected="true"] { background: #2563eb; color: #fff; }
+
+.cc-form { margin-top: 1.5rem; display: grid; gap: 1rem; }
+.cc-campo { display: grid; gap: 6px; }
+.cc-rotulo { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; color: #cbd5e1; }
+.cc-entrada {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.cc-entrada input {
+  width: 100%;
+  height: 50px;
+  padding-inline: 16px;
+  border-radius: 14px;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  background: rgb(2 6 23 / 0.8);
+  color: #fff;
+  font-size: 0.95rem;
+  text-transform: none;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.cc-entrada input::placeholder { color: #64748b; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.06em; }
+.cc-entrada input:focus { border-color: #60a5fa; }
+.cc-entrada input[aria-invalid="true"] { border-color: #f87171; }
+.cc-olho {
+  position: absolute;
+  right: 6px;
+  height: 38px;
+  padding-inline: 10px;
+  border-radius: 10px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #93c5fd;
+}
+.cc-olho:hover { background: rgb(255 255 255 / 0.06); color: #fff; }
+.cc-entrada:has(.cc-olho) input { padding-right: 84px; }
+
+/* regras da senha forte */
+.cc-regras { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.cc-regras li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: rgb(255 255 255 / 0.05);
+  color: #94a3b8;
+}
+.cc-regras li[data-ok="true"] { background: rgb(34 197 94 / 0.14); color: #86efac; }
+
+.cc-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding-inline: 24px;
+  border-radius: 14px;
+  background: #2563eb;
+  color: #fff;
+  font: 800 1.1rem var(--cc-display);
+  letter-spacing: 0.08em;
+  transition: background 0.2s, transform 0.2s;
+}
+.cc-botao:hover { background: #3b82f6; }
+.cc-botao:disabled { opacity: 0.6; }
+.cc-botao-fraco {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding-inline: 16px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.06);
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transition: background 0.2s;
+}
+.cc-botao-fraco:hover { background: rgb(255 255 255 / 0.12); }
+.cc-perigo { background: rgb(220 38 38 / 0.15); color: #fca5a5; }
+.cc-perigo:hover { background: rgb(220 38 38 / 0.3); color: #fff; }
+.cc-link { color: #93c5fd; text-decoration: underline; text-underline-offset: 3px; font-size: 0.72rem; letter-spacing: 0.08em; }
+.cc-link:hover { color: #fff; }
+
+.cc-check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.7rem; letter-spacing: 0.06em; line-height: 1.5; color: #94a3b8; }
+.cc-check input { margin-top: 2px; width: 16px; height: 16px; accent-color: #2563eb; flex-shrink: 0; }
+.cc-check a { color: #93c5fd; text-decoration: underline; text-underline-offset: 2px; }
+
+/* avisos (sucesso, erro, informação) */
+.cc-aviso {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-left: 3px solid #60a5fa;
+  border-radius: 0 12px 12px 0;
+  background: rgb(96 165 250 / 0.08);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.55;
+  color: #dbeafe;
+}
+.cc-aviso[data-tipo="erro"] { border-color: #f87171; background: rgb(248 113 113 / 0.08); color: #fecaca; }
+.cc-aviso[data-tipo="ok"] { border-color: #4ade80; background: rgb(74 222 128 / 0.08); color: #bbf7d0; }
+.cc-aviso i { font-size: 1rem; line-height: 1.3; }
+
+/* perfil */
+.cc-secao { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgb(255 255 255 / 0.08); }
+.cc-secao h2 { font: 800 1.6rem/1 var(--cc-display); color: #fff; }
+.cc-secao > p { margin-top: 0.4rem; font-size: 0.72rem; letter-spacing: 0.06em; color: #94a3b8; }
+.cc-avatares { margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 12px; }
+.cc-avatares button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border-radius: 14px;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  color: #cbd5e1;
+  transition: background 0.2s;
+}
+.cc-avatares button:hover { background: rgb(255 255 255 / 0.05); }
+.cc-avatares button[aria-pressed="true"] { background: rgb(37 99 235 / 0.18); color: #fff; box-shadow: inset 0 0 0 2px #3b82f6; }
+.cc-creditos { margin-top: 0.8rem; font-size: 0.6rem; letter-spacing: 0.04em; line-height: 1.6; color: #64748b; text-transform: none; }
+.cc-creditos a { text-decoration: underline; text-underline-offset: 2px; }
+.cc-creditos a:hover { color: #cbd5e1; }

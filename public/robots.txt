@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+# telas da conta e links que vêm por e-mail
+Disallow: /conta/
+Disallow: /Conta
+Disallow: /Entrar
+Disallow: /newsletter/
 
 Sitemap: https://esportes-zgzb.onrender.com/sitemap.xml

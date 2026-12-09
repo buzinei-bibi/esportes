@@ -67,6 +67,26 @@ const SECOES = [
     ),
   },
   {
+    id: "conta",
+    titulo: "conta de torcedor",
+    conteudo: (
+      <>
+        <p>
+          A conta é grátis e opcional: serve para salvar os seus favoritos. Ao criar uma conta, você se compromete a:
+        </p>
+        <ul>
+          <li>usar um e-mail que é seu e guardar a sua senha só para você;</li>
+          <li>não usar nome ou foto ofensivos, de outra pessoa sem permissão ou com propaganda;</li>
+          <li>ter uma conta por pessoa.</li>
+        </ul>
+        <p>
+          Contas que desrespeitem essas regras podem ser excluídas. Você pode excluir a sua conta quando quiser, na
+          página <Link to="/Conta">sua conta</Link>.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "links-externos",
     titulo: "links para outros sites",
     conteudo: (
