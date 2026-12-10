@@ -4,15 +4,45 @@ import Busca from "../Busca/Busca";
 import useFavoritos from "../../hooks/useFavoritos";
 import useConta from "../../services/conta";
 import MenuConta from "./MenuConta";
+import {
+  TbChevronDown,
+  TbHome,
+  TbMenu2,
+  TbMessageCircle,
+  TbNews,
+  TbPingPong,
+  TbPlayHandball,
+  TbPlayVolleyball,
+  TbSearch,
+  TbStar,
+  TbStarFilled,
+  TbTrophy,
+  TbUserCircle,
+  TbX,
+} from "react-icons/tb";
+
+// ícones: Tabler Icons (react-icons/tb), todos com o mesmo traço, no celular e no computador.
+// os 3 esportes ficam aqui uma vez só (menu ESPORTES do computador e do celular)
+const ESPORTES_MENU = [
+  { nome: "HANDEBOL", rota: "/Handebol", Icone: TbPlayHandball },
+  { nome: "VÔLEI", rota: "/Volleyball", Icone: TbPlayVolleyball },
+  { nome: "TÊNIS DE MESA", rota: "/Tabletennis", Icone: TbPingPong },
+];
 
 // links de texto do topo (no tablet viram só o ícone); o da página atual fica azul
 const LINK_TOPO =
   "inline-flex items-center gap-1.5 h-10 px-2.5 xl:px-3 rounded-xl text-[0.78rem] xl:text-[0.82rem] tracking-[0.1em] transition hover:bg-white/5 hover:text-blue-300";
 const linkAtivo = ({ isActive }) => `${LINK_TOPO} ${isActive ? "text-blue-300" : ""}`;
 
+// itens do menu do celular (o da página atual fica azul, com fundo)
+const ITEM_CELULAR = "flex items-center gap-3 h-12 px-3 rounded-xl transition hover:bg-white/5 hover:text-blue-300";
+const itemCelular = ({ isActive }) => `${ITEM_CELULAR} ${isActive ? "bg-blue-600/15 text-blue-300" : ""}`;
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [sportsOpen, setSportsOpen] = useState(false);
+  // submenu ESPORTES do menu do celular
+  const [esportesCelular, setEsportesCelular] = useState(false);
   const [buscaAberta, setBuscaAberta] = useState(false);
   const topoRef = useRef(null);
 
@@ -66,13 +96,11 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
-              className="shrink-0 text-white text-2xl sm:text-3xl md:hidden"
+              aria-label={menuOpen ? "Fechar o menu" : "Abrir o menu"}
+              aria-expanded={menuOpen}
+              className="shrink-0 grid place-items-center h-10 w-10 -ml-1.5 rounded-xl text-white md:hidden hover:bg-white/5"
             >
-              {menuOpen ? (
-                <i className="bi bi-arrow-right-circle"></i>
-              ) : (
-                <i className="bi bi-list"></i>
-              )}
+              {menuOpen ? <TbX className="size-7" aria-hidden="true" /> : <TbMenu2 className="size-7" aria-hidden="true" />}
             </button>
 
             {/* logo no desktop (lado esquerdo) */}
@@ -97,7 +125,7 @@ export default function Header() {
               aria-haspopup="dialog"
               aria-label="Pesquisar times, jogadores, jogos, campeonatos e notícias"
               className="flex items-center bg-black border border-white/10 lg:border-blue-500/50 focus-within:border-blue-400 lg:shadow-[0_0_0_4px_rgb(59_130_246/0.12),0_10px_30px_-10px_rgb(37_99_235/0.5)] lg:focus-within:shadow-[0_0_0_4px_rgb(59_130_246/0.25),0_10px_30px_-10px_rgb(37_99_235/0.6)] rounded-xl md:rounded-2xl px-3 md:px-4 h-10 md:h-12 lg:h-14 w-full max-w-44 sm:max-w-64 md:max-w-none md:w-[clamp(15rem,36vw,26rem)] lg:w-[clamp(17rem,30vw,30rem)] xl:w-[clamp(26rem,33vw,36rem)] 2xl:w-152 min-w-0 transition-[border-color,box-shadow] duration-200">
-              <i className="bi bi-search text-white/80 lg:text-blue-300 mr-2 md:mr-3 shrink-0 text-sm md:text-lg"></i>
+              <TbSearch className="text-white/80 lg:text-blue-300 mr-2 md:mr-3 shrink-0 size-4 md:size-5" aria-hidden="true" />
               {/* MOBILE: só até 767px */}
               <span className="block md:hidden text-white/80 text-xs w-full min-w-0 uppercase text-center pr-5.5 truncate">pesquise</span>
 
@@ -139,7 +167,7 @@ export default function Header() {
                 aria-label="Entrar ou criar conta"
                 className="md:hidden shrink-0 grid place-items-center h-9 w-9 sm:h-10 sm:w-10 rounded-full hover:text-blue-300"
               >
-                <i className="bi bi-person-circle text-[1.75rem] sm:text-3xl leading-none"></i>
+                <TbUserCircle className="size-8 sm:size-9" aria-hidden="true" />
               </Link>
             )}
 
@@ -162,14 +190,12 @@ export default function Header() {
                   title="Esportes"
                   className={LINK_TOPO}
                 >
-                  <i className="bi bi-trophy text-lg lg:hidden" aria-hidden="true"></i>
+                  <TbTrophy className="size-5 lg:hidden" aria-hidden="true" />
                   <span className="hidden lg:inline">ESPORTES</span>
-                  <i
+                  <TbChevronDown
                     aria-hidden="true"
-                    className={`bi bi-chevron-down text-[0.65rem] transition-transform duration-200 ${
-                      sportsOpen ? "rotate-180" : ""
-                    }`}
-                  ></i>
+                    className={`size-3.5 transition-transform duration-200 ${sportsOpen ? "rotate-180" : ""}`}
+                  />
                 </button>
 
                 <div
@@ -180,48 +206,28 @@ export default function Header() {
                   }`}
                 >
                   <div className="flex flex-col bg-linear-to-br from-slate-950 via-blue-950 to-slate-900 rounded-xl shadow-2xl overflow-hidden border border-white/10">
-                    <Link
-                      to="/Handebol"
-                      onClick={() => setSportsOpen(false)}
-                      className="px-4 py-3 hover:bg-blue-900/50 flex items-center gap-3 text-sm"
-                    >
-                      <i className="bi bi-dribbble text-lg"></i>
-                      HANDEBOL
-                    </Link>
-                    <Link
-                      to="/Tabletennis"
-                      onClick={() => setSportsOpen(false)}
-                      className="px-4 py-3 hover:bg-blue-900/50 flex items-center gap-3 text-sm"
-                    >
-                      <svg
-                        className="w-4.5 h-4.5"
-                        viewBox="0 0 16 16"
-                        fill="currentColor"
-                        xmlns="http://www.w3.org/2000/svg"
+                    {ESPORTES_MENU.map(({ nome, rota, Icone }) => (
+                      <Link
+                        key={rota}
+                        to={rota}
+                        onClick={() => setSportsOpen(false)}
+                        className="px-4 py-3 hover:bg-blue-900/50 flex items-center gap-3 text-sm"
                       >
-                        <path d="M10.5 1a4.5 4.5 0 0 0-4.473 4.03 3.5 3.5 0 0 0-1.99 5.917L1.146 13.84a.5.5 0 1 0 .708.708l2.892-2.892a3.5 3.5 0 0 0 4.706-4.706A4.5 4.5 0 1 0 10.5 1Zm0 1a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7ZM6.379 8.243a2.5 2.5 0 1 0 3.379 3.379 3.5 3.5 0 0 1-3.379-3.379Z" />
-                      </svg>
-                      TÊNIS DE MESA
-                    </Link>
-                    <Link
-                      to="/Volleyball"
-                      onClick={() => setSportsOpen(false)}
-                      className="px-4 py-3 hover:bg-blue-900/50 flex items-center gap-3 text-sm"
-                    >
-                      <i className="bi bi-circle text-lg"></i>
-                      VÔLEI
-                    </Link>
+                        <Icone className="size-5 shrink-0 text-blue-300" aria-hidden="true" />
+                        {nome}
+                      </Link>
+                    ))}
                   </div>
                 </div>
               </div>
 
               <NavLink to="/News" aria-label="Notícias" title="Notícias" className={linkAtivo}>
-                <i className="bi bi-newspaper text-lg lg:hidden" aria-hidden="true"></i>
+                <TbNews className="size-5 lg:hidden" aria-hidden="true" />
                 <span className="hidden lg:inline">NOTÍCIAS</span>
               </NavLink>
 
               <NavLink to="/Contato" aria-label="Contato" title="Contato" className={linkAtivo}>
-                <i className="bi bi-chat-dots text-lg lg:hidden" aria-hidden="true"></i>
+                <TbMessageCircle className="size-5 lg:hidden" aria-hidden="true" />
                 <span className="hidden lg:inline">CONTATO</span>
               </NavLink>
 
@@ -234,7 +240,7 @@ export default function Header() {
                 title="Favoritos"
                 className={({ isActive }) => `relative grid place-items-center h-10 w-10 rounded-full transition hover:bg-white/5 hover:text-blue-300 ${isActive ? "text-blue-300" : ""}`}
               >
-                <i className={`bi ${favoritos ? "bi-star-fill" : "bi-star"} text-lg`} aria-hidden="true"></i>
+                {favoritos ? <TbStarFilled className="size-5" aria-hidden="true" /> : <TbStar className="size-5" aria-hidden="true" />}
                 {favoritos > 0 && (
                   <span aria-hidden="true" className="absolute top-0.5 right-0 min-w-4 h-4 px-1 grid place-items-center rounded-full bg-blue-600 text-[0.5625rem] font-bold leading-none">
                     {favoritos > 99 ? "99+" : favoritos}
@@ -254,7 +260,7 @@ export default function Header() {
                   title="Entrar"
                   className="ml-1 inline-flex items-center gap-2 h-10 px-2.5 lg:px-4 rounded-xl border border-blue-500/60 text-[0.78rem] tracking-[0.1em] transition hover:bg-blue-600 hover:border-blue-600"
                 >
-                  <i className="bi bi-person-circle text-lg leading-none" aria-hidden="true"></i>
+                  <TbUserCircle className="size-5" aria-hidden="true" />
                   <span className="hidden lg:inline">ENTRAR</span>
                 </Link>
               )}
@@ -271,91 +277,75 @@ export default function Header() {
         />
       )}
 
-      {/* menu lateral (apenas mobile) */}
+      {/* menu lateral (apenas mobile): HOME, ESPORTES (abre os 3), NOTÍCIAS, CONTATOS e FAVORITOS */}
       <div
-        className={`fixed top-0 left-0 h-full w-64 bg-linear-to-br from-slate-950 via-blue-950 to-slate-900 z-50 pt-24 px-6 transition-transform duration-300 md:hidden shadow-2xl overflow-y-auto ${
+        className={`fixed top-0 left-0 h-full w-72 max-w-[85vw] bg-linear-to-br from-slate-950 via-blue-950 to-slate-900 z-50 pt-6 px-4 transition-transform duration-300 md:hidden shadow-2xl overflow-y-auto ${
           menuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
+        aria-hidden={!menuOpen}
       >
-        <button
-          onClick={() => setMenuOpen(false)}
-          className="absolute top-6 right-10 text-white text-3xl"
-        >
-          <i className="bi bi-arrow-right-circle"></i>
-        </button>
-
-        <nav className="flex flex-col gap-6 text-lg font-bold pb-10">
-          <Link
-            to="/"
+        <div className="flex items-center justify-between px-2 pb-6">
+          <Link to="/" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
+            <img src="/Imagens/logotipo-192.png" alt="Taubaté Esportes: página inicial" className="w-11 h-auto object-contain" />
+          </Link>
+          <button
+            type="button"
             onClick={() => setMenuOpen(false)}
-            className="hover:text-blue-300 flex items-center gap-3"
+            aria-label="Fechar o menu"
+            tabIndex={menuOpen ? 0 : -1}
+            className="grid place-items-center h-10 w-10 rounded-xl text-white hover:bg-white/5"
           >
-            <i className="bi bi-house text-2xl"></i>
+            <TbX className="size-7" aria-hidden="true" />
+          </button>
+        </div>
+
+        <nav aria-label="Menu" className="flex flex-col gap-1 pb-10 text-[0.95rem] font-bold tracking-[0.06em]">
+          <NavLink to="/" end onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1} className={itemCelular}>
+            <TbHome className="size-6 shrink-0" aria-hidden="true" />
             HOME
-          </Link>
+          </NavLink>
 
-          <Link
-            to="/News"
-            onClick={() => setMenuOpen(false)}
-            className="hover:text-blue-300 flex items-center gap-3"
+          {/* ESPORTES: abre e fecha os 3 esportes */}
+          <button
+            type="button"
+            onClick={() => setEsportesCelular((aberto) => !aberto)}
+            aria-expanded={esportesCelular}
+            tabIndex={menuOpen ? 0 : -1}
+            className={`${ITEM_CELULAR} w-full text-left`}
           >
-            <i className="bi bi-newspaper text-2xl"></i>
+            <TbTrophy className="size-6 shrink-0" aria-hidden="true" />
+            ESPORTES
+            <TbChevronDown
+              aria-hidden="true"
+              className={`ml-auto size-5 transition-transform duration-200 ${esportesCelular ? "rotate-180" : ""}`}
+            />
+          </button>
+          {esportesCelular && (
+            <div className="ml-6 mb-1 flex flex-col gap-1 border-l border-white/10 pl-3">
+              {ESPORTES_MENU.map(({ nome, rota, Icone }) => (
+                <NavLink key={rota} to={rota} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1} className={itemCelular}>
+                  <Icone className="size-5 shrink-0 text-blue-300" aria-hidden="true" />
+                  <span className="text-[0.85rem]">{nome}</span>
+                </NavLink>
+              ))}
+            </div>
+          )}
+
+          <NavLink to="/News" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1} className={itemCelular}>
+            <TbNews className="size-6 shrink-0" aria-hidden="true" />
             NOTÍCIAS
-          </Link>
+          </NavLink>
 
-          <Link
-            to="/Contato"
-            onClick={() => setMenuOpen(false)}
-            className="hover:text-blue-300 flex items-center gap-3"
-          >
-            <i className="bi bi-chat-dots text-2xl"></i>
+          <NavLink to="/Contato" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1} className={itemCelular}>
+            <TbMessageCircle className="size-6 shrink-0" aria-hidden="true" />
             CONTATOS
-          </Link>
+          </NavLink>
 
-          <Link
-            to="/Favoritos"
-            onClick={() => setMenuOpen(false)}
-            className="hover:text-blue-300 flex items-center gap-3"
-          >
-            <i className={`bi ${favoritos ? "bi-star-fill" : "bi-star"} text-2xl`}></i>
+          <NavLink to="/Favoritos" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1} className={itemCelular}>
+            {favoritos ? <TbStarFilled className="size-6 shrink-0" aria-hidden="true" /> : <TbStar className="size-6 shrink-0" aria-hidden="true" />}
             FAVORITOS
             {favoritos > 0 && <span className="ml-auto rounded-full bg-blue-600 px-2 py-0.5 text-xs">{favoritos}</span>}
-          </Link>
-
-
-          <Link
-            to="/Handebol"
-            onClick={() => setMenuOpen(false)}
-            className="hover:text-blue-300 flex items-center gap-3"
-          >
-            <i className="bi bi-dribbble text-2xl"></i>
-            HANDEBOL
-          </Link>
-
-          <Link
-            to="/Volleyball"
-            onClick={() => setMenuOpen(false)}
-            className="hover:text-blue-300 flex items-center gap-3"
-          >
-            <i className="bi bi-circle text-2xl"></i>
-            VÔLEI
-          </Link>
-
-          <Link
-            to="/Tabletennis"
-            onClick={() => setMenuOpen(false)}
-            className="hover:text-blue-300 flex items-center gap-3"
-          >
-            <svg
-              className="w-6 h-6"
-              viewBox="0 0 16 16"
-              fill="currentColor"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M10.5 1a4.5 4.5 0 0 0-4.473 4.03 3.5 3.5 0 0 0-1.99 5.917L1.146 13.84a.5.5 0 1 0 .708.708l2.892-2.892a3.5 3.5 0 0 0 4.706-4.706A4.5 4.5 0 1 0 10.5 1Zm0 1a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7ZM6.379 8.243a2.5 2.5 0 1 0 3.379 3.379 3.5 3.5 0 0 1-3.379-3.379Z" />
-            </svg>
-            TÊNIS DE MESA
-          </Link>
+          </NavLink>
         </nav>
       </div>
     </div>

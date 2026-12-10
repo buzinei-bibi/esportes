@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { TbCamera, TbCameraFilled, TbLogout } from "react-icons/tb";
 import Avatar from "../Avatar/Avatar";
 import { AVATARES } from "../../data/avatares";
 import useConta, { atualizarPerfil, enviarFoto, removerFoto, sair } from "../../services/conta";
@@ -113,11 +114,11 @@ export default function MenuConta({ tamanho = "h-7 w-7", rotulo = false }) {
                   <>
                     <Avatar torcedor={torcedor} tamanho="h-full w-full" />
                     <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 grid h-5 w-5 place-items-center rounded-full bg-blue-600 text-[0.6rem] text-white">
-                      <i className="bi bi-camera-fill" />
+                      <TbCameraFilled className="size-3" />
                     </span>
                   </>
                 ) : (
-                  <i className="bi bi-camera text-lg" aria-hidden="true" />
+                  <TbCamera className="size-6" aria-hidden="true" />
                 )}
               </button>
               <input ref={arquivo} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={escolherArquivo} tabIndex={-1} aria-hidden="true" />
@@ -162,7 +163,7 @@ export default function MenuConta({ tamanho = "h-7 w-7", rotulo = false }) {
               onClick={() => sair().then(() => navegar("/", { replace: true }))}
               className="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold tracking-[0.08em] text-slate-200 hover:bg-white/5 hover:text-white"
             >
-              <i className="bi bi-box-arrow-right text-lg" aria-hidden="true" />
+              <TbLogout className="size-5" aria-hidden="true" />
               SAIR
             </button>
           </div>

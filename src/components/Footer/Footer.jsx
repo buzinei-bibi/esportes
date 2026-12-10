@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Armadilha from "../Armadilha/Armadilha";
 import { REDES_SOCIAIS } from "../../data/jogos";
 import useNewsletter from "../../hooks/useNewsletter";
+import { TbHome, TbMail, TbMessageCircle, TbNews, TbStar } from "react-icons/tb";
 
 // cada símbolo abre, em nova aba, a página de links das equipes (/redes), já destacando aquela rede
 const COR_DA_REDE = {
@@ -11,10 +12,10 @@ const COR_DA_REDE = {
 };
 
 const LINKS = [
-  { nome: "HOME", link: "/", icone: "bi-house-door-fill" },
-  { nome: "CONTATO", link: "/Contato", icone: "bi-chat-dots-fill" },
-  { nome: "NOTÍCIAS", link: "/News", icone: "bi-newspaper" },
-  { nome: "FAVORITOS", link: "/Favoritos", icone: "bi-star-fill" },
+  { nome: "HOME", link: "/", Icone: TbHome },
+  { nome: "CONTATO", link: "/Contato", Icone: TbMessageCircle },
+  { nome: "NOTÍCIAS", link: "/News", Icone: TbNews },
+  { nome: "FAVORITOS", link: "/Favoritos", Icone: TbStar },
 ];
 
 // fontes do site (as mesmas do banner)
@@ -81,7 +82,7 @@ export default function Footer() {
               {LINKS.map((item) => (
                 <li key={item.nome}>
                   <Link to={item.link} className="flex items-center gap-2 hover:text-white transition">
-                    <i className={`bi ${item.icone} w-4 text-center shrink-0`} aria-hidden="true"></i>
+                    <item.Icone className="size-4 shrink-0" aria-hidden="true" />
                     {item.nome}
                   </Link>
                 </li>
@@ -92,7 +93,7 @@ export default function Footer() {
           {/* NEWSLETTER */}
           <div className="flex flex-col items-center text-center md:items-start md:text-left lg:justify-self-end xl:justify-self-start lg:w-full lg:max-w-sm">
             <h2 className={`flex items-center gap-2 text-base ${TITULO}`}>
-              <i className="bi bi-envelope-fill text-blue-400" aria-hidden="true"></i>
+              <TbMail className="size-5 text-blue-400" aria-hidden="true" />
               NEWSLETTER
             </h2>
             <p className="mt-0.5 text-xs sm:text-sm leading-snug text-slate-400">
