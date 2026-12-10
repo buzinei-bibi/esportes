@@ -76,6 +76,7 @@ function App() {
           <Route path="/Conta" element={<Perfil />} />
           <Route path="/conta/confirmar" element={<ConfirmarEmail />} />
           <Route path="/conta/nova-senha" element={<NovaSenha />} />
+          <Route path="/sair" element={<SairNewsletter />} />
           <Route path="/newsletter/sair" element={<SairNewsletter />} />
 
           <Route path="*" element={<NaoEncontrada />} />

@@ -56,6 +56,10 @@ export const PAGINAS = {
     titulo: `senha nova · ${SITE}`,
     descricao: "crie uma senha nova para a sua conta no taubaté esportes.",
   },
+  "/sair": {
+    titulo: `sair da newsletter · ${SITE}`,
+    descricao: "pare de receber a newsletter do taubaté esportes.",
+  },
   "/newsletter/sair": {
     titulo: `sair da newsletter · ${SITE}`,
     descricao: "pare de receber a newsletter do taubaté esportes.",
