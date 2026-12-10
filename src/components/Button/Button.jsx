@@ -118,7 +118,8 @@ function textoDoElemento(el) {
 
 // botão do VLibras menor (32px em vez de 40px) para não cobrir o texto da página.
 // ele fica num shadow DOM do próprio VLibras: o CSS do site não alcança, então o estilo vai lá dentro.
-// o botão de acessibilidade fica logo abaixo, com o mesmo tamanho (ver className do gatilho).
+// o botão de acessibilidade usa EXATAMENTE as mesmas medidas (32 × 32, cantos de 7 px, a 8 px da borda)
+// e fica 8 px abaixo dele: se mudar aqui, mude também o className do gatilho (procure "mesmo tamanho do VLibras").
 const ESTILO_VLIBRAS = `
   #vlibras-access { width: 32px; height: 32px; right: 8px; top: calc(50vh - 16px); }
   #vlibras-access:hover, #vlibras-access:has(#vlibras-button:focus-visible) { width: 160px; }
@@ -425,17 +426,17 @@ function Button({ espacoFinal = true }) {
 
           {/* botão de acessibilidade: logo abaixo do botão do VLibras
               (que fica a 8px da direita, centralizado na altura, com 32x32: ver ESTILO_VLIBRAS) */}
-          {/* mesmo tamanho e forma do botão do VLibras (40 × 40, cantos de 8 px, a 10 px da borda);
-              fica logo abaixo dele (o do VLibras vai de 50vh - 20px até 50vh + 20px), com 8 px de folga */}
+          {/* mesmo tamanho do VLibras: 32 × 32, cantos de 7 px, a 8 px da borda (ver ESTILO_VLIBRAS);
+              fica logo abaixo dele (o do VLibras vai de 50vh - 16px até 50vh + 16px), com 8 px de folga */}
           <button
             ref={gatilhoRef}
             onClick={() => setMenuAberto(true)}
             aria-label="Abrir menu de acessibilidade (Ctrl + L)"
             aria-expanded={menuAberto}
             aria-controls="menu-acessibilidade"
-            className="fixed top-[calc(50vh+28px)] right-[10px] z-9991 size-10 rounded-[8px] bg-blue-700 shadow-lg shadow-black/40 flex items-center justify-center hover:bg-blue-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
+            className="fixed top-[calc(50vh+24px)] right-2 z-9991 size-8 rounded-[7px] bg-blue-700 shadow-lg shadow-black/40 flex items-center justify-center hover:bg-blue-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
           >
-            <CirclePersonArmsSpread className="size-5" />
+            <CirclePersonArmsSpread className="size-4" />
             {totalAtivos > 0 && (
               <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-yellow-300 text-black text-[0.56rem] font-bold grid place-items-center">
                 {totalAtivos}
