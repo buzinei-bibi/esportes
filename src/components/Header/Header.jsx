@@ -1,9 +1,14 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import Busca from "../Busca/Busca";
 import useFavoritos from "../../hooks/useFavoritos";
 import useConta from "../../services/conta";
 import MenuConta from "./MenuConta";
+
+// links de texto do topo (no tablet viram só o ícone); o da página atual fica azul
+const LINK_TOPO =
+  "inline-flex items-center gap-1.5 h-10 px-2.5 xl:px-3 rounded-xl text-[0.78rem] xl:text-[0.82rem] tracking-[0.1em] transition hover:bg-white/5 hover:text-blue-300";
+const linkAtivo = ({ isActive }) => `${LINK_TOPO} ${isActive ? "text-blue-300" : ""}`;
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -91,16 +96,16 @@ export default function Header() {
               onClick={() => setBuscaAberta(true)}
               aria-haspopup="dialog"
               aria-label="Pesquisar times, jogadores, jogos, campeonatos e notícias"
-              className="flex items-center bg-black border border-white/10 lg:border-blue-500/50 focus-within:border-blue-400 lg:shadow-[0_0_0_4px_rgb(59_130_246/0.12),0_10px_30px_-10px_rgb(37_99_235/0.5)] lg:focus-within:shadow-[0_0_0_4px_rgb(59_130_246/0.25),0_10px_30px_-10px_rgb(37_99_235/0.6)] rounded-xl md:rounded-2xl px-3 md:px-4 h-10 md:h-12 lg:h-14 w-full max-w-44 sm:max-w-64 md:max-w-none md:w-[clamp(16rem,40vw,28rem)] lg:w-120 xl:w-136 2xl:w-152 min-w-0 transition-[border-color,box-shadow] duration-200">
+              className="flex items-center bg-black border border-white/10 lg:border-blue-500/50 focus-within:border-blue-400 lg:shadow-[0_0_0_4px_rgb(59_130_246/0.12),0_10px_30px_-10px_rgb(37_99_235/0.5)] lg:focus-within:shadow-[0_0_0_4px_rgb(59_130_246/0.25),0_10px_30px_-10px_rgb(37_99_235/0.6)] rounded-xl md:rounded-2xl px-3 md:px-4 h-10 md:h-12 lg:h-14 w-full max-w-44 sm:max-w-64 md:max-w-none md:w-[clamp(15rem,36vw,26rem)] lg:w-[clamp(17rem,30vw,30rem)] xl:w-[clamp(26rem,33vw,36rem)] 2xl:w-152 min-w-0 transition-[border-color,box-shadow] duration-200">
               <i className="bi bi-search text-white/80 lg:text-blue-300 mr-2 md:mr-3 shrink-0 text-sm md:text-lg"></i>
               {/* MOBILE: só até 767px */}
               <span className="block md:hidden text-white/80 text-xs w-full min-w-0 uppercase text-center pr-5.5 truncate">pesquise</span>
 
-              {/* TABLET: 768px até 1023px */}
-              <span className="hidden md:block lg:hidden text-white/80 text-sm w-full min-w-0 uppercase text-center pr-7.5 truncate">pesquise aqui</span>
+              {/* TABLET e notebook pequeno: 768px até 1279px (a busca fica mais estreita por causa do menu) */}
+              <span className="hidden md:block xl:hidden text-white/80 lg:text-white/90 lg:font-semibold lg:tracking-wide text-sm w-full min-w-0 uppercase text-center pr-7.5 truncate">pesquise aqui</span>
 
-              {/* DESKTOP: 1024px+ — frase completa em destaque */}
-              <span className="hidden lg:block text-white/90 font-semibold tracking-wide text-[0.8125rem] xl:text-sm w-full min-w-0 uppercase text-center pr-7.5 truncate">
+              {/* DESKTOP: 1280px+ — frase completa em destaque */}
+              <span className="hidden xl:block text-white/90 font-semibold tracking-wide text-sm w-full min-w-0 uppercase text-center pr-7.5 truncate">
                 pesquise times, jogadores, jogos...
               </span>
             </button>
@@ -138,17 +143,11 @@ export default function Header() {
               </Link>
             )}
 
-            <nav className="hidden md:flex items-center gap-4 xl:gap-6 font-semibold shrink-0">
-              <Link
-                to="/"
-                aria-label="Home"
-                title="Home"
-                className="hover:text-blue-300 flex flex-col items-center gap-1"
-              >
-                <i className="bi bi-house text-lg xl:text-xl"></i>
-                <span className="hidden xl:block text-[0.625rem] tracking-wider leading-none">HOME</span>
-              </Link>
-
+            {/* navegação do computador/tablet:
+                - ESPORTES, NOTÍCIAS e CONTATO: só o ícone no tablet, só o texto a partir do notebook (lg)
+                - depois de um traço: a estrela dos favoritos (com o número) e a conta (foto ou ENTRAR)
+                - sem HOME: o logo já leva para a página inicial */}
+            <nav aria-label="Principal" className="hidden md:flex items-center gap-1 xl:gap-2 font-semibold shrink-0">
               {/* ESPORTES (dropdown) */}
               <div
                 className="relative"
@@ -161,21 +160,20 @@ export default function Header() {
                   aria-label="Esportes"
                   aria-expanded={sportsOpen}
                   title="Esportes"
-                  className="hover:text-blue-300 flex flex-col items-center gap-1"
+                  className={LINK_TOPO}
                 >
-                  <span className="flex items-center gap-1">
-                    <i className="bi bi-trophy text-lg xl:text-xl"></i>
-                    <i
-                      className={`bi bi-chevron-down text-xs transition-transform duration-200 ${
-                        sportsOpen ? "rotate-180" : ""
-                      }`}
-                    ></i>
-                  </span>
-                  <span className="hidden xl:block text-[0.625rem] tracking-wider leading-none">ESPORTES</span>
+                  <i className="bi bi-trophy text-lg lg:hidden" aria-hidden="true"></i>
+                  <span className="hidden lg:inline">ESPORTES</span>
+                  <i
+                    aria-hidden="true"
+                    className={`bi bi-chevron-down text-[0.65rem] transition-transform duration-200 ${
+                      sportsOpen ? "rotate-180" : ""
+                    }`}
+                  ></i>
                 </button>
 
                 <div
-                  className={`absolute right-0 top-full pt-3 w-52 transition-all duration-200 ${
+                  className={`absolute left-0 top-full pt-3 w-52 transition-all duration-200 ${
                     sportsOpen
                       ? "opacity-100 visible translate-y-0"
                       : "opacity-0 invisible -translate-y-2"
@@ -217,54 +215,47 @@ export default function Header() {
                 </div>
               </div>
 
-              <Link
-                to="/News"
-                aria-label="Notícias"
-                title="Notícias"
-                className="hover:text-blue-300 flex flex-col items-center gap-1"
-              >
-                <i className="bi bi-newspaper text-lg xl:text-xl"></i>
-                <span className="hidden xl:block text-[0.625rem] tracking-wider leading-none">NOTÍCIAS</span>
-              </Link>
+              <NavLink to="/News" aria-label="Notícias" title="Notícias" className={linkAtivo}>
+                <i className="bi bi-newspaper text-lg lg:hidden" aria-hidden="true"></i>
+                <span className="hidden lg:inline">NOTÍCIAS</span>
+              </NavLink>
 
-              <Link
+              <NavLink to="/Contato" aria-label="Contato" title="Contato" className={linkAtivo}>
+                <i className="bi bi-chat-dots text-lg lg:hidden" aria-hidden="true"></i>
+                <span className="hidden lg:inline">CONTATO</span>
+              </NavLink>
+
+              <span aria-hidden="true" className="mx-1.5 xl:mx-2.5 h-6 w-px bg-white/15"></span>
+
+              {/* favoritos: estrela com o número */}
+              <NavLink
                 to="/Favoritos"
                 aria-label={favoritos ? `Favoritos (${favoritos})` : "Favoritos"}
                 title="Favoritos"
-                className="hover:text-blue-300 flex flex-col items-center gap-1"
+                className={({ isActive }) => `relative grid place-items-center h-10 w-10 rounded-full transition hover:bg-white/5 hover:text-blue-300 ${isActive ? "text-blue-300" : ""}`}
               >
-                <span className="relative">
-                  <i className={`bi ${favoritos ? "bi-star-fill" : "bi-star"} text-lg xl:text-xl`}></i>
-                  {favoritos > 0 && (
-                    <span aria-hidden="true" className="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 grid place-items-center rounded-full bg-blue-600 text-[0.5625rem] font-bold leading-none">
-                      {favoritos > 99 ? "99+" : favoritos}
-                    </span>
-                  )}
-                </span>
-                <span className="hidden xl:block text-[0.625rem] tracking-wider leading-none">FAVORITOS</span>
-              </Link>
+                <i className={`bi ${favoritos ? "bi-star-fill" : "bi-star"} text-lg`} aria-hidden="true"></i>
+                {favoritos > 0 && (
+                  <span aria-hidden="true" className="absolute top-0.5 right-0 min-w-4 h-4 px-1 grid place-items-center rounded-full bg-blue-600 text-[0.5625rem] font-bold leading-none">
+                    {favoritos > 99 ? "99+" : favoritos}
+                  </span>
+                )}
+              </NavLink>
 
-              <Link
-                to="/Contato"
-                aria-label="Contatos"
-                title="Contatos"
-                className="hover:text-blue-300 flex flex-col items-center gap-1"
-              >
-                <i className="bi bi-chat-dots text-lg xl:text-xl"></i>
-                <span className="hidden xl:block text-[0.625rem] tracking-wider leading-none">CONTATOS</span>
-              </Link>
-
+              {/* conta: a foto abre o menu; sem login, o botão ENTRAR (só o ícone no tablet) */}
               {torcedor ? (
-                <MenuConta tamanho="h-7 w-7" rotulo />
+                <div className="ml-1">
+                  <MenuConta tamanho="h-9 w-9" />
+                </div>
               ) : (
                 <Link
                   to="/Entrar"
                   aria-label="Entrar ou criar conta"
                   title="Entrar"
-                  className="hover:text-blue-300 flex flex-col items-center gap-1"
+                  className="ml-1 inline-flex items-center gap-2 h-10 px-2.5 lg:px-4 rounded-xl border border-blue-500/60 text-[0.78rem] tracking-[0.1em] transition hover:bg-blue-600 hover:border-blue-600"
                 >
-                  <i className="bi bi-person-circle text-lg xl:text-xl"></i>
-                  <span className="hidden xl:block text-[0.625rem] tracking-wider leading-none">ENTRAR</span>
+                  <i className="bi bi-person-circle text-lg leading-none" aria-hidden="true"></i>
+                  <span className="hidden lg:inline">ENTRAR</span>
                 </Link>
               )}
             </nav>
